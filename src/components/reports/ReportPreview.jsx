@@ -1,3 +1,5 @@
+import { useSettings } from '../../hooks/useSettings.js'
+
 const categories = [
   ['Housing', 18000, '+2%'],
   ['Food', 9400, '+18%'],
@@ -18,9 +20,9 @@ const colors = [
   '#9CA3AF',
   '#34D399',
 ]
-const money = (value) => '₹' + Math.round(value).toLocaleString('en-IN')
 
 export default function ReportPreview({ report, period, onBack, onPrint, onDownload, onExport }) {
+  const { format: money } = useSettings()
   const income = [78, 80, 82, 84.5, 85, 87]
   const expenses = [52, 55.5, 53, 60, 57.5, 58.6]
   const months = ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep']

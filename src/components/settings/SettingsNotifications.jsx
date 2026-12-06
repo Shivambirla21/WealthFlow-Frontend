@@ -1,3 +1,4 @@
+import { useSettings } from '../../hooks/useSettings.js'
 /* eslint-disable jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events -- a11y triage deferred to Step 7; modals rebuilt with ui/ primitives in Step 6 */
 import { useState } from 'react'
 
@@ -6,6 +7,7 @@ const Toggle = ({ on, onChange }) => (
 )
 
 export default function SettingsNotifications() {
+  const { currencySymbol } = useSettings()
   const [quietHours, setQuietHours] = useState(true)
   const notificationTypes = [
     {
@@ -31,7 +33,7 @@ export default function SettingsNotifications() {
     },
     {
       name: 'Large transactions',
-      desc: 'Single transactions above ₹10,000',
+      desc: `Single transactions above ${currencySymbol}10,000`,
       email: false,
       push: true,
       inApp: true,

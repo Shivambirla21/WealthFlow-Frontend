@@ -5,8 +5,10 @@ import AssetsSummary from '../components/assets/AssetsSummary.jsx'
 import AssetAllocation from '../components/assets/AssetAllocation.jsx'
 import AssetsList from '../components/assets/AssetsList.jsx'
 import AssetModal from '../components/assets/AssetModal.jsx'
+import { useDocumentTitle } from '@/hooks/useDocumentTitle.js'
 
 export default function AssetsPage() {
+  useDocumentTitle('Assets')
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [editAssetIndex, setEditAssetIndex] = useState(null)
   const [showToast, setShowToast] = useState(false)

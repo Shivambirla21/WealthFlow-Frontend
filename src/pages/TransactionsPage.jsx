@@ -4,16 +4,17 @@ import TransactionSummary from '../components/transactions/TransactionSummary'
 import TransactionFilters from '../components/transactions/TransactionFilters'
 import TransactionTable from '../components/transactions/TransactionTable'
 import TransactionModal from '../components/transactions/TransactionModal'
+import { useDocumentTitle } from '@/hooks/useDocumentTitle.js'
 
 export default function TransactionsPage() {
+  useDocumentTitle('Transactions')
   const [activeTab, setActiveTab] = useState('all')
   const [showModal, setShowModal] = useState(false)
 
   const handleAddTransaction = () => setShowModal(true)
   const handleModalClose = () => setShowModal(false)
-  const handleModalSave = () => {
-    console.log('Transaction saved')
-    setShowModal(false)
+  const handleModalSave = (transaction) => {
+    void transaction
   }
 
   return (
@@ -37,7 +38,7 @@ export default function TransactionsPage() {
             onSearch={() => {}}
           />
 
-          <TransactionTable activeTab={activeTab} currency="₹" />
+          <TransactionTable activeTab={activeTab} />
         </div>
       </main>
 

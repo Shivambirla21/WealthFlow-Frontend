@@ -1,3 +1,4 @@
+import { useSettings } from '../../hooks/useSettings.js'
 const goals = [
   { name: 'Emergency Fund', icon: '🛟', current: 145000, target: 200000, monthly: 10000 },
   { name: 'Vacation', icon: '🏝', current: 60000, target: 150000, monthly: 15000 },
@@ -7,7 +8,8 @@ const goals = [
   { name: 'Investment', icon: '📈', current: 130000, target: 300000, monthly: 12000 },
 ]
 
-export default function GoalsSummary({ currency = '₹' }) {
+export default function GoalsSummary() {
+  const { currencySymbol: currency } = useSettings()
   const totalCurrent = goals.reduce((sum, g) => sum + g.current, 0)
   const totalTarget = goals.reduce((sum, g) => sum + g.target, 0)
   const totalMonthly = goals.reduce((sum, g) => sum + g.monthly, 0)

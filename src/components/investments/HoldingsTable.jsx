@@ -1,6 +1,9 @@
 import { useState } from 'react'
+import { sampleHoldings } from '../../data/sample/investments.js'
+import { useSettings } from '../../hooks/useSettings.js'
 
-export default function HoldingsTable() {
+export default function HoldingsTable({ holdings = sampleHoldings }) {
+  const { currencySymbol, numberLocale } = useSettings()
   const [searchQuery, setSearchQuery] = useState('')
   const [filterClass, setFilterClass] = useState('All')
   const [sortKey, setSortKey] = useState('v')
@@ -18,31 +21,6 @@ export default function HoldingsTable() {
 
   const colorMap = {}
   assets.forEach((a) => (colorMap[a.name] = a.color))
-
-  const holdings = [
-    { name: 'Reliance Industries', type: 'Equity', qty: 40, avgPrice: 2380, currPrice: 2910 },
-    { name: 'HDFC Bank', type: 'Equity', qty: 70, avgPrice: 1420, currPrice: 1688 },
-    { name: 'TCS', type: 'Equity', qty: 15, avgPrice: 3400, currPrice: 3820 },
-    { name: 'Infosys', type: 'Equity', qty: 30, avgPrice: 1500, currPrice: 1590 },
-    {
-      name: 'Nifty 50 Index Fund',
-      type: 'Mutual Funds',
-      qty: 1000,
-      avgPrice: 148,
-      currPrice: 176.4,
-    },
-    {
-      name: 'Parag Parikh Flexi Cap',
-      type: 'Mutual Funds',
-      qty: 2200,
-      avgPrice: 62,
-      currPrice: 74.5,
-    },
-    { name: 'HDFC Short Term Debt', type: 'Debt', qty: 2200, avgPrice: 52, currPrice: 56.2 },
-    { name: 'Sovereign Gold Bond', type: 'Gold', qty: 12, avgPrice: 5800, currPrice: 6900 },
-    { name: 'Bitcoin', type: 'Crypto', qty: 0.02, avgPrice: 2100000, currPrice: 2480000 },
-    { name: 'Embassy REIT', type: 'Real Estate', qty: 200, avgPrice: 290, currPrice: 310 },
-  ]
 
   const computedHoldings = holdings.map((h) => ({
     ...h,
@@ -78,8 +56,9 @@ export default function HoldingsTable() {
     setFilterClass(filterClass === cls ? 'All' : cls)
   }
 
-  const formatValue = (v) => '₹' + Math.round(v).toLocaleString('en-IN')
-  const formatPrice = (v) => '₹' + v.toLocaleString('en-IN', { maximumFractionDigits: 2 })
+  const formatValue = (v) => currencySymbol + Math.round(v).toLocaleString(numberLocale)
+  const formatPrice = (v) =>
+    currencySymbol + v.toLocaleString(numberLocale, { maximumFractionDigits: 2 })
   const formatPct = (v) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(1) + '%'
 
   const columns = [
@@ -147,7 +126,7 @@ export default function HoldingsTable() {
                   <b>{h.name}</b>
                   <span className="tag">{h.type}</span>
                 </td>
-                <td>{h.qty.toLocaleString('en-IN', { maximumFractionDigits: 3 })}</td>
+                <td>{h.qty.toLocaleString(numberLocale, { maximumFractionDigits: 3 })}</td>
                 <td>{formatPrice(h.avgPrice)}</td>
                 <td>{formatPrice(h.currPrice)}</td>
                 <td>

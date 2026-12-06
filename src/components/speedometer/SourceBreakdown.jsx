@@ -1,3 +1,5 @@
+import { useSettings } from '../../hooks/useSettings.js'
+
 const sourceRows = [
   { name: 'Income', icon: '💼', amount: 87000, type: 'accrual' },
   { name: 'Spending', icon: '🛍️', amount: -58580, type: 'accrual' },
@@ -8,20 +10,22 @@ const sourceRows = [
   { name: 'Gold & other', icon: '💎', amount: 700, type: 'live' },
 ]
 
-const formatAmount = (value, digits = 0) =>
-  Math.abs(value).toLocaleString('en-IN', {
-    minimumFractionDigits: digits,
-    maximumFractionDigits: digits,
-  })
-
 export default function SourceBreakdown({ multiplier, unit, digits }) {
+  const { currencySymbol, numberLocale } = useSettings()
+  const formatAmount = (value, digits = 0) =>
+    Math.abs(value).toLocaleString(numberLocale, {
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits,
+    })
   const maxAmount = Math.max(...sourceRows.map((row) => Math.abs(row.amount)))
 
   return (
     <section className="speed-card">
       <div className="speed-heading">
         <h2>Where it comes from</h2>
-        <span className="muted">₹ per {unit}</span>
+        <span className="muted">
+          {currencySymbol} per {unit}
+        </span>
       </div>
 
       <div className="source-list">
@@ -50,7 +54,9 @@ export default function SourceBreakdown({ multiplier, unit, digits }) {
               </div>
 
               <strong className={`source-amount ${value >= 0 ? 'positive' : 'negative'}`}>
-                {value >= 0 ? '▲ +' : '▼ −'}₹{formatAmount(value, digits)}
+                {value >= 0 ? '▲ +' : '▼ −'}
+                {currencySymbol}
+                {formatAmount(value, digits)}
               </strong>
             </div>
           )

@@ -11,6 +11,8 @@ import {
   formatINR,
   getTimeframeLabel,
 } from '../components/wealth-chart/chartData.js'
+import { useDocumentTitle } from '@/hooks/useDocumentTitle.js'
+import { useSettings } from '../hooks/useSettings.js'
 
 const TIMEFRAMES = ['1m', '5m', '1H', '1D', '1M', '1Y']
 const SERIES = [
@@ -25,6 +27,8 @@ const CHART_TYPES = [
 ]
 
 export default function WealthChartPage() {
+  useDocumentTitle('Wealth Chart')
+  const { currencySymbol, numberLocale } = useSettings()
   const [timeframe, setTimeframe] = useState('1D')
   const [series, setSeries] = useState('n')
   const [chartType, setChartType] = useState('candles')
@@ -117,13 +121,15 @@ export default function WealthChartPage() {
                   <span>{getTimeframeLabel(timeframe)} candles</span>
                 </div>
                 <div className="wealth-current-value">
-                  ₹{current ? formatINR(current.close, 2) : 'Loading...'}
+                  {current
+                    ? currencySymbol + formatINR(current.close, 2, numberLocale)
+                    : 'Loading...'}
                 </div>
                 <div
                   className={`wealth-range-change ${rangeChange >= 0 ? 'is-positive' : 'is-negative'}`}
                 >
                   {current
-                    ? `${rangeChange >= 0 ? '▲ +' : '▼ −'}₹${formatINR(amountChange)} (${Math.abs(rangeChange).toFixed(2)}%)`
+                    ? `${rangeChange >= 0 ? '▲ +' : '▼ −'}${currencySymbol}${formatINR(amountChange, 0, numberLocale)} (${Math.abs(rangeChange).toFixed(2)}%)`
                     : 'Loading...'}
                   <span> this range</span>
                 </div>

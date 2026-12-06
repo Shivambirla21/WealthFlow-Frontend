@@ -1,3 +1,4 @@
+import { useSettings } from '../../hooks/useSettings.js'
 const comparisonData = [
   { metric: 'Income', august: 85000, september: 87000, change: 2.4, changeType: 'positive' },
   { metric: 'Expenses', august: 57500, september: 58580, change: 1.9, changeType: 'positive' },
@@ -12,7 +13,8 @@ const comparisonData = [
   },
 ]
 
-export default function MonthlyComparison({ currency = '₹' }) {
+export default function MonthlyComparison() {
+  const { currencySymbol: currency } = useSettings()
   const formatValue = (value, isPercentage) => {
     if (isPercentage) return value
     return `${currency}${value.toLocaleString()}`

@@ -1,31 +1,38 @@
+import { API_BASE_URL } from '../config/env.js'
+import { httpApiError, invalidResponseApiError, networkApiError } from './errors.js'
 import { getStoredToken } from './auth.js'
 
-const API_BASE = import.meta.env.VITE_API_BASE || import.meta.env.VITE_BACKEND_URL || ''
+const API_BASE = API_BASE_URL
 
 const REPORTS_ENDPOINT = '/api/reports'
 
 async function request(path, options = {}) {
   const token = getStoredToken()
-  const response = await fetch(`${API_BASE}${path}`, {
-    ...options,
-    headers: {
-      ...(options.body && !(options.body instanceof FormData)
-        ? { 'Content-Type': 'application/json' }
-        : {}),
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      ...options.headers,
-    },
-  })
+  let response
+  try {
+    response = await fetch(`${API_BASE}${path}`, {
+      ...options,
+      headers: {
+        ...(options.body && !(options.body instanceof FormData)
+          ? { 'Content-Type': 'application/json' }
+          : {}),
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...options.headers,
+      },
+    })
+  } catch {
+    throw networkApiError()
+  }
 
   if (!response.ok) {
     const text = await response.text()
-    let message = 'Unable to complete the reports request.'
+    let data = null
     try {
-      message = JSON.parse(text)?.message || message
+      data = text ? JSON.parse(text) : null
     } catch {
-      if (text) message = text
+      throw invalidResponseApiError()
     }
-    throw new Error(message)
+    throw httpApiError(response.status, data)
   }
 
   return response

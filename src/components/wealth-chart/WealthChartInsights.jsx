@@ -1,4 +1,5 @@
 import { formatFullDate, formatINR, getMovingAverage } from './chartData.js'
+import { useSettings } from '../../hooks/useSettings.js'
 
 export function WealthPatterns({ candles, timeframe }) {
   const greenStreak = (() => {
@@ -67,6 +68,7 @@ export function WealthPatterns({ candles, timeframe }) {
 }
 
 export function WealthCandleStats({ candles }) {
+  const { currencySymbol, numberLocale } = useSettings()
   const greenCount = candles.filter((candle) => candle.close >= candle.open).length
   const high = Math.max(...candles.map((candle) => candle.high))
   const low = Math.min(...candles.map((candle) => candle.low))
@@ -87,11 +89,17 @@ export function WealthCandleStats({ candles }) {
         </div>
         <div>
           <span>Range high</span>
-          <b>₹{formatINR(high)}</b>
+          <b>
+            {currencySymbol}
+            {formatINR(high, 0, numberLocale)}
+          </b>
         </div>
         <div>
           <span>Range low</span>
-          <b>₹{formatINR(low)}</b>
+          <b>
+            {currencySymbol}
+            {formatINR(low, 0, numberLocale)}
+          </b>
         </div>
       </div>
     </section>

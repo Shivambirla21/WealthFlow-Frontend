@@ -1,14 +1,18 @@
+import { useState } from 'react'
 import GlobalHeader from '../components/layout/GlobalHeader.jsx'
+import TransactionModal from '../components/transactions/TransactionModal.jsx'
 import CashFlowSummary from '../components/cash-flow/CashFlowSummary'
 import IncomeVsExpenses from '../components/cash-flow/IncomeVsExpenses'
 import CashFlowTrend from '../components/cash-flow/CashFlowTrend'
 import CashFlowByCategory from '../components/cash-flow/CashFlowByCategory'
 import MonthlyComparison from '../components/cash-flow/MonthlyComparison'
+import { useDocumentTitle } from '@/hooks/useDocumentTitle.js'
 
 export default function CashFlowPage() {
-  const handleAdd = () => {
-    console.log('Add clicked')
-  }
+  useDocumentTitle('Cash Flow')
+  const [showModal, setShowModal] = useState(false)
+
+  const handleAdd = () => setShowModal(true)
 
   return (
     <>
@@ -33,6 +37,8 @@ export default function CashFlowPage() {
 
         <MonthlyComparison />
       </main>
+
+      <TransactionModal isOpen={showModal} onClose={() => setShowModal(false)} />
 
       <style>{`
         .cashflow-main {

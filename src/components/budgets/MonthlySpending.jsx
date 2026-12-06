@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSettings } from '../../hooks/useSettings.js'
 
 const monthlyData = [
   { month: 'Apr', spending: 38000 },
@@ -13,7 +14,8 @@ const budgetLimit = 60000
 const minSpending = 30000
 const maxSpending = 62000
 
-export default function MonthlySpending({ currency = '₹' }) {
+export default function MonthlySpending() {
+  const { currencySymbol: currency } = useSettings()
   const [period, setPeriod] = useState('6M')
 
   const width = 640

@@ -41,4 +41,23 @@ export default defineConfig([
       },
     },
   },
+  {
+    files: ['vite.config.js'],
+    languageOptions: {
+      globals: globals.node,
+    },
+  },
+  {
+    files: ['src/components/ui/**/*.{js,jsx}'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: "JSXElement[openingElement.name.name='style']",
+          message:
+            'No inline <style> blocks in ui primitives. Use Tailwind token classes or CSS variables from src/styles/.',
+        },
+      ],
+    },
+  },
 ])

@@ -1,4 +1,21 @@
 import { useState } from 'react'
+import { now } from '../../utils/clock.js'
+import { useSettings } from '../../hooks/useSettings.js'
+
+const monthNames = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+]
 
 export default function LiabilitiesList({
   liabilities,
@@ -7,11 +24,14 @@ export default function LiabilitiesList({
   onEdit,
   onDelete,
 }) {
+  const { currencySymbol, numberLocale } = useSettings()
   const [filter, setFilter] = useState(filterCategory || -1)
 
-  const today = 3
+  const current = now()
+  const today = current.getDate()
+  const currentMonth = monthNames[current.getMonth()]
 
-  const formatValue = (v) => '₹' + Math.round(Math.abs(v)).toLocaleString('en-IN')
+  const formatValue = (v) => currencySymbol + Math.round(Math.abs(v)).toLocaleString(numberLocale)
 
   const handleFilterClick = (catIndex) => {
     setFilter(catIndex)
@@ -138,8 +158,8 @@ export default function LiabilitiesList({
                     <span>{liability.rate}%</span>
                     <span>{formatValue(liability.minPayment)}</span>
                     <span className={isSoon ? 'warning' : 'up'}>
-                      {isSoon ? '▲ Due ' : '✓ '}Oct {liability.dueDay}
-                      {liability.dueDay >= 30 ? '' : ''}
+                      {isSoon ? '▲ Due ' : '✓ '}
+                      {currentMonth} {liability.dueDay}
                       <br />
                       <span className="subtitle" style={{ fontWeight: 500 }}>
                         {isSoon ? `in ${daysUntilDue} days` : 'on schedule'}

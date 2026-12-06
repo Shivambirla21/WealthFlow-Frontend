@@ -4,7 +4,7 @@
 >
 > **How to use this file:** work top to bottom. One task = one branch (or one commit group) = one pull request. Tick the box only after every "Done when" line is true and CI is green. Never skip ahead, because later steps depend on earlier ones.
 
-**NEXT TASK:** `1.3` (update this line after every merged task)
+**NEXT TASK:** `5.1` (update this line after every merged task)
 
 Legend: `[x]` done, `[ ]` to do, `[~]` partly done. IDs like `3.4` are used in branch names and commit messages (`feat(3.4): add transactions api`).
 
@@ -130,7 +130,7 @@ Each task is its own commit. Add a test where it is practical.
   - In `AuthContext`, `userName` falls back to `'there'` (never a real name).
   - Initials fall back to `?`. Greeting uses first name or "there".
   - **Done when:** a user with no name sees "Good morning, there".
-- [ ] **1.3 Fix `TransactionModal`.**
+- [x] **1.3 Fix `TransactionModal`.**
   - Empty initial state (amount empty, merchant empty, today's date from `clock.js`).
   - Reset state whenever the modal opens or closes.
   - `onSave` receives `{ type, amountPaise, categoryId, merchant, dateISO, accountId, toAccountId, notes, recurring }`.
@@ -139,25 +139,25 @@ Each task is its own commit. Add a test where it is practical.
   - Replace `defaultProps` with default parameters.
   - Use `<label htmlFor>`, `<button type="button">` everywhere, a real close `<button aria-label="Close">`, tabs with `role="tablist"` and radios or `role="radio"` for categories.
   - **Done when:** typing values and saving passes exactly those values up; reopening shows an empty form.
-- [ ] **1.4 Audit all other modals and forms** (Recurring, Asset, Liability, Goal, Investment, Report, Settings, Login).
+- [x] **1.4 Audit all other modals and forms** (Recurring, Asset, Liability, Goal, Investment, Report, Settings, Login).
   - Same checklist as 1.3 for each. Record findings in the PR description.
   - These get replaced by the `Modal` and `Field` primitives in Step 2 and 6, so only fix blockers now (data discarded, demo defaults, `defaultProps`).
-- [ ] **1.5 Dates and greeting.**
+- [x] **1.5 Dates and greeting.**
   - Create `src/utils/clock.js`: `now()`, `today()`, `setClockForTests()`.
   - Replace every `new Date(2026, 9, 3)` and fixed "Oct 2026" label.
   - `getGreeting(hour)`: morning (5–11), afternoon (12–16), evening (17–21), night otherwise.
   - Compute "days until due" at render time, not at module load.
-- [ ] **1.6 Environment and deployment config.**
+- [x] **1.6 Environment and deployment config.**
   - `vite.config.js`: remove `loadEnv(.../server)` and the `define` block. Keep a dev-only proxy using `process.env.DEV_PROXY_TARGET` (default `http://localhost:5000`).
   - Create `src/config/env.js` exporting `API_BASE_URL` (`VITE_API_BASE_URL`, default `''`) and `AUTH_MODE` (`VITE_AUTH_MODE`: `mock` or `api`, default `mock`).
   - `src/api/auth.js` uses only `env.js`. Remove `VITE_BACKEND_URL` and `VITE_API_BASE`.
   - Update `.env.example` with all variables and comments.
   - `vercel.json`: replace legacy `builds` and `routes` with `{ "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }] }` plus security headers (see 7.7). Set Framework Preset to Vite in the Vercel dashboard.
   - **Done when:** `npm run build` works from a clean clone with no `../server` folder and no localhost URLs in `dist/`.
-- [ ] **1.7 Meta and titles.**
+- [x] **1.7 Meta and titles.**
   - `index.html`: `<title>WealthFlow</title>`, meta description, `theme-color` for both schemes.
   - Add `src/hooks/useDocumentTitle.js`; every page calls `useDocumentTitle('Budgets')` giving "Budgets · WealthFlow".
-- [ ] **1.8 Error model.**
+- [x] **1.8 Error model.**
   - Add `ApiError` (`status`, `code`, `message`, `details`) in `src/api/errors.js`.
   - `request()` in `auth.js` keeps status codes; separate "network", "unauthorized", "validation" and "server" cases.
   - Stop showing every failure as "Unable to reach the server".
@@ -169,37 +169,37 @@ Each task is its own commit. Add a test where it is practical.
 
 ### Step 2: Foundation (about 2 to 3 days)
 
-- [ ] **2.0 Test tooling.**
+- [x] **2.0 Test tooling.**
   - Add `vitest`, `jsdom`, `@testing-library/react`, `@testing-library/user-event`, `@testing-library/jest-dom`, `@vitest/coverage-v8`.
   - Scripts: `test` (`vitest run`), `test:watch`, `test:coverage`.
   - `vitest.config.js` (jsdom, setup file, coverage thresholds applied later in Step 8). Move the existing `networkError.test.js` to run under it.
-- [ ] **2.1 Utilities** in `src/utils/` with unit tests.
+- [x] **2.1 Utilities** in `src/utils/` with unit tests.
   - `money.js`: `toPaise(rupees)`, `fromPaise(paise)`, `formatMoney(paise, { currency, grouping, signed, compact })`, Indian vs international grouping, never floating-point math on money.
   - `percent.js`: `formatPercent`, `safeDivide`, `clamp`.
   - `date.js`: ISO helpers (`toISODate`, `parseISODate`, `addDays`, `addMonths`, `startOfMonth`, `endOfMonth`, `daysBetween`, `isSameMonth`, `formatDate`).
   - `id.js`: `newId()` using `crypto.randomUUID()`.
-- [ ] **2.2 Providers** in `src/context/` with hooks in `src/hooks/`.
+- [x] **2.2 Providers** in `src/context/` with hooks in `src/hooks/`.
   - `ToastProvider` and `useToast()`: `toast({ message, type, action: { label, onClick }, duration })`; stack, auto-dismiss, pause on hover, `aria-live="polite"`, Undo support.
   - `SettingsProvider` and `useSettings()`: currency (`INR` default), number grouping (`indian` or `international`), week start, financial year start; persists through the data layer (Step 3).
   - Remove the `currency` prop from pages and components; use `useSettings()` and `formatMoney`.
-- [ ] **2.3 Base CSS and tokens.**
+- [x] **2.3 Base CSS and tokens.**
   - Create `src/styles/base.css` imported from `index.css`: visible `:focus-visible` ring (`--focus-ring`), `prefers-reduced-motion` rules, `.sr-only`, scrollbar and selection styles.
   - Add tokens to `theme.css`: z-index scale (`--z-header: 30; --z-drawer: 40; --z-modal: 50; --z-toast: 60`), `--focus-ring`, status text colours that pass 4.5:1 on both themes (`--color-success-text`, `--color-warning-text`, `--color-danger-text`, `--color-primary-text`), chart palette tokens.
   - Fix light theme contrast for `#8B85FF` and `#A5A0FF` text and for pale green and amber text.
   - Map new tokens in `tailwind.config.js`.
-- [ ] **2.4 UI primitives** in `src/components/ui/`, one file each, Tailwind plus tokens, no inline `<style>`, each with a short usage comment and a unit test of its main behaviour.
+- [x] **2.4 UI primitives** in `src/components/ui/`, one file each, Tailwind plus tokens, no inline `<style>`, each with a short usage comment and a unit test of its main behaviour.
   - `Button` (variants: primary, secondary, ghost, danger; sizes; loading), `IconButton` (requires `aria-label`), `Card`, `Badge`, `Chip`, `Tabs` (roving tabindex, arrow keys), `Switch` (`role="switch"`, `aria-checked`), `Field` (label, hint, error, `htmlFor`), `Input`, `MoneyInput` (rupees in, paise out), `Select`, `DateInput`, `Textarea`, `Checkbox`, `RadioGroup`.
   - `Modal` (portal, `role="dialog"`, `aria-modal`, `aria-labelledby`, focus trap, Esc, outside click, return focus), `Drawer`, `ConfirmDialog` (typed confirmation option), `Popover`/`Menu` (keyboard navigable), `Tooltip`.
   - `ProgressBar` (with `role="progressbar"` and value text), `Table` (sortable headers with `aria-sort`), `Pagination`, `EmptyState`, `ErrorState` (retry), `Skeleton`, `Spinner`, `StatCard`, `MoneyText` (colour plus ▲/▼ and sign), `Kbd`.
-- [ ] **2.5 Chart primitives** in `src/components/ui/charts/`.
+- [x] **2.5 Chart primitives** in `src/components/ui/charts/`.
   - `ChartCard` (title, description, range tabs slot, loading, empty, error, "view as table" toggle).
   - `useChartColors()` reading CSS variables so charts follow the theme.
   - `ChartTooltip`, `Legend`, `Gauge` (SVG with `role="img"` and summary label), `Sparkline`, `DonutChart`, `CandleChart` (for the Wealth Chart).
   - Charts must be responsive (resize observer) and readable at 390px.
-- [ ] **2.6 Styling policy.**
+- [x] **2.6 Styling policy.**
   - New and touched components use Tailwind utilities with token classes (`bg-surface`, `text-content-muted`, `border-line`). Add `clsx` for conditional classes.
   - Shared global CSS only in `styles/`. Page-specific CSS is not allowed except for chart internals.
-- [ ] **2.7 Dev showcase.** Route `/dev/ui` (only when `import.meta.env.DEV`) rendering every primitive in all states, with a theme toggle.
+- [x] **2.7 Dev showcase.** Route `/dev/ui` (only when `import.meta.env.DEV`) rendering every primitive in all states, with a theme toggle.
 
 **Done when:** `/dev/ui` looks right in dark and light, and primitives have tests.
 
@@ -209,8 +209,8 @@ Each task is its own commit. Add a test where it is practical.
 
 Everything is local-first behind functions shaped like the future API. See `docs/DECISIONS.md` D1 to D6.
 
-- [ ] **3.1 Dependencies:** `zod`, `@tanstack/react-query`. Wrap the app in `QueryClientProvider`.
-- [ ] **3.2 Schemas** in `src/domain/schemas/` (zod). Money fields are integer paise; dates are ISO `YYYY-MM-DD` or full ISO timestamps.
+- [x] **3.1 Dependencies:** `zod`, `@tanstack/react-query`. Wrap the app in `QueryClientProvider`.
+- [x] **3.2 Schemas** in `src/domain/schemas/` (zod). Money fields are integer paise; dates are ISO `YYYY-MM-DD` or full ISO timestamps.
   - `Account { id, name, institution, type: bank|cash|credit-card|investment|loan|wallet, openingBalance, currency, archived, createdAt }`
   - `Category { id, name, icon, color, kind: income|expense, archived }`
   - `Transaction { id, type: income|expense|transfer, amount (>0), date, accountId, toAccountId?, categoryId?, merchant, notes, recurringId?, createdAt }`
@@ -223,15 +223,15 @@ Everything is local-first behind functions shaped like the future API. See `docs
   - `Settings { currency, grouping, weekStart, fyStart, theme, density, hideBalances, onboardingDone }`
   - `Snapshot { date, assets, liabilities, netWorth }`
   - `NotificationState { id, read, dismissed }` and `InsightState { id, dismissed }`
-- [ ] **3.3 Storage and client.**
+- [x] **3.3 Storage and client.**
   - `src/api/storage.js`: namespaced keys (`wf:v1:*`), JSON read and write, schema `version` with a `migrations` map, try/catch for quota and parse errors that emit a `storage-error` event (UI shows a banner in 7.8).
   - `src/api/client.js`: `localClient` with `list/get/create/update/remove` returning Promises, validating with zod, optional dev latency. Same interface the future HTTP client will use.
-- [ ] **3.4 Resource modules** in `src/api/`: `accounts.js`, `categories.js`, `transactions.js`, `budgets.js`, `goals.js` (with contributions), `assets.js`, `liabilities.js`, `holdings.js`, `recurring.js`, `settings.js`, `snapshots.js`, `notifications.js`. No component imports `localStorage` directly.
-- [ ] **3.5 Query hooks** in `src/hooks/queries/` (`useTransactions`, `useCreateTransaction`, and so on) with a central `queryKeys.js`. Use optimistic updates for create, update and delete; invalidate dependent queries (a transaction changes account balances, net worth, budgets, insights).
-- [ ] **3.6 Derived rules.** Account balance is `openingBalance + Σ transactions` and is never stored. Transfers move money between accounts and are excluded from income and expense totals. Deleting an account is "archive" if it has transactions.
-- [ ] **3.7 Snapshots.** `ensureSnapshot()` runs on app start and (debounced) after data changes; one snapshot per day, the last write wins. Net worth history for charts is built from these.
-- [ ] **3.8 Sample data.** `src/data/sample/` with realistic Indian data whose dates are relative to `today()` (never fixed). `loadSampleData()` is available from Onboarding and Settings only. No demo values anywhere else.
-- [ ] **3.9 Backup and reset.** `exportAll()` returns a versioned JSON, `importAll(file)` validates with zod and offers Replace or Merge, `resetAll()` needs typed confirmation. Settings gets the UI in 6.1.
+- [x] **3.4 Resource modules** in `src/api/`: `accounts.js`, `categories.js`, `transactions.js`, `budgets.js`, `goals.js` (with contributions), `assets.js`, `liabilities.js`, `holdings.js`, `recurring.js`, `settings.js`, `snapshots.js`, `notifications.js`. No component imports `localStorage` directly.
+- [x] **3.5 Query hooks** in `src/hooks/queries/` (`useTransactions`, `useCreateTransaction`, and so on) with a central `queryKeys.js`. Use optimistic updates for create, update and delete; invalidate dependent queries (a transaction changes account balances, net worth, budgets, insights).
+- [x] **3.6 Derived rules.** Account balance is `openingBalance + Σ transactions` and is never stored. Transfers move money between accounts and are excluded from income and expense totals. Deleting an account is "archive" if it has transactions.
+- [x] **3.7 Snapshots.** `ensureSnapshot()` runs on app start and (debounced) after data changes; one snapshot per day, the last write wins. Net worth history for charts is built from these.
+- [x] **3.8 Sample data.** `src/data/sample/` with realistic Indian data whose dates are relative to `today()` (never fixed). `loadSampleData()` is available from Onboarding and Settings only. No demo values anywhere else.
+- [x] **3.9 Backup and reset.** `exportAll()` returns a versioned JSON, `importAll(file)` validates with zod and offers Replace or Merge, `resetAll()` needs typed confirmation. Settings gets the UI in 6.1.
 
 **Done when:** data survives reload; export then import reproduces the exact data; every api function has a test.
 
@@ -241,17 +241,17 @@ Everything is local-first behind functions shaped like the future API. See `docs
 
 Pure functions in `src/domain/`, no React, no storage. Write tests first. Target 90% or more coverage for this folder. Required edge cases: empty data, zero, negative values, yearly billing, month boundaries, leap years, very large amounts.
 
-- [ ] **4.1 `netWorth.js`:** totals for assets and liabilities, net worth, change over a period, history from snapshots.
-- [ ] **4.2 `cashFlow.js`:** income, expenses, net, savings rate by period; by category; monthly series; transfers excluded.
-- [ ] **4.3 `budgets.js`:** spent per category and month, remaining, percent, status (`ok` below 80%, `near` 80 to 100, `over` above 100), overall summary.
-- [ ] **4.4 `goals.js`:** progress, remaining, projected completion date from the monthly contribution, status (`ahead`, `on-track`, `behind`), amount needed per month to hit the date.
-- [ ] **4.5 `liabilities.js`:** monthly interest = `balance × rate / 12`, amortization schedule, payoff date, total interest, extra-payment projection (highest rate first), debt-free date, credit-card utilization.
-- [ ] **4.6 `investments.js`:** value, invested, gain, return %, allocation by asset class, per-holding gain.
-- [ ] **4.7 `recurring.js`:** monthly equivalent (yearly ÷ 12, weekly × 52 ÷ 12), next due date, status (`upcoming`, `paid`, `overdue`), due within N days, calendar mapping.
-- [ ] **4.8 `velocity.js`:** wealth speed per minute, hour, day, month and year = income − expenses − loan interest + estimated asset growth. Asset growth comes from valuation history (last 90 days, annualised) and is marked `estimate`. Also the freedom clock (months to a chosen target).
-- [ ] **4.9 `insights.js`:** a rules engine returning `{ id, section, severity, title, explanation, metric, why, action: { label, to } }`. Rules: category up vs last month, budget over, budget near, subscription total, idle cash, goal ahead or behind, payment due soon, overdue payment, best cash-flow month, investment concentration. Each rule is a small function with tests.
-- [ ] **4.10 `health.js`:** score 0 to 100 from six weighted dimensions (savings, spending, debt, emergency fund, investments, goals). Document the weights in the file header.
-- [ ] **4.11 `notifications.js`:** derive the feed (budget warnings, due payments, goal milestones, large transactions above a settings threshold, unusual spending, system) with stable ids so read state can be saved.
+- [x] **4.1 `netWorth.js`:** totals for assets and liabilities, net worth, change over a period, history from snapshots.
+- [x] **4.2 `cashFlow.js`:** income, expenses, net, savings rate by period; by category; monthly series; transfers excluded.
+- [x] **4.3 `budgets.js`:** spent per category and month, remaining, percent, status (`ok` below 80%, `near` 80 to 100, `over` above 100), overall summary.
+- [x] **4.4 `goals.js`:** progress, remaining, projected completion date from the monthly contribution, status (`ahead`, `on-track`, `behind`), amount needed per month to hit the date.
+- [x] **4.5 `liabilities.js`:** monthly interest = `balance × rate / 12`, amortization schedule, payoff date, total interest, extra-payment projection (highest rate first), debt-free date, credit-card utilization.
+- [x] **4.6 `investments.js`:** value, invested, gain, return %, allocation by asset class, per-holding gain.
+- [x] **4.7 `recurring.js`:** monthly equivalent (yearly ÷ 12, weekly × 52 ÷ 12), next due date, status (`upcoming`, `paid`, `overdue`), due within N days, calendar mapping.
+- [x] **4.8 `velocity.js`:** wealth speed per minute, hour, day, month and year = income − expenses − loan interest + estimated asset growth. Asset growth comes from valuation history (last 90 days, annualised) and is marked `estimate`. Also the freedom clock (months to a chosen target).
+- [x] **4.9 `insights.js`:** a rules engine returning `{ id, section, severity, title, explanation, metric, why, action: { label, to } }`. Rules: category up vs last month, budget over, budget near, subscription total, idle cash, goal ahead or behind, payment due soon, overdue payment, best cash-flow month, investment concentration. Each rule is a small function with tests.
+- [x] **4.10 `health.js`:** score 0 to 100 from six weighted dimensions (savings, spending, debt, emergency fund, investments, goals). Document the weights in the file header.
+- [x] **4.11 `notifications.js`:** derive the feed (budget warnings, due payments, goal milestones, large transactions above a settings threshold, unusual spending, system) with stable ids so read state can be saved.
 
 **Done when:** coverage of `src/domain` is 90% or more and all tests pass.
 

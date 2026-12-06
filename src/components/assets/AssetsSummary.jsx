@@ -1,11 +1,14 @@
+import { useSettings } from '../../hooks/useSettings.js'
+
 export default function AssetsSummary({ assets }) {
+  const { currencySymbol, numberLocale } = useSettings()
   const totalValue = assets.reduce((sum, a) => sum + a.value, 0)
   const purchaseValue = assets.reduce((sum, a) => sum + a.purchaseValue, 0)
   const totalGain = totalValue - purchaseValue
   const gainPct = purchaseValue > 0 ? ((totalValue - purchaseValue) / purchaseValue) * 100 : 0
   const categories = new Set(assets.map((a) => a.categoryIndex)).size
 
-  const formatValue = (v) => '₹' + Math.round(Math.abs(v)).toLocaleString('en-IN')
+  const formatValue = (v) => currencySymbol + Math.round(Math.abs(v)).toLocaleString(numberLocale)
   const formatPct = (v) => v.toFixed(1) + '%'
 
   return (

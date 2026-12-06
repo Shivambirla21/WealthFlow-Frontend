@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react'
+import { now } from '../utils/clock.js'
 import GlobalHeader from '../components/layout/GlobalHeader.jsx'
 import SourceBreakdown from '../components/speedometer/SourceBreakdown.jsx'
 import VelocityGauge from '../components/speedometer/VelocityGauge.jsx'
+import { useDocumentTitle } from '@/hooks/useDocumentTitle.js'
+import { useSettings } from '../hooks/useSettings.js'
 
 const periods = {
   min: ['Minute', 'min', 1 / 43200, 2],
@@ -13,16 +16,16 @@ const periods = {
 
 const monthlyVelocity = 87000 - 58580 - 16590 + 9100 + 9250 - 650 + 700
 
-const formatAmount = (value, digits = 0) =>
-  Math.abs(value).toLocaleString('en-IN', {
-    minimumFractionDigits: digits,
-    maximumFractionDigits: digits,
-  })
-
-const formatSignedAmount = (value, digits = 2) =>
-  `${value >= 0 ? '+₹' : '−₹'}${formatAmount(value, digits)}`
-
 export default function SpeedometerPage() {
+  useDocumentTitle('Speedometer')
+  const { currencySymbol, numberLocale } = useSettings()
+  const formatAmount = (value, digits = 0) =>
+    Math.abs(value).toLocaleString(numberLocale, {
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits,
+    })
+  const formatSignedAmount = (value, digits = 2) =>
+    `${value >= 0 ? '+' : '−'}${currencySymbol}${formatAmount(value, digits)}`
   const [period, setPeriod] = useState('day')
   const [paused, setPaused] = useState(false)
   const [calm, setCalm] = useState(false)
@@ -39,8 +42,9 @@ export default function SpeedometerPage() {
     }
 
     const timer = window.setInterval(() => {
-      const now = new Date()
-      const secondsSinceMidnight = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds()
+      const current = now()
+      const secondsSinceMidnight =
+        current.getHours() * 3600 + current.getMinutes() * 60 + current.getSeconds()
 
       setNetWorth((currentValue) => currentValue + monthlyVelocity / 2592000)
       setSinceMidnight((monthlyVelocity / 2592000) * secondsSinceMidnight)
@@ -114,7 +118,10 @@ export default function SpeedometerPage() {
 
           <div className="speed-net-worth">
             <span>Net worth, {paused ? 'paused' : 'live'}</span>
-            <strong>₹{formatAmount(netWorth, calm ? 0 : 2)}</strong>
+            <strong>
+              {currencySymbol}
+              {formatAmount(netWorth, calm ? 0 : 2)}
+            </strong>
             <small>▲ {formatSignedAmount(sinceMidnight)} since midnight</small>
           </div>
         </div>
@@ -130,7 +137,8 @@ export default function SpeedometerPage() {
         <article className="speed-card metric">
           <span>🔥 Burn rate</span>
           <b className="negative">
-            ₹{formatAmount(75170 * selectedPeriod[2], selectedPeriod[3])} / {selectedPeriod[1]}
+            {currencySymbol}
+            {formatAmount(75170 * selectedPeriod[2], selectedPeriod[3])} / {selectedPeriod[1]}
           </b>
           <p>Your living costs and loan interest, even while you sleep.</p>
         </article>
@@ -138,11 +146,13 @@ export default function SpeedometerPage() {
         <article className="speed-card metric">
           <span>🏦 Loan interest ticking</span>
           <b className="negative">
-            ₹{formatAmount(16590 * selectedPeriod[2], selectedPeriod[3])} / {selectedPeriod[1]}
+            {currencySymbol}
+            {formatAmount(16590 * selectedPeriod[2], selectedPeriod[3])} / {selectedPeriod[1]}
           </b>
           <p>Across your home, personal, vehicle and card loans.</p>
           <small>
-            That's ₹{formatAmount(16590 * periods.hr[2], 2)} an hour, or ₹
+            That's {currencySymbol}
+            {formatAmount(16590 * periods.hr[2], 2)} an hour, or {currencySymbol}
             {formatAmount(16590 * periods.day[2], 0)} a day.
           </small>
         </article>
@@ -153,7 +163,7 @@ export default function SpeedometerPage() {
           <div className="freedom-track">
             <i />
           </div>
-          <p>to reach ₹5,00,000 net worth at your current speed (16.9% there).</p>
+          <p>to reach {currencySymbol}5,00,000 net worth at your current speed (16.9% there).</p>
         </article>
       </section>
 

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts'
+import { useSettings } from '../../hooks/useSettings.js'
 
 const periodOptions = [
   { id: 'monthly', label: 'Monthly' },
@@ -19,7 +20,8 @@ const generateCashFlowData = () => {
   ]
 }
 
-export default function CashFlowChart({ currency = '₹' }) {
+export default function CashFlowChart() {
+  const { currencySymbol: currency } = useSettings()
   const [selectedPeriod, setSelectedPeriod] = useState('monthly')
   const data = generateCashFlowData()
 

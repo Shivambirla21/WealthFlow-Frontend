@@ -1,4 +1,6 @@
-export default function TransactionSummary({ currency = '₹' }) {
+import { useSettings } from '../../hooks/useSettings.js'
+export default function TransactionSummary() {
+  const { currencySymbol: currency } = useSettings()
   const summary = [
     {
       label: 'Total',

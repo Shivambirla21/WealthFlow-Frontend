@@ -1,10 +1,12 @@
 /* eslint-disable jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events -- a11y triage deferred to Step 7; modals rebuilt with ui/ primitives in Step 6 */
 import { useState } from 'react'
+import { useSettings } from '../../hooks/useSettings.js'
 
 export default function AssetsList({ assets, categories, onEdit, onDelete, filterCategory }) {
+  const { currencySymbol, numberLocale } = useSettings()
   const [filter, setFilter] = useState(filterCategory || -1)
 
-  const formatValue = (v) => '₹' + Math.round(Math.abs(v)).toLocaleString('en-IN')
+  const formatValue = (v) => currencySymbol + Math.round(Math.abs(v)).toLocaleString(numberLocale)
   const formatPct = (v, p) => (p ? (((v - p) / p) * 100).toFixed(1) + '%' : '0.0%')
 
   const handleFilterClick = (catIndex) => {

@@ -1,3 +1,4 @@
+import { useSettings } from '../../hooks/useSettings.js'
 const monthNames = [
   'Jan',
   'Feb',
@@ -13,7 +14,8 @@ const monthNames = [
   'Dec',
 ]
 
-export default function GoalsDetail({ goal, currency = '₹', onContribute }) {
+export default function GoalsDetail({ goal, onContribute }) {
+  const { currencySymbol: currency } = useSettings()
   if (!goal) {
     return (
       <div className="goals-detail-placeholder">

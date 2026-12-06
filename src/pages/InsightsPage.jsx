@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import GlobalHeader from '../components/layout/GlobalHeader.jsx'
 import FinancialHealth from '../components/insights/FinancialHealth.jsx'
 import InsightCard from '../components/insights/InsightCard.jsx'
+import { useDocumentTitle } from '@/hooks/useDocumentTitle.js'
 
 const categories = [
   { name: 'Spending patterns', icon: '🛍' },
@@ -183,6 +184,7 @@ const initialInsights = [
 ]
 
 export default function InsightsPage() {
+  useDocumentTitle('Insights')
   const navigate = useNavigate()
   const [activeCategory, setActiveCategory] = useState(-1)
   const [insights, setInsights] = useState(initialInsights)

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSettings } from '../../hooks/useSettings.js'
 
 const paymentStatuses = [
   { id: 'upcoming', label: 'Upcoming' },
@@ -13,7 +14,8 @@ const payments = [
   { name: 'Insurance', date: 'Oct 12', amount: 12500 },
 ]
 
-export default function UpcomingPayments({ currency = '₹' }) {
+export default function UpcomingPayments() {
+  const { currencySymbol: currency } = useSettings()
   const [selectedStatus, setSelectedStatus] = useState('upcoming')
 
   return (

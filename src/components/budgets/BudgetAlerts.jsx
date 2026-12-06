@@ -1,3 +1,4 @@
+import { useSettings } from '../../hooks/useSettings.js'
 const alerts = [
   {
     type: 'over',
@@ -20,7 +21,8 @@ const alerts = [
   },
 ]
 
-export default function BudgetAlerts({ currency = '₹' }) {
+export default function BudgetAlerts() {
+  const { currencySymbol: currency } = useSettings()
   return (
     <div className="budget-alerts">
       <h3>Budget alerts</h3>

@@ -1,6 +1,7 @@
-const money = (value) => '₹' + Math.round(value).toLocaleString('en-IN')
+import { useSettings } from '../../hooks/useSettings.js'
 
 export default function RecurringSummary({ items, categories }) {
+  const { format: money } = useSettings()
   const monthly = items
     .filter((item) => categories[item.categoryIndex].variable)
     .reduce((sum, item) => sum + (item.billing === 'Yearly' ? item.amount / 12 : item.amount), 0)

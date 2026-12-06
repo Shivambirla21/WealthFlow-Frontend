@@ -1,10 +1,33 @@
+import { now } from '../../utils/clock.js'
+import { useSettings } from '../../hooks/useSettings.js'
+
+const monthNames = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+]
+
 export default function DebtAnalytics() {
-  const months = ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep']
+  const { currencySymbol, numberLocale } = useSettings()
+  const current = now()
+  const months = Array.from({ length: 6 }, (_, i) => {
+    const d = new Date(current.getFullYear(), current.getMonth() - 5 + i, 1)
+    return monthNames[d.getMonth()]
+  })
   const payments = [41200, 42635, 42635, 44900, 42635, 42635]
   const interest = [17400, 17200, 17000, 16900, 16800, 16600]
   const principal = payments.map((p, i) => p - interest[i])
 
-  const formatK = (v) => '₹' + (v / 1000).toFixed(1) + 'k'
+  const formatK = (v) => currencySymbol + (v / 1000).toFixed(1) + 'k'
 
   // Debt balance over time chart
   const N = 13
@@ -21,7 +44,7 @@ export default function DebtAnalytics() {
   const mn1 = 2000000
   const X1 = (i) => 20 + (i * (W1 - 40)) / (N - 1)
   const Y1 = (a) => H1 - 30 - ((H1 - 50) * (a - mn1)) / (mx1 - mn1)
-  const formatValue = (v) => '₹' + Math.round(v).toLocaleString('en-IN')
+  const formatValue = (v) => currencySymbol + Math.round(v).toLocaleString(numberLocale)
 
   const balancePath = balanceData.map((a, i) => `${i === 0 ? 'M' : 'L'}${X1(i)} ${Y1(a)}`).join(' ')
 
@@ -90,10 +113,13 @@ export default function DebtAnalytics() {
                 strokeWidth="3"
               />
               <text x={X1(0)} y={H1 - 8} fontSize="11" fill="#9CA3AF">
-                Oct '25
+                {(() => {
+                  const d = new Date(current.getFullYear(), current.getMonth() - 12, 1)
+                  return `${monthNames[d.getMonth()]} '${String(d.getFullYear()).slice(2)}`
+                })()}
               </text>
               <text x={X1(N - 1)} y={H1 - 8} fontSize="11" textAnchor="end" fill="#9CA3AF">
-                Oct '26
+                {`${monthNames[current.getMonth()]} '${String(current.getFullYear()).slice(2)}`}
               </text>
               <text x={X1(0)} y={Y1(balanceData[0]) - 10} fontSize="11" fill="#9CA3AF">
                 {formatValue(balanceData[0])}

@@ -3,6 +3,7 @@ import GlobalHeader from '../components/layout/GlobalHeader.jsx'
 import ReportCard from '../components/reports/ReportCard.jsx'
 import RecentReports from '../components/reports/RecentReports.jsx'
 import ReportPreview from '../components/reports/ReportPreview.jsx'
+import { useDocumentTitle } from '@/hooks/useDocumentTitle.js'
 
 const initialReports = [
   {
@@ -98,6 +99,7 @@ const recentReports = [
 ]
 
 export default function ReportsPage() {
+  useDocumentTitle('Reports')
   const [reports, setReports] = useState(initialReports)
   const period = 'September 2026'
   const [previewIndex, setPreviewIndex] = useState(null)

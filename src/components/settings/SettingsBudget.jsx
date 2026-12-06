@@ -1,3 +1,4 @@
+import { useSettings } from '../../hooks/useSettings.js'
 /* eslint-disable jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events -- a11y triage deferred to Step 7; modals rebuilt with ui/ primitives in Step 6 */
 import { useState } from 'react'
 
@@ -6,7 +7,8 @@ const Toggle = ({ on, onChange }) => (
 )
 
 export default function SettingsBudget() {
-  const [defaultBudget, setDefaultBudget] = useState('₹60,000')
+  const { currencySymbol } = useSettings()
+  const [defaultBudget, setDefaultBudget] = useState(`${currencySymbol}60,000`)
   const [monthStart, setMonthStart] = useState('1st')
   const [alertThreshold, setAlertThreshold] = useState(80)
   const [rollover, setRollover] = useState(false)

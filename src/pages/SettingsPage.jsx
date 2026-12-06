@@ -12,8 +12,10 @@ import SettingsCurrency from '../components/settings/SettingsCurrency.jsx'
 import SettingsPrivacy from '../components/settings/SettingsPrivacy.jsx'
 import SettingsExport from '../components/settings/SettingsExport.jsx'
 import SettingsDelete from '../components/settings/SettingsDelete.jsx'
+import { useDocumentTitle } from '@/hooks/useDocumentTitle.js'
 
 export default function SettingsPage() {
+  useDocumentTitle('Settings')
   const [activeSection, setActiveSection] = useState('profile')
 
   const sectionComponents = {

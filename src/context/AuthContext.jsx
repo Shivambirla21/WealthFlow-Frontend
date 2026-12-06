@@ -7,6 +7,7 @@ import {
   signOutUser,
   signUpWithEmail,
 } from '../api/auth.js'
+import { isApiError } from '../api/errors.js'
 import { getConnectionErrorMessage } from '../utils/networkError.js'
 import { getDemoUser } from '../data/sample/demoUsers.js'
 import { AuthContext } from './auth-context.js'
@@ -63,13 +64,16 @@ export default function AuthProvider({ children }) {
           .slice(0, 2)
       : '?'
 
+    const toAuthError = (error) =>
+      isApiError(error) ? error : new Error(getConnectionErrorMessage(error))
+
     const signIn = async (email, password) => {
       try {
         const user = await signInWithEmail(email, password)
         setCurrentUser(user)
         return user
       } catch (error) {
-        throw new Error(getConnectionErrorMessage(error))
+        throw toAuthError(error)
       }
     }
 
@@ -79,7 +83,7 @@ export default function AuthProvider({ children }) {
         setCurrentUser(user)
         return user
       } catch (error) {
-        throw new Error(getConnectionErrorMessage(error))
+        throw toAuthError(error)
       }
     }
 

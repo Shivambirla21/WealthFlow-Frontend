@@ -1,3 +1,4 @@
+import { useSettings } from '../../hooks/useSettings.js'
 /* eslint-disable jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events -- a11y triage deferred to Step 7; modals rebuilt with ui/ primitives in Step 6 */
 import { useState } from 'react'
 import { useTheme } from '../../hooks/useTheme.js'
@@ -18,6 +19,7 @@ const Toggle = ({ on, onChange }) => (
 )
 
 export default function SettingsAppearance() {
+  const { currencySymbol } = useSettings()
   const { theme, setTheme } = useTheme()
   const [density, setDensity] = useState('comfortable')
   const [accentColor, setAccentColor] = useState('#635BFF')
@@ -114,7 +116,7 @@ export default function SettingsAppearance() {
       <div className="preview">
         <div>
           <div className="subtitle">Preview</div>
-          <b>₹84,620</b>
+          <b>{currencySymbol}84,620</b>
           <span style={{ color: 'var(--success)', fontWeight: 600, fontSize: 13 }}>▲ +8.4%</span>
         </div>
         <span className="bar"></span>

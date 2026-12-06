@@ -1,4 +1,8 @@
+import { useState } from 'react'
+import { now } from '../utils/clock.js'
+import { getGreeting } from '../utils/greeting.js'
 import GlobalHeader from '../components/layout/GlobalHeader.jsx'
+import TransactionModal from '../components/transactions/TransactionModal.jsx'
 import StatCards from '../components/dashboard/StatCards'
 import NetWorthChart from '../components/dashboard/NetWorthChart'
 import CashFlowChart from '../components/dashboard/CashFlowChart'
@@ -9,43 +13,49 @@ import UpcomingPayments from '../components/dashboard/UpcomingPayments'
 import FinancialInsights from '../components/dashboard/FinancialInsights'
 import GoalsProgress from '../components/dashboard/GoalsProgress'
 import { useAuth } from '../hooks/useAuth.js'
+import { useDocumentTitle } from '@/hooks/useDocumentTitle.js'
 
-export default function DashboardPage({ currency = '₹' }) {
+export default function DashboardPage() {
+  useDocumentTitle('Dashboard')
   const { userName } = useAuth()
+  const [showModal, setShowModal] = useState(false)
 
   return (
     <>
       <main className="dashboard-main">
         <GlobalHeader
-          title={`Good morning, ${userName.split(' ')[0]}`}
+          title={`Good ${getGreeting(now().getHours())}, ${userName.split(' ')[0]}`}
           subtitle="Here's your financial overview for today"
           showSearch={true}
           showAddButton={true}
           addButtonText="Add transaction"
+          onAddClick={() => setShowModal(true)}
         />
 
-        <StatCards currency={currency} />
+        <StatCards />
 
         <div className="dashboard-row" style={{ gridTemplateColumns: '2fr 1fr' }}>
-          <NetWorthChart currency={currency} />
-          <CashFlowChart currency={currency} />
+          <NetWorthChart />
+          <CashFlowChart />
         </div>
 
         <div className="dashboard-row" style={{ gridTemplateColumns: '1.2fr 1fr' }}>
-          <SpendingBreakdown currency={currency} />
-          <BudgetHealth currency={currency} />
+          <SpendingBreakdown />
+          <BudgetHealth />
         </div>
 
         <div className="dashboard-row" style={{ gridTemplateColumns: '1.6fr 1fr' }}>
-          <RecentTransactions currency={currency} />
-          <UpcomingPayments currency={currency} />
+          <RecentTransactions />
+          <UpcomingPayments />
         </div>
 
         <div className="dashboard-row" style={{ gridTemplateColumns: '1fr 1fr' }}>
           <FinancialInsights />
-          <GoalsProgress currency={currency} />
+          <GoalsProgress />
         </div>
       </main>
+
+      <TransactionModal isOpen={showModal} onClose={() => setShowModal(false)} />
 
       <style>{`
         html[data-theme="dark"] .chart-card {

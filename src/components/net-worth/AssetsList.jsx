@@ -1,3 +1,4 @@
+import { useSettings } from '../../hooks/useSettings.js'
 const assets = [
   {
     name: 'Cash',
@@ -33,7 +34,8 @@ const assets = [
   },
 ]
 
-export default function AssetsList({ currency = '₹', total = 105820 }) {
+export default function AssetsList({ total = 105820 }) {
+  const { currencySymbol: currency } = useSettings()
   const formatCurrency = (value) => `${currency}${value.toLocaleString('en-IN')}`
 
   return (

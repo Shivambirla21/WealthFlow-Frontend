@@ -2,8 +2,10 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth.js'
 import Logo from '../components/Logo.jsx'
+import { useDocumentTitle } from '@/hooks/useDocumentTitle.js'
 
 export default function LoginPage({ mode = 'login' }) {
+  useDocumentTitle(mode === 'login' ? 'Log in' : 'Sign up')
   const isSignUp = mode === 'signup'
   const navigate = useNavigate()
   const { signIn, signUp, signInWithGoogle } = useAuth()

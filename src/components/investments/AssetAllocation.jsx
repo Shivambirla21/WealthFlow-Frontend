@@ -1,6 +1,8 @@
 import { useState } from 'react'
+import { useSettings } from '../../hooks/useSettings.js'
 
 export default function AssetAllocation({ onFilterChange }) {
+  const { currencySymbol, numberLocale } = useSettings()
   const [selectedClass, setSelectedClass] = useState('All')
 
   const assets = [
@@ -21,7 +23,7 @@ export default function AssetAllocation({ onFilterChange }) {
     if (onFilterChange) onFilterChange(newSelection)
   }
 
-  const formatValue = (v) => '₹' + Math.round(v).toLocaleString('en-IN')
+  const formatValue = (v) => currencySymbol + Math.round(v).toLocaleString(numberLocale)
 
   let offset = 0
   const donutSlices = assets.map((a) => {
@@ -71,7 +73,7 @@ export default function AssetAllocation({ onFilterChange }) {
               fontWeight="700"
               fill="var(--text)"
             >
-              ₹12.84L
+              {currencySymbol}12.84L
             </text>
           </svg>
         </div>
@@ -99,7 +101,7 @@ export default function AssetAllocation({ onFilterChange }) {
                   </td>
                   <td>{formatValue(a.value)}</td>
                   <td>{pct.toFixed(1)}%</td>
-                  <td className="up">▲ +{formatValue(a.gain).slice(1).replace(/^/, '₹')}</td>
+                  <td className="up">▲ +{formatValue(a.gain)}</td>
                 </tr>
               )
             })}

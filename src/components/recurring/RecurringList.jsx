@@ -1,4 +1,4 @@
-const money = (value) => '₹' + Math.round(value).toLocaleString('en-IN')
+import { useSettings } from '../../hooks/useSettings.js'
 
 export default function RecurringList({
   items,
@@ -9,6 +9,7 @@ export default function RecurringList({
   onCategoryChange,
   onMarkPaid,
 }) {
+  const { format: money } = useSettings()
   const tabs = ['All', 'Upcoming', 'Paid', 'Overdue']
   const filtered = items.filter(
     (item) =>

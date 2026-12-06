@@ -1,3 +1,4 @@
+import { useSettings } from '../../hooks/useSettings.js'
 const transactions = [
   {
     merchant: 'Apple',
@@ -11,7 +12,8 @@ const transactions = [
   { merchant: 'Amazon', category: 'Shopping', account: 'ICICI Card', date: 'Sep 24', amount: -340 },
 ]
 
-export default function RecentTransactions({ currency = '₹' }) {
+export default function RecentTransactions() {
+  const { currencySymbol: currency } = useSettings()
   return (
     <div className="chart-card">
       <div className="chart-header">
