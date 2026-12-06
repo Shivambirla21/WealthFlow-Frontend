@@ -4,7 +4,7 @@
 >
 > **How to use this file:** work top to bottom. One task = one branch (or one commit group) = one pull request. Tick the box only after every "Done when" line is true and CI is green. Never skip ahead, because later steps depend on earlier ones.
 
-**NEXT TASK:** `5.3` (update this line after every merged task)
+**NEXT TASK:** `5.4` (update this line after every merged task)
 
 Legend: `[x]` done, `[ ]` to do, `[~]` partly done. IDs like `3.4` are used in branch names and commit messages (`feat(3.4): add transactions api`).
 
@@ -263,7 +263,7 @@ Pure functions in `src/domain/`, no React, no storage. Write tests first. Target
 - [x] **5.2 Sidebar.**
   - Group items: **Overview** (Speedometer, Wealth Chart, Overview), **Money** (Transactions, Budgets, Cash Flow, Recurring, Accounts), **Wealth** (Net Worth, Assets, Liabilities, Investments, Goals), **Insights** (Insights, Reports).
   - Remember the collapsed state in settings; `aria-label` and `aria-expanded` on the toggle; remove the `flushSync` workaround.
-- [ ] **5.3 Responsive navigation.**
+- [x] **5.3 Responsive navigation.**
   - 1280px and up: full sidebar. 768 to 1279px: icon rail.
   - Below 768px: a bottom bar (Home, Transactions, Goals, Insights, More) plus a floating "+" button; "More" opens the full navigation as a drawer.
 - [ ] **5.4 Header features.**

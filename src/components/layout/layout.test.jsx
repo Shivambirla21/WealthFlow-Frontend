@@ -5,11 +5,22 @@ import AppShell from './AppShell.jsx'
 import PageContainer from './PageContainer.jsx'
 import PageHeader from './PageHeader.jsx'
 import ThemeProvider from '../../context/ThemeContext.jsx'
+import { AuthContext } from '../../context/auth-context.js'
+
+const authValue = {
+  userName: 'Test User',
+  userInitials: 'TU',
+  signOut: () => {},
+  user: null,
+  loading: false,
+}
 
 function renderShell(ui) {
   return render(
     <MemoryRouter>
-      <ThemeProvider>{ui}</ThemeProvider>
+      <ThemeProvider>
+        <AuthContext.Provider value={authValue}>{ui}</AuthContext.Provider>
+      </ThemeProvider>
     </MemoryRouter>,
   )
 }

@@ -10,43 +10,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
  * Collapsed state persists via settings.sidebarCollapsed. The toggle
  * exposes aria-expanded; nav items keep title tooltips when collapsed.
  */
-const navGroups = [
-  {
-    label: 'Overview',
-    items: [
-      { to: '/speedometer', label: 'Speedometer', icon: NavigationIcons.Speedometer },
-      { to: '/wealth-chart', label: 'Wealth Chart', icon: NavigationIcons.WealthChart },
-      { to: '/dashboard', label: 'Overview', icon: NavigationIcons.Overview },
-    ],
-  },
-  {
-    label: 'Money',
-    items: [
-      { to: '/transactions', label: 'Transactions', icon: NavigationIcons.Transactions },
-      { to: '/budgets', label: 'Budgets', icon: NavigationIcons.Budgets },
-      { to: '/cash-flow', label: 'Cash Flow', icon: NavigationIcons.CashFlow },
-      { to: '/recurring', label: 'Recurring', icon: NavigationIcons.Recurring },
-      { to: '/accounts', label: 'Accounts', icon: NavigationIcons.Accounts },
-    ],
-  },
-  {
-    label: 'Wealth',
-    items: [
-      { to: '/net-worth', label: 'Net Worth', icon: NavigationIcons.NetWorth },
-      { to: '/assets', label: 'Assets', icon: NavigationIcons.Assets },
-      { to: '/liabilities', label: 'Liabilities', icon: NavigationIcons.Liabilities },
-      { to: '/investments', label: 'Investments', icon: NavigationIcons.Investments },
-      { to: '/goals', label: 'Goals', icon: NavigationIcons.Goals },
-    ],
-  },
-  {
-    label: 'Insights',
-    items: [
-      { to: '/insights', label: 'Insights', icon: NavigationIcons.Insights },
-      { to: '/reports', label: 'Reports', icon: NavigationIcons.Reports },
-    ],
-  },
-]
+import { navGroups } from './navConfig.js'
 
 function NavItem({ item, isCollapsed }) {
   const IconComponent = item.icon
@@ -359,6 +323,51 @@ export default function GlobalSidebar() {
 
         .global-sidebar.collapsed .sign-out {
           justify-content: center;
+        }
+
+        /* 768–1279px: icon rail regardless of collapsed preference. */
+        @media (min-width: 768px) and (max-width: 1279px) {
+          .global-sidebar {
+            width: 72px;
+            padding: 20px 12px;
+          }
+
+          .sidebar-logo .wf-logo,
+          .sidebar-logo svg {
+            display: none;
+          }
+
+          .nav-group-label {
+            display: none;
+          }
+
+          .nav-group + .nav-group {
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid var(--border);
+          }
+
+          .nav-item {
+            justify-content: center;
+            padding: 10px;
+          }
+
+          .nav-label,
+          .user-name {
+            display: none;
+          }
+
+          .user-profile {
+            justify-content: center;
+            padding: 10px;
+          }
+        }
+
+        /* Below 768px the bottom bar + drawer take over. */
+        @media (max-width: 767px) {
+          .global-sidebar {
+            display: none;
+          }
         }
       `}</style>
     </aside>

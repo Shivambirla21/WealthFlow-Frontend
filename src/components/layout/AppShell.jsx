@@ -1,4 +1,5 @@
 import GlobalSidebar from './GlobalSidebar.jsx'
+import MobileNav from './MobileNav.jsx'
 
 /*
  * AppShell — authenticated app frame (plan 5.1).
@@ -19,6 +20,7 @@ export default function AppShell({ children, sidebar }) {
       <main id="main" className="app-main" tabIndex={-1}>
         {children}
       </main>
+      <MobileNav />
       <style>{`
         .app-shell {
           display: flex;
@@ -58,6 +60,13 @@ export default function AppShell({ children, sidebar }) {
 
         .skip-link:focus-visible {
           top: 12px;
+        }
+
+        /* Leave room for the mobile bottom bar under 768px. */
+        @media (max-width: 767px) {
+          .app-main {
+            padding-bottom: 72px;
+          }
         }
       `}</style>
     </div>
