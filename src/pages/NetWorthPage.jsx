@@ -4,11 +4,8 @@ import NetWorthChart from '../components/net-worth/NetWorthChart'
 import AssetsList from '../components/net-worth/AssetsList'
 import LiabilitiesList from '../components/net-worth/LiabilitiesList'
 import AssetsVsLiabilities from '../components/net-worth/AssetsVsLiabilities'
-import { useAuth } from '../context/AuthContext.jsx'
 
 export default function NetWorthPage() {
-  const { toggleTheme } = useAuth()
-
   const handleThemeToggle = () => {
     const html = document.documentElement
     html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark'

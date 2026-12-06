@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from 'react'
-import { useAuth } from '../context/AuthContext.jsx'
 import GlobalHeader from '../components/layout/GlobalHeader.jsx'
 import WealthChart from '../components/wealth-chart/WealthChart.jsx'
 import {
@@ -26,7 +25,6 @@ const CHART_TYPES = [
 ]
 
 export default function WealthChartPage() {
-  const { toggleTheme } = useAuth()
   const [timeframe, setTimeframe] = useState('1D')
   const [series, setSeries] = useState('n')
   const [chartType, setChartType] = useState('candles')
@@ -34,7 +32,7 @@ export default function WealthChartPage() {
   const [showEvents, setShowEvents] = useState(true)
   const [paused, setPaused] = useState(false)
   const [refresh, setRefresh] = useState(0)
-  const [error, setError] = useState(null)
+  const [error] = useState(null)
 
   const handleThemeToggle = () => {
     const html = document.documentElement
@@ -49,7 +47,6 @@ export default function WealthChartPage() {
       return result
     } catch (e) {
       console.error('Error creating wealth series:', e)
-      setError(e.message)
       return []
     }
   }, [timeframe, series])
@@ -65,7 +62,6 @@ export default function WealthChartPage() {
       return nextCandles
     } catch (e) {
       console.error('Error processing candles:', e)
-      setError(e.message)
       return []
     }
   }, [baseCandles, refresh])
@@ -133,7 +129,7 @@ export default function WealthChartPage() {
                   className={`wealth-range-change ${rangeChange >= 0 ? 'is-positive' : 'is-negative'}`}
                 >
                   {current
-                    ? `${rangeChange >= 0 ? '▲ +' : '▼ −'}₹{formatINR(amountChange)} (${Math.abs(rangeChange).toFixed(2)}%)`
+                    ? `${rangeChange >= 0 ? '▲ +' : '▼ −'}₹${formatINR(amountChange)} (${Math.abs(rangeChange).toFixed(2)}%)`
                     : 'Loading...'}
                   <span> this range</span>
                 </div>

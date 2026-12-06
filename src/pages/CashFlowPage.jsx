@@ -4,11 +4,8 @@ import IncomeVsExpenses from '../components/cash-flow/IncomeVsExpenses'
 import CashFlowTrend from '../components/cash-flow/CashFlowTrend'
 import CashFlowByCategory from '../components/cash-flow/CashFlowByCategory'
 import MonthlyComparison from '../components/cash-flow/MonthlyComparison'
-import { useAuth } from '../context/AuthContext.jsx'
 
 export default function CashFlowPage() {
-  const { toggleTheme } = useAuth()
-
   const handleThemeToggle = () => {
     const html = document.documentElement
     html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark'

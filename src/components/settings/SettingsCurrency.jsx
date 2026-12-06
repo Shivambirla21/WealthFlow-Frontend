@@ -1,4 +1,16 @@
+/* eslint-disable jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events -- a11y triage deferred to Step 7; modals rebuilt with ui/ primitives in Step 6 */
 import { useState } from 'react'
+
+const OptionButtons = ({ options, selected, onSelect }) => (
+  <div className="options">
+    {options.map((opt, i) => (
+      <div key={i} className={selected === i ? 'on' : ''} onClick={() => onSelect(i)}>
+        {opt[0]}
+        {opt[1] && <small>{opt[1]}</small>}
+      </div>
+    ))}
+  </div>
+)
 
 export default function SettingsCurrency() {
   const [selectedCurrency, setSelectedCurrency] = useState(0)
@@ -10,17 +22,6 @@ export default function SettingsCurrency() {
     { symbol: '€', code: 'EUR' },
     { symbol: '£', code: 'GBP' },
   ]
-
-  const OptionButtons = ({ options, selected, onSelect }) => (
-    <div className="options">
-      {options.map((opt, i) => (
-        <div key={i} className={selected === i ? 'on' : ''} onClick={() => onSelect(i)}>
-          {opt[0]}
-          {opt[1] && <small>{opt[1]}</small>}
-        </div>
-      ))}
-    </div>
-  )
 
   return (
     <div className="settings-card">

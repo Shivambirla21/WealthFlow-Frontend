@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { Search, X } from 'lucide-react'
-import { ActionIcons } from '../Icon.jsx'
 
 export default function GlobalHeader({
   title,

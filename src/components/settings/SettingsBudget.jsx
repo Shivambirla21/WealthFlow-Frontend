@@ -1,4 +1,9 @@
+/* eslint-disable jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events -- a11y triage deferred to Step 7; modals rebuilt with ui/ primitives in Step 6 */
 import { useState } from 'react'
+
+const Toggle = ({ on, onChange }) => (
+  <div className={`toggle ${on ? 'on' : ''}`} onClick={() => onChange(!on)}></div>
+)
 
 export default function SettingsBudget() {
   const [defaultBudget, setDefaultBudget] = useState('₹60,000')
@@ -6,10 +11,6 @@ export default function SettingsBudget() {
   const [alertThreshold, setAlertThreshold] = useState(80)
   const [rollover, setRollover] = useState(false)
   const [autoFill, setAutoFill] = useState(true)
-
-  const Toggle = ({ on, onChange }) => (
-    <div className={`toggle ${on ? 'on' : ''}`} onClick={() => onChange(!on)}></div>
-  )
 
   return (
     <div className="settings-card">

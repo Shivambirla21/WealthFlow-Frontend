@@ -24,7 +24,7 @@ export default function AssetAllocation({ onFilterChange }) {
   const formatValue = (v) => '₹' + Math.round(v).toLocaleString('en-IN')
 
   let offset = 0
-  const donutSlices = assets.map((a, i) => {
+  const donutSlices = assets.map((a) => {
     const pct = (a.value / total) * 100
     const slice = (
       <circle

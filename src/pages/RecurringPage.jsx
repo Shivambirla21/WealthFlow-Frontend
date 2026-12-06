@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useAuth } from '../context/AuthContext.jsx'
+
 import GlobalHeader from '../components/layout/GlobalHeader.jsx'
 import RecurringSummary from '../components/recurring/RecurringSummary.jsx'
 import PaymentCalendar from '../components/recurring/PaymentCalendar.jsx'
@@ -60,7 +60,6 @@ const initialItems = seed.map((row, index) => {
 })
 
 export default function RecurringPage() {
-  const { toggleTheme } = useAuth()
   const [items, setItems] = useState(initialItems)
   const [activeTab, setActiveTab] = useState('All')
   const [activeCategory, setActiveCategory] = useState(-1)

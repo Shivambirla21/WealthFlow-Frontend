@@ -4,7 +4,7 @@
 >
 > **How to use this file:** work top to bottom. One task = one branch (or one commit group) = one pull request. Tick the box only after every "Done when" line is true and CI is green. Never skip ahead, because later steps depend on earlier ones.
 
-**NEXT TASK:** `0.8` (update this line after every merged task)
+**NEXT TASK:** `1.1` (update this line after every merged task)
 
 Legend: `[x]` done, `[ ]` to do, `[~]` partly done. IDs like `3.4` are used in branch names and commit messages (`feat(3.4): add transactions api`).
 
@@ -104,7 +104,7 @@ Estimated effort for one developer working with an AI agent: about 5 weeks.
   - `components/networth` → `components/net-worth`
   - keep `wealth-chart`, `speedometer`, `budgets`, `goals`, etc.
 - [x] **0.7** Remove dead code: `TransactionsHeader.jsx` if unused, `.dashboard-container` rules, `.header-center` rules, `.muted` in Speedometer, unused imports and variables, `ICON_GUIDE.md` moved to `docs/`.
-- [ ] **0.8** Make ESLint pass clean.
+- [x] **0.8** Make ESLint pass clean.
   - Confirm `jsx-a11y/recommended` is in `eslint.config.js`.
   - Fix unused variables (for example `toggleTheme` in Dashboard and Recurring).
   - Fix `react-refresh/only-export-components` (move `useAuth` to `hooks/` later in 1.1).

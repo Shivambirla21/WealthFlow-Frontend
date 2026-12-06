@@ -1,3 +1,4 @@
+/* eslint-disable jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events -- a11y triage deferred to Step 7; modals rebuilt with ui/ primitives in Step 6 */
 import { useState } from 'react'
 import GlobalHeader from '../components/layout/GlobalHeader.jsx'
 import AssetsSummary from '../components/assets/AssetsSummary.jsx'

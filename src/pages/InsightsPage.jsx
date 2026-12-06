@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { useAuth } from '../context/AuthContext.jsx'
+
 import GlobalHeader from '../components/layout/GlobalHeader.jsx'
 import FinancialHealth from '../components/insights/FinancialHealth.jsx'
 import InsightCard from '../components/insights/InsightCard.jsx'
@@ -183,9 +183,7 @@ const initialInsights = [
 ]
 
 export default function InsightsPage() {
-  const { toggleTheme } = useAuth()
   const navigate = useNavigate()
-  const [period, setPeriod] = useState('September 2026')
   const [activeCategory, setActiveCategory] = useState(-1)
   const [insights, setInsights] = useState(initialInsights)
   const [expanded, setExpanded] = useState({})
@@ -203,10 +201,12 @@ export default function InsightsPage() {
     .sort((a, b) => b.priority - a.priority)
     .slice(0, 3)
 
+  const toastTimer = useRef(null)
+
   const showToast = (message) => {
     setToast(message)
-    window.clearTimeout(window.__wealthFlowInsightToast)
-    window.__wealthFlowInsightToast = window.setTimeout(() => setToast(''), 2800)
+    window.clearTimeout(toastTimer.current)
+    toastTimer.current = window.setTimeout(() => setToast(''), 2800)
   }
 
   const dismissInsight = (id) => {

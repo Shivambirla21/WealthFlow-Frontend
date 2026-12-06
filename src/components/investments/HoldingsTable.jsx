@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-export default function HoldingsTable({ assetFilter }) {
+export default function HoldingsTable() {
   const [searchQuery, setSearchQuery] = useState('')
   const [filterClass, setFilterClass] = useState('All')
   const [sortKey, setSortKey] = useState('v')

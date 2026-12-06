@@ -3,7 +3,7 @@ import { flushSync } from 'react-dom'
 import { NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext.jsx'
 import Logo from '../../components/Logo.jsx'
-import { NavigationIcons, UserIcons, ActionIcons } from '../Icon.jsx'
+import { NavigationIcons, UserIcons } from '../iconSets.js'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 
 const navItems = [

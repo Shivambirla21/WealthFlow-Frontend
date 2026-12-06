@@ -7,10 +7,8 @@ import BudgetVsActual from '../components/budgets/BudgetVsActual'
 import BudgetAlerts from '../components/budgets/BudgetAlerts'
 import MonthlySpending from '../components/budgets/MonthlySpending'
 import BudgetUtilization from '../components/budgets/BudgetUtilization'
-import { useAuth } from '../context/AuthContext.jsx'
 
 export default function BudgetsPage() {
-  const { toggleTheme } = useAuth()
   const [filter, setFilter] = useState('all')
 
   const handleThemeToggle = () => {

@@ -1,3 +1,4 @@
+/* eslint-disable jsx-a11y/no-static-element-interactions -- a11y triage deferred to Step 7; modals rebuilt with ui/ primitives in Step 6 */
 import { useEffect, useState } from 'react'
 
 const initialForm = {
@@ -13,9 +14,11 @@ const initialForm = {
 export default function RecurringModal({ isOpen, onClose, onSave, categories }) {
   const [form, setForm] = useState(initialForm)
 
+  /* eslint-disable react-hooks/set-state-in-effect -- reset form when modal opens */
   useEffect(() => {
     if (isOpen) setForm(initialForm)
   }, [isOpen])
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   if (!isOpen) return null
 

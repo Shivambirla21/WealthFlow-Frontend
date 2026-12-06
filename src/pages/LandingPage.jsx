@@ -546,7 +546,9 @@ export default function LandingPage() {
               </p>
               <div className="nl">
                 <div>Enter your email</div>
-                <a className="btn p">Subscribe</a>
+                <button type="button" className="btn p">
+                  Subscribe
+                </button>
               </div>
               <div className="soc">
                 <i>X</i>

@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { useAuth } from '../context/AuthContext.jsx'
 import GlobalHeader from '../components/layout/GlobalHeader.jsx'
 import SourceBreakdown from '../components/speedometer/SourceBreakdown.jsx'
 import VelocityGauge from '../components/speedometer/VelocityGauge.jsx'
@@ -24,7 +23,6 @@ const formatSignedAmount = (value, digits = 2) =>
   `${value >= 0 ? '+₹' : '−₹'}${formatAmount(value, digits)}`
 
 export default function SpeedometerPage() {
-  const { toggleTheme } = useAuth()
   const [period, setPeriod] = useState('day')
   const [paused, setPaused] = useState(false)
   const [calm, setCalm] = useState(false)

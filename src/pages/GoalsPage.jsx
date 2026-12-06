@@ -3,82 +3,10 @@ import GlobalHeader from '../components/layout/GlobalHeader.jsx'
 import GoalsSummary from '../components/goals/GoalsSummary'
 import GoalsGrid from '../components/goals/GoalsGrid'
 import GoalsDetail from '../components/goals/GoalsDetail'
-import { useAuth } from '../context/AuthContext.jsx'
-
-const allGoals = [
-  {
-    id: 1,
-    name: 'Emergency Fund',
-    icon: '🛟',
-    current: 145000,
-    target: 200000,
-    monthly: 10000,
-    startMonth: 9,
-    targetDate: 'Jun 2027',
-    color: '#14B8A6',
-  },
-  {
-    id: 2,
-    name: 'Vacation',
-    icon: '🏝',
-    current: 60000,
-    target: 150000,
-    monthly: 15000,
-    startMonth: 6,
-    targetDate: 'Apr 2027',
-    color: '#F59E0B',
-  },
-  {
-    id: 3,
-    name: 'New Laptop',
-    icon: '💻',
-    current: 60000,
-    target: 120000,
-    monthly: 12000,
-    startMonth: 3,
-    targetDate: 'Jan 2027',
-    color: '#635BFF',
-  },
-  {
-    id: 4,
-    name: 'Car',
-    icon: '🚗',
-    current: 180000,
-    target: 800000,
-    monthly: 25000,
-    startMonth: 0,
-    targetDate: 'Dec 2028',
-    color: '#60A5FA',
-  },
-  {
-    id: 5,
-    name: 'House',
-    icon: '🏠',
-    current: 400000,
-    target: 5000000,
-    monthly: 50000,
-    startMonth: 0,
-    targetDate: 'Dec 2032',
-    color: '#A78BFA',
-  },
-  {
-    id: 6,
-    name: 'Investment',
-    icon: '📈',
-    current: 130000,
-    target: 300000,
-    monthly: 12000,
-    startMonth: 4,
-    targetDate: 'Dec 2027',
-    color: '#34D399',
-  },
-]
 
 export default function GoalsPage() {
-  const { toggleTheme } = useAuth()
   const [selectedGoal, setSelectedGoal] = useState(null)
   const [showToast, setShowToast] = useState(false)
-  const [toastMessage, setToastMessage] = useState('')
 
   const handleThemeToggle = () => {
     const html = document.documentElement
@@ -96,7 +24,6 @@ export default function GoalsPage() {
   const handleContribute = (goal) => {
     const updatedGoal = { ...goal, current: Math.min(goal.current + goal.monthly, goal.target) }
     setSelectedGoal(updatedGoal)
-    setToastMessage(`✓ ₹${goal.monthly.toLocaleString()} added to ${goal.name}`)
     setShowToast(true)
     setTimeout(() => setShowToast(false), 2200)
   }

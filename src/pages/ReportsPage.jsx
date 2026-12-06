@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { useAuth } from '../context/AuthContext.jsx'
 import GlobalHeader from '../components/layout/GlobalHeader.jsx'
 import ReportCard from '../components/reports/ReportCard.jsx'
 import RecentReports from '../components/reports/RecentReports.jsx'
@@ -99,9 +98,8 @@ const recentReports = [
 ]
 
 export default function ReportsPage() {
-  const { toggleTheme } = useAuth()
   const [reports, setReports] = useState(initialReports)
-  const [period, setPeriod] = useState('September 2026')
+  const period = 'September 2026'
   const [previewIndex, setPreviewIndex] = useState(null)
   const [generatingId, setGeneratingId] = useState('')
   const [toast, setToast] = useState('')

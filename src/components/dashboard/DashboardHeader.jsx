@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-export default function DashboardHeader({ userName = 'Shivam', onThemeToggle, onSignOut }) {
+export default function DashboardHeader({ userName = 'Shivam', onThemeToggle }) {
   const [period, setPeriod] = useState('This month')
 
   return (

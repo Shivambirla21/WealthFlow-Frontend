@@ -18,7 +18,13 @@ export default defineConfig([
     settings: {
       react: {
         version: 'detect',
+        jsxRuntime: 'automatic',
       },
+    },
+    rules: {
+      'react/prop-types': 'off',
+      'react/react-in-jsx-scope': 'off',
+      'react/jsx-uses-vars': 'error',
     },
   },
   {

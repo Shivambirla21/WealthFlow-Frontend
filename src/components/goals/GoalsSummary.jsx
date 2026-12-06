@@ -11,7 +11,6 @@ export default function GoalsSummary({ currency = '₹' }) {
   const totalCurrent = goals.reduce((sum, g) => sum + g.current, 0)
   const totalTarget = goals.reduce((sum, g) => sum + g.target, 0)
   const totalMonthly = goals.reduce((sum, g) => sum + g.monthly, 0)
-  const onTrackCount = goals.length // Simplified for now
 
   return (
     <div className="goals-summary">

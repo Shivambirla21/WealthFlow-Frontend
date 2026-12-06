@@ -1,4 +1,20 @@
+/* eslint-disable jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events -- a11y triage deferred to Step 7; modals rebuilt with ui/ primitives in Step 6 */
 import { useState } from 'react'
+
+const OptionButtons = ({ options, selected, onSelect }) => (
+  <div className="options">
+    {options.map((opt, i) => (
+      <div key={i} className={selected === i ? 'on' : ''} onClick={() => onSelect(i)}>
+        {opt[0]}
+        {opt[1] && <small>{opt[1]}</small>}
+      </div>
+    ))}
+  </div>
+)
+
+const Toggle = ({ on, onChange }) => (
+  <div className={`toggle ${on ? 'on' : ''}`} onClick={() => onChange(!on)}></div>
+)
 
 export default function SettingsAppearance() {
   const [theme, setTheme] = useState('dark')
@@ -26,21 +42,6 @@ export default function SettingsAppearance() {
     setAccentColor(color)
     document.documentElement.style.setProperty('--primary', color)
   }
-
-  const OptionButtons = ({ options, selected, onSelect, smallLabels }) => (
-    <div className="options">
-      {options.map((opt, i) => (
-        <div key={i} className={selected === i ? 'on' : ''} onClick={() => onSelect(i)}>
-          {opt[0]}
-          {opt[1] && <small>{opt[1]}</small>}
-        </div>
-      ))}
-    </div>
-  )
-
-  const Toggle = ({ on, onChange }) => (
-    <div className={`toggle ${on ? 'on' : ''}`} onClick={() => onChange(!on)}></div>
-  )
 
   return (
     <div className="settings-card">

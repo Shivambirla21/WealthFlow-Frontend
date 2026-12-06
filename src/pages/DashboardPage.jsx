@@ -11,7 +11,7 @@ import GoalsProgress from '../components/dashboard/GoalsProgress'
 import { useAuth } from '../context/AuthContext.jsx'
 
 export default function DashboardPage({ currency = '₹' }) {
-  const { userName, toggleTheme } = useAuth()
+  const { userName } = useAuth()
 
   const handleThemeToggle = () => {
     const html = document.documentElement

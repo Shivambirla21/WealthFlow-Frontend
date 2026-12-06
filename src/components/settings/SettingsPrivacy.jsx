@@ -1,13 +1,14 @@
+/* eslint-disable jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events -- a11y triage deferred to Step 7; modals rebuilt with ui/ primitives in Step 6 */
 import { useState } from 'react'
+
+const Toggle = ({ on, onChange }) => (
+  <div className={`toggle ${on ? 'on' : ''}`} onClick={() => onChange(!on)}></div>
+)
 
 export default function SettingsPrivacy() {
   const [hideBalances, setHideBalances] = useState(false)
   const [personalizedInsights, setPersonalizedInsights] = useState(true)
   const [anonymousData, setAnonymousData] = useState(false)
-
-  const Toggle = ({ on, onChange }) => (
-    <div className={`toggle ${on ? 'on' : ''}`} onClick={() => onChange(!on)}></div>
-  )
 
   return (
     <div className="settings-card">

@@ -9,11 +9,10 @@ const categories = [
   { name: 'Other', budget: 8000, actual: 1000 },
 ]
 
-export default function BudgetVsActual({ currency = '₹' }) {
+export default function BudgetVsActual() {
   const width = 640
   const height = 240
   const margin = { top: 30, right: 30, bottom: 40, left: 10 }
-  const chartWidth = width - margin.left - margin.right
   const chartHeight = height - margin.top - margin.bottom
   const maxValue = 22000
 

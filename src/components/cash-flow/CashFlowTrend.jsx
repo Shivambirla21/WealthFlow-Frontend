@@ -1,7 +1,7 @@
 const netCashFlow = [26000, 24500, 29000, 24500, 27500, 28420]
 const months = ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep']
 
-export default function CashFlowTrend({ currency = '₹' }) {
+export default function CashFlowTrend() {
   const width = 520
   const height = 220
   const margin = { top: 30, right: 30, bottom: 40, left: 30 }

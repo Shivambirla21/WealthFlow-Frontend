@@ -1,3 +1,4 @@
+/* eslint-disable jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events, jsx-a11y/label-has-associated-control -- a11y triage deferred to Step 7; modals rebuilt with ui/ primitives in Step 6 */
 import { useState, useEffect } from 'react'
 
 export default function AssetModal({ isOpen, onClose, onSave, categories, editAsset }) {
@@ -6,6 +7,7 @@ export default function AssetModal({ isOpen, onClose, onSave, categories, editAs
   const [value, setValue] = useState('')
   const [purchaseValue, setPurchaseValue] = useState('')
 
+  /* eslint-disable react-hooks/set-state-in-effect -- reset form when modal opens or edit target changes */
   useEffect(() => {
     if (editAsset) {
       setName(editAsset.name)
@@ -19,6 +21,7 @@ export default function AssetModal({ isOpen, onClose, onSave, categories, editAs
       setPurchaseValue('')
     }
   }, [editAsset, isOpen])
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   const parseNumber = (str) => parseInt(String(str).replace(/[^0-9]/g, '')) || 0
 

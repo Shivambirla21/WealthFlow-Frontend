@@ -4,10 +4,8 @@ import TransactionSummary from '../components/transactions/TransactionSummary'
 import TransactionFilters from '../components/transactions/TransactionFilters'
 import TransactionTable from '../components/transactions/TransactionTable'
 import TransactionModal from '../components/transactions/TransactionModal'
-import { useAuth } from '../context/AuthContext.jsx'
 
 export default function TransactionsPage() {
-  const { toggleTheme } = useAuth()
   const [activeTab, setActiveTab] = useState('all')
   const [showModal, setShowModal] = useState(false)
 

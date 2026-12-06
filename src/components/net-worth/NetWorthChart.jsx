@@ -16,8 +16,8 @@ const monthNames = [
 ]
 
 export default function NetWorthChart({ currency = '₹' }) {
-  const [range, setRange] = useState('1Y')
-  const [scope, setScope] = useState('n')
+  const [range] = useState('1Y')
+  const [scope] = useState('n')
   const [hoverPoint, setHoverPoint] = useState(null)
 
   const generateData = (r) => {
