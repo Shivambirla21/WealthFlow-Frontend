@@ -15,6 +15,7 @@
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
+    "clsx": "^2.1.1",
     "lucide-react": "^0.453.0",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",

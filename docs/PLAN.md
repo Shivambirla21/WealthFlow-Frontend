@@ -4,7 +4,7 @@
 >
 > **How to use this file:** work top to bottom. One task = one branch (or one commit group) = one pull request. Tick the box only after every "Done when" line is true and CI is green. Never skip ahead, because later steps depend on earlier ones.
 
-**NEXT TASK:** `2.4` (update this line after every merged task)
+**NEXT TASK:** `2.5` (update this line after every merged task)
 
 Legend: `[x]` done, `[ ]` to do, `[~]` partly done. IDs like `3.4` are used in branch names and commit messages (`feat(3.4): add transactions api`).
 
@@ -187,7 +187,7 @@ Each task is its own commit. Add a test where it is practical.
   - Add tokens to `theme.css`: z-index scale (`--z-header: 30; --z-drawer: 40; --z-modal: 50; --z-toast: 60`), `--focus-ring`, status text colours that pass 4.5:1 on both themes (`--color-success-text`, `--color-warning-text`, `--color-danger-text`, `--color-primary-text`), chart palette tokens.
   - Fix light theme contrast for `#8B85FF` and `#A5A0FF` text and for pale green and amber text.
   - Map new tokens in `tailwind.config.js`.
-- [ ] **2.4 UI primitives** in `src/components/ui/`, one file each, Tailwind plus tokens, no inline `<style>`, each with a short usage comment and a unit test of its main behaviour.
+- [x] **2.4 UI primitives** in `src/components/ui/`, one file each, Tailwind plus tokens, no inline `<style>`, each with a short usage comment and a unit test of its main behaviour.
   - `Button` (variants: primary, secondary, ghost, danger; sizes; loading), `IconButton` (requires `aria-label`), `Card`, `Badge`, `Chip`, `Tabs` (roving tabindex, arrow keys), `Switch` (`role="switch"`, `aria-checked`), `Field` (label, hint, error, `htmlFor`), `Input`, `MoneyInput` (rupees in, paise out), `Select`, `DateInput`, `Textarea`, `Checkbox`, `RadioGroup`.
   - `Modal` (portal, `role="dialog"`, `aria-modal`, `aria-labelledby`, focus trap, Esc, outside click, return focus), `Drawer`, `ConfirmDialog` (typed confirmation option), `Popover`/`Menu` (keyboard navigable), `Tooltip`.
   - `ProgressBar` (with `role="progressbar"` and value text), `Table` (sortable headers with `aria-sort`), `Pagination`, `EmptyState`, `ErrorState` (retry), `Skeleton`, `Spinner`, `StatCard`, `MoneyText` (colour plus ▲/▼ and sign), `Kbd`.

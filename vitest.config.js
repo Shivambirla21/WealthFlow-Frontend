@@ -14,5 +14,7 @@ export default defineConfig({
     globals: true,
     setupFiles: ['./src/test/setup.js'],
     include: ['src/**/*.{test,spec}.{js,jsx}'],
+    // jsdom startup is heavy on Windows; cap workers to avoid fork timeouts
+    maxWorkers: 2,
   },
 })
