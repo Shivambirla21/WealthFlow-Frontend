@@ -24,6 +24,7 @@ export default {
           foreground: 'var(--color-primary-foreground)',
           muted: 'var(--color-primary-muted)',
           bright: 'var(--color-primary-bright)',
+          text: 'var(--color-primary-text)',
         },
         secondary: {
           DEFAULT: 'var(--color-secondary)',
@@ -31,9 +32,28 @@ export default {
           soft: 'var(--color-secondary-soft)',
           foreground: 'var(--color-secondary-foreground)',
         },
-        success: 'var(--color-success)',
-        danger: 'var(--color-danger)',
-        warning: 'var(--color-warning)',
+        success: {
+          DEFAULT: 'var(--color-success)',
+          text: 'var(--color-success-text)',
+        },
+        danger: {
+          DEFAULT: 'var(--color-danger)',
+          text: 'var(--color-danger-text)',
+        },
+        warning: {
+          DEFAULT: 'var(--color-warning)',
+          text: 'var(--color-warning-text)',
+        },
+        chart: {
+          1: 'var(--color-chart-1)',
+          2: 'var(--color-chart-2)',
+          3: 'var(--color-chart-3)',
+          4: 'var(--color-chart-4)',
+          5: 'var(--color-chart-5)',
+          6: 'var(--color-chart-6)',
+          info: 'var(--color-chart-info)',
+          violet: 'var(--color-chart-violet)',
+        },
       },
       fontFamily: {
         sans: [
@@ -52,6 +72,13 @@ export default {
       },
       boxShadow: {
         primary: 'var(--shadow-primary)',
+        focus: 'var(--focus-ring)',
+      },
+      zIndex: {
+        header: 'var(--z-header)',
+        drawer: 'var(--z-drawer)',
+        modal: 'var(--z-modal)',
+        toast: 'var(--z-toast)',
       },
     },
   },

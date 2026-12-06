@@ -4,7 +4,7 @@
 >
 > **How to use this file:** work top to bottom. One task = one branch (or one commit group) = one pull request. Tick the box only after every "Done when" line is true and CI is green. Never skip ahead, because later steps depend on earlier ones.
 
-**NEXT TASK:** `2.3` (update this line after every merged task)
+**NEXT TASK:** `2.4` (update this line after every merged task)
 
 Legend: `[x]` done, `[ ]` to do, `[~]` partly done. IDs like `3.4` are used in branch names and commit messages (`feat(3.4): add transactions api`).
 
@@ -182,7 +182,7 @@ Each task is its own commit. Add a test where it is practical.
   - `ToastProvider` and `useToast()`: `toast({ message, type, action: { label, onClick }, duration })`; stack, auto-dismiss, pause on hover, `aria-live="polite"`, Undo support.
   - `SettingsProvider` and `useSettings()`: currency (`INR` default), number grouping (`indian` or `international`), week start, financial year start; persists through the data layer (Step 3).
   - Remove the `currency` prop from pages and components; use `useSettings()` and `formatMoney`.
-- [ ] **2.3 Base CSS and tokens.**
+- [x] **2.3 Base CSS and tokens.**
   - Create `src/styles/base.css` imported from `index.css`: visible `:focus-visible` ring (`--focus-ring`), `prefers-reduced-motion` rules, `.sr-only`, scrollbar and selection styles.
   - Add tokens to `theme.css`: z-index scale (`--z-header: 30; --z-drawer: 40; --z-modal: 50; --z-toast: 60`), `--focus-ring`, status text colours that pass 4.5:1 on both themes (`--color-success-text`, `--color-warning-text`, `--color-danger-text`, `--color-primary-text`), chart palette tokens.
   - Fix light theme contrast for `#8B85FF` and `#A5A0FF` text and for pale green and amber text.
