@@ -1,3 +1,5 @@
+import { now } from '../../utils/clock.js'
+
 const TIMEFRAMES = {
   '1m': { count: 60, label: '1-minute', step: 60_000, volatility: 0.0004, drift: 0.00002 },
   '5m': { count: 60, label: '5-minute', step: 300_000, volatility: 0.0008, drift: 0.0001 },
@@ -55,7 +57,7 @@ export const createWealthSeries = (timeframe, series) => {
   const random = seededRandom(seed * 31 + timeframe.length * 7)
   const candles = []
   let previousClose = 100
-  const now = Date.now()
+  const timestamp = now().getTime()
 
   for (let index = 0; index < config.count; index += 1) {
     const open = previousClose
@@ -68,7 +70,7 @@ export const createWealthSeries = (timeframe, series) => {
       low,
       close,
       volume: 0.4 + random() * 0.6,
-      date: new Date(now - (config.count - 1 - index) * config.step),
+      date: new Date(timestamp - (config.count - 1 - index) * config.step),
     })
     previousClose = close
   }

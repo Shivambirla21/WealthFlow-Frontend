@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { now } from '../../utils/clock.js'
 
 export default function PortfolioPerformance() {
   const [range, setRange] = useState('1Y')
@@ -28,7 +29,7 @@ export default function PortfolioPerformance() {
   const generateData = (r) => {
     const c = rangeConfig[r]
     const n = c.n
-    const e = new Date(2026, 8, 30)
+    const e = now()
     const data = []
 
     for (let i = 0; i < n; i++) {

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
+import { now } from '../utils/clock.js'
 import GlobalHeader from '../components/layout/GlobalHeader.jsx'
 import RecurringSummary from '../components/recurring/RecurringSummary.jsx'
 import PaymentCalendar from '../components/recurring/PaymentCalendar.jsx'
@@ -17,7 +18,6 @@ const categories = [
   { name: 'Loans', icon: '🏦', color: '#F26B5B', variable: false },
 ]
 
-const referenceDate = new Date(2026, 9, 3)
 const seed = [
   ['Netflix', 0, 649, 'Monthly', 10, 4, 'HDFC Card', 'Upcoming'],
   ['Spotify', 0, 119, 'Monthly', 10, 1, 'HDFC Card', 'Paid'],
@@ -41,7 +41,6 @@ const seed = [
 ]
 
 const initialItems = seed.map((row, index) => {
-  const dueDate = new Date(2026, row[4] - 1, row[5])
   return {
     id: index + 1,
     name: row[0],
@@ -55,9 +54,22 @@ const initialItems = seed.map((row, index) => {
     status: row[7],
     variable: Boolean(row[8]),
     color: categories[row[1]].color,
-    daysUntil: Math.round((dueDate - referenceDate) / 86400000),
   }
 })
+
+function nextDueDate(item) {
+  const todayDate = new Date(now().getFullYear(), now().getMonth(), now().getDate())
+  let dueDate = new Date(item.year, item.month - 1, item.day)
+  if (dueDate < todayDate) {
+    dueDate = new Date(item.year + 1, item.month - 1, item.day)
+  }
+  return { dueDate, todayDate }
+}
+
+function withDaysUntil(item) {
+  const { dueDate, todayDate } = nextDueDate(item)
+  return { ...item, daysUntil: Math.round((dueDate - todayDate) / 86400000) }
+}
 
 export default function RecurringPage() {
   const [items, setItems] = useState(initialItems)
@@ -98,6 +110,8 @@ export default function RecurringPage() {
     setIsModalOpen(true)
   }
 
+  const viewItems = items.map(withDaysUntil)
+
   return (
     <main className="recurring-page">
       <GlobalHeader
@@ -108,14 +122,14 @@ export default function RecurringPage() {
         addButtonText="Add recurring"
         onAddClick={handleAdd}
       />
-      <RecurringSummary items={items} categories={categories} />
-      <PaymentCalendar items={items} />
+      <RecurringSummary items={viewItems} categories={categories} />
+      <PaymentCalendar items={viewItems} />
       <div className="recurring-overview">
-        <UpcomingPayments items={items} categories={categories} />
-        <CategoryBreakdown items={items} categories={categories} />
+        <UpcomingPayments items={viewItems} categories={categories} />
+        <CategoryBreakdown items={viewItems} categories={categories} />
       </div>
       <RecurringList
-        items={items}
+        items={viewItems}
         categories={categories}
         activeTab={activeTab}
         onTabChange={setActiveTab}

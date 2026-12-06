@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { now } from '../utils/clock.js'
+import { getGreeting } from '../utils/greeting.js'
 import GlobalHeader from '../components/layout/GlobalHeader.jsx'
 import TransactionModal from '../components/transactions/TransactionModal.jsx'
 import StatCards from '../components/dashboard/StatCards'
@@ -20,7 +22,7 @@ export default function DashboardPage({ currency = '₹' }) {
     <>
       <main className="dashboard-main">
         <GlobalHeader
-          title={`Good morning, ${userName.split(' ')[0]}`}
+          title={`Good ${getGreeting(now().getHours())}, ${userName.split(' ')[0]}`}
           subtitle="Here's your financial overview for today"
           showSearch={true}
           showAddButton={true}

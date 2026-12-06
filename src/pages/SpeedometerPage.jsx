@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { now } from '../utils/clock.js'
 import GlobalHeader from '../components/layout/GlobalHeader.jsx'
 import SourceBreakdown from '../components/speedometer/SourceBreakdown.jsx'
 import VelocityGauge from '../components/speedometer/VelocityGauge.jsx'
@@ -39,8 +40,9 @@ export default function SpeedometerPage() {
     }
 
     const timer = window.setInterval(() => {
-      const now = new Date()
-      const secondsSinceMidnight = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds()
+      const current = now()
+      const secondsSinceMidnight =
+        current.getHours() * 3600 + current.getMinutes() * 60 + current.getSeconds()
 
       setNetWorth((currentValue) => currentValue + monthlyVelocity / 2592000)
       setSinceMidnight((monthlyVelocity / 2592000) * secondsSinceMidnight)

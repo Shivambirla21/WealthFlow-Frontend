@@ -1,20 +1,32 @@
-export default function PaymentCalendar({ items, month = 10, year = 2026 }) {
-  const days = new Date(year, month, 0).getDate()
+import { now } from '../../utils/clock.js'
+
+export default function PaymentCalendar({ items, month, year }) {
+  const current = now()
+  const calMonth = month ?? current.getMonth() + 1
+  const calYear = year ?? current.getFullYear()
+  const days = new Date(calYear, calMonth, 0).getDate()
+  const isToday = (day) =>
+    day === current.getDate() &&
+    calMonth === current.getMonth() + 1 &&
+    calYear === current.getFullYear()
   return (
     <section className="recurring-panel recurring-calendar">
       <h3>
-        {new Date(year, month - 1, 1).toLocaleString('en-IN', { month: 'long', year: 'numeric' })}
+        {new Date(calYear, calMonth - 1, 1).toLocaleString('en-IN', {
+          month: 'long',
+          year: 'numeric',
+        })}
         <span>Payment calendar</span>
       </h3>
       <div className="payment-strip">
         {Array.from({ length: days }, (_, index) => index + 1).map((day) => {
           const due = items.filter(
-            (item) => item.year === year && item.month === month && item.day === day,
+            (item) => item.year === calYear && item.month === calMonth && item.day === day,
           )
           return (
             <div
               key={day}
-              className={`calendar-day ${day === 3 && month === 10 && year === 2026 ? 'today' : ''} ${due.length ? 'has-payment' : ''}`}
+              className={`calendar-day ${isToday(day) ? 'today' : ''} ${due.length ? 'has-payment' : ''}`}
               title={due.map((item) => item.name + ' ₹' + item.amount).join(', ')}
             >
               {day}

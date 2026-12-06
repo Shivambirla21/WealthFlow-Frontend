@@ -1,3 +1,20 @@
+import { now } from '../../utils/clock.js'
+
+const monthNames = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+]
+
 export default function LiabilitiesSummary({ liabilities }) {
   const totalOutstanding = liabilities.reduce((sum, l) => sum + l.outstanding, 0)
   const monthlyPayments = liabilities.reduce((sum, l) => sum + l.minPayment, 0)
@@ -6,7 +23,9 @@ export default function LiabilitiesSummary({ liabilities }) {
       ? liabilities.reduce((sum, l) => sum + l.outstanding * l.rate, 0) / totalOutstanding
       : 0
 
-  const today = 3
+  const current = now()
+  const today = current.getDate()
+  const currentMonth = monthNames[current.getMonth()]
   const nextPayment =
     liabilities.length > 0
       ? liabilities
@@ -42,7 +61,7 @@ export default function LiabilitiesSummary({ liabilities }) {
         </div>
         <span className="warning">
           {nextPayment
-            ? `▲ ${formatValue(nextPayment.minPayment)} · Oct ${nextPayment.dueDay} (in ${daysUntilDue} days)`
+            ? `▲ ${formatValue(nextPayment.minPayment)} · ${currentMonth} ${nextPayment.dueDay} (in ${daysUntilDue} days)`
             : 'Add a liability to get started'}
         </span>
       </div>

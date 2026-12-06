@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { now } from '../../utils/clock.js'
 
 export default function DebtPayoffProjection({ liabilities }) {
   const [extraPayment, setExtraPayment] = useState(0)
@@ -69,7 +70,8 @@ export default function DebtPayoffProjection({ liabilities }) {
   const baseline = simulatePayoff(0)
 
   const formatDate = (months) => {
-    const d = new Date(2026, 9 + months, 1)
+    const current = now()
+    const d = new Date(current.getFullYear(), current.getMonth() + months, 1)
     return `${monthNames[d.getMonth()]} ${d.getFullYear()}`
   }
 
