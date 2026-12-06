@@ -11,9 +11,8 @@ export default function TransactionsPage() {
 
   const handleAddTransaction = () => setShowModal(true)
   const handleModalClose = () => setShowModal(false)
-  const handleModalSave = () => {
-    console.log('Transaction saved')
-    setShowModal(false)
+  const handleModalSave = (transaction) => {
+    void transaction
   }
 
   return (

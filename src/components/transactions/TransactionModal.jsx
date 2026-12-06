@@ -1,16 +1,8 @@
-/* eslint-disable jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events, jsx-a11y/label-has-associated-control -- a11y triage deferred to Step 7; modals rebuilt with ui/ primitives in Step 6 */
-import { useState } from 'react'
-
-const categories = [
-  { id: 'food', icon: '🍔', label: 'Food' },
-  { id: 'housing', icon: '🏠', label: 'Housing' },
-  { id: 'transport', icon: '🚗', label: 'Transport' },
-  { id: 'shopping', icon: '🛍', label: 'Shopping' },
-  { id: 'fun', icon: '🎬', label: 'Fun' },
-  { id: 'utilities', icon: '💡', label: 'Utilities' },
-  { id: 'health', icon: '❤️', label: 'Health' },
-  { id: 'other', icon: '➕', label: 'Other' },
-]
+/* eslint-disable jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events -- overlay click-to-close and missing focus trap/Esc handling are deferred to the Modal primitive in Step 6 */
+import { useEffect, useState } from 'react'
+import { today } from '../../utils/clock.js'
+import { transactionCategories } from '../../data/sample/transactionCategories.js'
+import { sampleAccounts } from '../../data/sample/accounts.js'
 
 const typeTabs = [
   { id: 'expense', label: 'Expense' },
@@ -18,21 +10,78 @@ const typeTabs = [
   { id: 'transfer', label: 'Transfer' },
 ]
 
-export default function TransactionModal({ isOpen, onClose, onSave }) {
-  const [amount, setAmount] = useState('1250.00')
-  const [selectedCategory, setSelectedCategory] = useState('food')
-  const [selectedType, setSelectedType] = useState('expense')
-  const [merchant, setMerchant] = useState('Swiggy')
-  const [date, setDate] = useState('Oct 2, 2026')
-  const [account, setAccount] = useState('HDFC Card')
-  const [notes, setNotes] = useState('')
-  const [isRecurring, setIsRecurring] = useState(false)
+const initialForm = () => ({
+  type: 'expense',
+  amount: '',
+  categoryId: '',
+  merchant: '',
+  dateISO: today(),
+  accountId: '',
+  toAccountId: '',
+  notes: '',
+  recurring: false,
+})
+
+export default function TransactionModal({
+  isOpen = false,
+  onClose = () => {},
+  onSave = () => {},
+}) {
+  const [form, setForm] = useState(initialForm)
+  const [errors, setErrors] = useState({})
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the form must reset every time the modal opens or closes
+    setForm(initialForm())
+    setErrors({})
+  }, [isOpen])
 
   if (!isOpen) return null
 
-  const formatAmount = (val) => {
-    const num = parseFloat(val) || 0
-    return `₹${num.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+  const update = (field, value) => {
+    setForm((current) => ({ ...current, [field]: value }))
+    setErrors((current) => {
+      if (!current[field]) return current
+      const next = { ...current }
+      delete next[field]
+      return next
+    })
+  }
+
+  const amountPaise = Math.round((parseFloat(form.amount) || 0) * 100)
+  const isTransfer = form.type === 'transfer'
+
+  const validate = () => {
+    const next = {}
+    if (!(amountPaise > 0)) next.amount = 'Enter an amount greater than 0'
+    if (!isTransfer && !form.categoryId) next.categoryId = 'Pick a category'
+    if (!form.accountId) next.accountId = 'Select an account'
+    if (isTransfer) {
+      if (!form.toAccountId) next.toAccountId = 'Select a destination account'
+      else if (form.toAccountId === form.accountId)
+        next.toAccountId = 'Destination must differ from the source account'
+    }
+    return next
+  }
+
+  const handleSave = () => {
+    const nextErrors = validate()
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors)
+      return
+    }
+    onSave({
+      type: form.type,
+      amountPaise,
+      categoryId: isTransfer ? null : form.categoryId,
+      merchant: form.merchant.trim(),
+      dateISO: form.dateISO,
+      accountId: form.accountId,
+      toAccountId: isTransfer ? form.toAccountId : null,
+      notes: form.notes.trim(),
+      recurring: form.recurring,
+    })
+    onClose()
   }
 
   return (
@@ -40,101 +89,184 @@ export default function TransactionModal({ isOpen, onClose, onSave }) {
       <div className="modal-content" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
           <h2>Add transaction</h2>
-          <span className="close-btn" onClick={onClose}>
+          <button type="button" className="close-btn" aria-label="Close" onClick={onClose}>
             ✕
-          </span>
+          </button>
         </div>
 
-        <div className="type-tabs">
+        <div className="type-tabs" role="tablist" aria-label="Transaction type">
           {typeTabs.map((tab) => (
             <button
               key={tab.id}
-              className={`type-tab ${selectedType === tab.id ? 'active' : ''}`}
-              onClick={() => setSelectedType(tab.id)}
+              type="button"
+              role="tab"
+              aria-selected={form.type === tab.id}
+              className={`type-tab ${form.type === tab.id ? 'active' : ''}`}
+              onClick={() => update('type', tab.id)}
             >
               {tab.label}
             </button>
           ))}
         </div>
 
-        <div className="amount-display">{formatAmount(amount)}</div>
-        <div className="amount-label">Amount</div>
-        <input
-          type="number"
-          className="form-input"
-          value={amount}
-          onChange={(e) => setAmount(e.target.value)}
-          style={{ textAlign: 'center', fontSize: '20px', marginBottom: '16px' }}
-        />
-
-        <label>Category</label>
-        <div className="category-grid">
-          {categories.map((cat) => (
-            <div
-              key={cat.id}
-              className={`category-item ${selectedCategory === cat.id ? 'active' : ''}`}
-              onClick={() => setSelectedCategory(cat.id)}
-            >
-              <span>{cat.icon}</span>
-              {cat.label}
+        <div className="amount-wrap">
+          <label htmlFor="tx-amount">Amount</label>
+          <input
+            id="tx-amount"
+            type="number"
+            inputMode="decimal"
+            min="0"
+            step="0.01"
+            className="form-input amount-input"
+            value={form.amount}
+            aria-invalid={Boolean(errors.amount)}
+            aria-describedby={errors.amount ? 'tx-amount-error' : undefined}
+            onChange={(e) => update('amount', e.target.value)}
+          />
+          {errors.amount && (
+            <div id="tx-amount-error" className="field-error" role="alert">
+              {errors.amount}
             </div>
-          ))}
+          )}
+        </div>
+
+        {!isTransfer && (
+          <>
+            <span className="field-label" id="tx-category-label">
+              Category
+            </span>
+            <div
+              className="category-grid"
+              role="radiogroup"
+              aria-labelledby="tx-category-label"
+              aria-describedby={errors.categoryId ? 'tx-category-error' : undefined}
+            >
+              {transactionCategories.map((cat) => (
+                <button
+                  key={cat.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={form.categoryId === cat.id}
+                  className={`category-item ${form.categoryId === cat.id ? 'active' : ''}`}
+                  onClick={() => update('categoryId', cat.id)}
+                >
+                  <span aria-hidden="true">{cat.icon}</span>
+                  {cat.label}
+                </button>
+              ))}
+            </div>
+            {errors.categoryId && (
+              <div id="tx-category-error" className="field-error" role="alert">
+                {errors.categoryId}
+              </div>
+            )}
+          </>
+        )}
+
+        <div className="form-grid">
+          <div>
+            <label htmlFor="tx-merchant">Merchant</label>
+            <input
+              id="tx-merchant"
+              className="form-input"
+              value={form.merchant}
+              onChange={(e) => update('merchant', e.target.value)}
+            />
+          </div>
+          <div>
+            <label htmlFor="tx-date">Date</label>
+            <input
+              id="tx-date"
+              type="date"
+              className="form-input"
+              value={form.dateISO}
+              onChange={(e) => update('dateISO', e.target.value)}
+            />
+          </div>
         </div>
 
         <div className="form-grid">
           <div>
-            <label>Merchant</label>
-            <input
+            <label htmlFor="tx-account">{isTransfer ? 'From account' : 'Account'}</label>
+            <select
+              id="tx-account"
               className="form-input"
-              value={merchant}
-              onChange={(e) => setMerchant(e.target.value)}
-            />
+              value={form.accountId}
+              aria-invalid={Boolean(errors.accountId)}
+              aria-describedby={errors.accountId ? 'tx-account-error' : undefined}
+              onChange={(e) => update('accountId', e.target.value)}
+            >
+              <option value="">Select account</option>
+              {sampleAccounts.map((acc) => (
+                <option key={acc.id} value={acc.id}>
+                  {acc.name}
+                </option>
+              ))}
+            </select>
+            {errors.accountId && (
+              <div id="tx-account-error" className="field-error" role="alert">
+                {errors.accountId}
+              </div>
+            )}
           </div>
-          <div>
-            <label>Date</label>
-            <input className="form-input" value={date} onChange={(e) => setDate(e.target.value)} />
-          </div>
+          {isTransfer && (
+            <div>
+              <label htmlFor="tx-to-account">To account</label>
+              <select
+                id="tx-to-account"
+                className="form-input"
+                value={form.toAccountId}
+                aria-invalid={Boolean(errors.toAccountId)}
+                aria-describedby={errors.toAccountId ? 'tx-to-account-error' : undefined}
+                onChange={(e) => update('toAccountId', e.target.value)}
+              >
+                <option value="">Select account</option>
+                {sampleAccounts.map((acc) => (
+                  <option key={acc.id} value={acc.id}>
+                    {acc.name}
+                  </option>
+                ))}
+              </select>
+              {errors.toAccountId && (
+                <div id="tx-to-account-error" className="field-error" role="alert">
+                  {errors.toAccountId}
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
-        <label>Account</label>
-        <input
-          className="form-input"
-          value={account}
-          onChange={(e) => setAccount(e.target.value)}
-        />
-
-        <label>Notes</label>
-        <input
-          className="form-input"
-          placeholder="Add a note"
-          value={notes}
-          onChange={(e) => setNotes(e.target.value)}
-        />
-
-        <label>Attachment</label>
-        <div className="attachment-input">📎 Drop receipt or browse</div>
+        <div>
+          <label htmlFor="tx-notes">Notes</label>
+          <input
+            id="tx-notes"
+            className="form-input"
+            placeholder="Add a note"
+            value={form.notes}
+            onChange={(e) => update('notes', e.target.value)}
+          />
+        </div>
 
         <div className="recurring-toggle">
-          <span>Recurring payment</span>
-          <div
-            className={`toggle ${isRecurring ? 'active' : ''}`}
-            onClick={() => setIsRecurring(!isRecurring)}
+          <label htmlFor="tx-recurring">Recurring payment</label>
+          <button
+            id="tx-recurring"
+            type="button"
+            role="switch"
+            aria-checked={form.recurring}
+            aria-label="Recurring payment"
+            className={`toggle ${form.recurring ? 'active' : ''}`}
+            onClick={() => update('recurring', !form.recurring)}
           >
-            <span className="toggle-circle"></span>
-          </div>
+            <span className="toggle-circle" aria-hidden="true"></span>
+          </button>
         </div>
 
         <div className="modal-actions">
-          <button className="btn-secondary" onClick={onClose}>
+          <button type="button" className="btn-secondary" onClick={onClose}>
             Cancel
           </button>
-          <button
-            className="btn-primary"
-            onClick={() => {
-              onSave()
-              onClose()
-            }}
-          >
+          <button type="button" className="btn-primary" onClick={handleSave}>
             Save transaction
           </button>
         </div>
@@ -176,6 +308,15 @@ export default function TransactionModal({ isOpen, onClose, onSave }) {
             cursor: pointer;
             color: var(--text-muted);
             font-size: 20px;
+            background: none;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 8px;
+          }
+
+          .close-btn:hover {
+            background: var(--surface-hover);
+            color: var(--text);
           }
 
           .type-tabs {
@@ -209,25 +350,45 @@ export default function TransactionModal({ isOpen, onClose, onSave }) {
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
           }
 
-          .amount-display {
-            text-align: center;
-            font-size: 44px;
-            font-weight: 700;
-            letter-spacing: -1.5px;
-            margin: 18px 0 6px;
+          .amount-wrap {
+            margin: 10px 0 4px;
           }
 
-          .amount-label {
+          .amount-wrap label {
+            display: block;
             text-align: center;
             color: var(--text-muted);
             font-size: 13px;
+            margin-bottom: 6px;
+          }
+
+          .amount-input {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 4px;
+          }
+
+          .field-label {
+            display: block;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 13px;
+            margin: 10px 0 8px;
+          }
+
+          .field-error {
+            color: var(--danger, #ef4444);
+            font-size: 12px;
+            margin: -8px 0 10px;
           }
 
           .category-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 8px;
-            margin: 8px 0 16px;
+            margin-bottom: 12px;
           }
 
           .category-item {
@@ -239,6 +400,7 @@ export default function TransactionModal({ isOpen, onClose, onSave }) {
             color: var(--text-muted);
             cursor: pointer;
             transition: all 0.15s ease;
+            background: var(--bg);
           }
 
           .category-item span {
@@ -257,10 +419,26 @@ export default function TransactionModal({ isOpen, onClose, onSave }) {
             color: var(--text);
           }
 
+          .category-item:focus-visible,
+          .type-tab:focus-visible,
+          .close-btn:focus-visible,
+          .toggle:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+          }
+
           .form-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 10px;
+          }
+
+          label {
+            display: block;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 6px;
           }
 
           .form-input {
@@ -281,15 +459,8 @@ export default function TransactionModal({ isOpen, onClose, onSave }) {
             box-shadow: 0 0 0 3px rgba(99, 91, 255, 0.25);
           }
 
-          .attachment-input {
-            padding: 9px 14px;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            background: var(--bg);
-            color: var(--text-muted);
-            border-style: dashed;
-            cursor: pointer;
-            margin-bottom: 12px;
+          select.form-input {
+            appearance: auto;
           }
 
           .recurring-toggle {
@@ -297,6 +468,11 @@ export default function TransactionModal({ isOpen, onClose, onSave }) {
             justify-content: space-between;
             align-items: center;
             margin: 4px 0 18px;
+          }
+
+          .recurring-toggle label {
+            margin: 0;
+            font-weight: 500;
           }
 
           .toggle {
@@ -307,6 +483,8 @@ export default function TransactionModal({ isOpen, onClose, onSave }) {
             position: relative;
             cursor: pointer;
             transition: background 0.15s ease;
+            border: none;
+            padding: 0;
           }
 
           .toggle::after {
@@ -385,10 +563,4 @@ export default function TransactionModal({ isOpen, onClose, onSave }) {
       </div>
     </div>
   )
-}
-
-TransactionModal.defaultProps = {
-  isOpen: false,
-  onClose: () => {},
-  onSave: () => {},
 }

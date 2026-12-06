@@ -4,7 +4,7 @@
 >
 > **How to use this file:** work top to bottom. One task = one branch (or one commit group) = one pull request. Tick the box only after every "Done when" line is true and CI is green. Never skip ahead, because later steps depend on earlier ones.
 
-**NEXT TASK:** `1.3` (update this line after every merged task)
+**NEXT TASK:** `1.4` (update this line after every merged task)
 
 Legend: `[x]` done, `[ ]` to do, `[~]` partly done. IDs like `3.4` are used in branch names and commit messages (`feat(3.4): add transactions api`).
 
@@ -130,7 +130,7 @@ Each task is its own commit. Add a test where it is practical.
   - In `AuthContext`, `userName` falls back to `'there'` (never a real name).
   - Initials fall back to `?`. Greeting uses first name or "there".
   - **Done when:** a user with no name sees "Good morning, there".
-- [ ] **1.3 Fix `TransactionModal`.**
+- [x] **1.3 Fix `TransactionModal`.**
   - Empty initial state (amount empty, merchant empty, today's date from `clock.js`).
   - Reset state whenever the modal opens or closes.
   - `onSave` receives `{ type, amountPaise, categoryId, merchant, dateISO, accountId, toAccountId, notes, recurring }`.
