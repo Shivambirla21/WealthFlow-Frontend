@@ -4,7 +4,7 @@
 >
 > **How to use this file:** work top to bottom. One task = one branch (or one commit group) = one pull request. Tick the box only after every "Done when" line is true and CI is green. Never skip ahead, because later steps depend on earlier ones.
 
-**NEXT TASK:** `3.8` (update this line after every merged task)
+**NEXT TASK:** `3.9` (update this line after every merged task)
 
 Legend: `[x]` done, `[ ]` to do, `[~]` partly done. IDs like `3.4` are used in branch names and commit messages (`feat(3.4): add transactions api`).
 
@@ -230,7 +230,7 @@ Everything is local-first behind functions shaped like the future API. See `docs
 - [x] **3.5 Query hooks** in `src/hooks/queries/` (`useTransactions`, `useCreateTransaction`, and so on) with a central `queryKeys.js`. Use optimistic updates for create, update and delete; invalidate dependent queries (a transaction changes account balances, net worth, budgets, insights).
 - [x] **3.6 Derived rules.** Account balance is `openingBalance + Σ transactions` and is never stored. Transfers move money between accounts and are excluded from income and expense totals. Deleting an account is "archive" if it has transactions.
 - [x] **3.7 Snapshots.** `ensureSnapshot()` runs on app start and (debounced) after data changes; one snapshot per day, the last write wins. Net worth history for charts is built from these.
-- [ ] **3.8 Sample data.** `src/data/sample/` with realistic Indian data whose dates are relative to `today()` (never fixed). `loadSampleData()` is available from Onboarding and Settings only. No demo values anywhere else.
+- [x] **3.8 Sample data.** `src/data/sample/` with realistic Indian data whose dates are relative to `today()` (never fixed). `loadSampleData()` is available from Onboarding and Settings only. No demo values anywhere else.
 - [ ] **3.9 Backup and reset.** `exportAll()` returns a versioned JSON, `importAll(file)` validates with zod and offers Replace or Merge, `resetAll()` needs typed confirmation. Settings gets the UI in 6.1.
 
 **Done when:** data survives reload; export then import reproduces the exact data; every api function has a test.
