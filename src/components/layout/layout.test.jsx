@@ -1,10 +1,12 @@
 import { render, screen } from '@testing-library/react'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 import AppShell from './AppShell.jsx'
 import PageContainer from './PageContainer.jsx'
 import PageHeader from './PageHeader.jsx'
 import ThemeProvider from '../../context/ThemeContext.jsx'
+import SettingsProvider from '../../context/SettingsContext.jsx'
 import { AuthContext } from '../../context/auth-context.js'
 
 const authValue = {
@@ -16,11 +18,16 @@ const authValue = {
 }
 
 function renderShell(ui) {
+  const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } })
   return render(
     <MemoryRouter>
-      <ThemeProvider>
-        <AuthContext.Provider value={authValue}>{ui}</AuthContext.Provider>
-      </ThemeProvider>
+      <QueryClientProvider client={queryClient}>
+        <ThemeProvider>
+          <SettingsProvider>
+            <AuthContext.Provider value={authValue}>{ui}</AuthContext.Provider>
+          </SettingsProvider>
+        </ThemeProvider>
+      </QueryClientProvider>
     </MemoryRouter>,
   )
 }

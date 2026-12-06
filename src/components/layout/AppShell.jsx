@@ -1,14 +1,14 @@
 import GlobalSidebar from './GlobalSidebar.jsx'
 import MobileNav from './MobileNav.jsx'
+import AppHeader from './AppHeader.jsx'
 
 /*
- * AppShell — authenticated app frame (plan 5.1).
+ * AppShell — authenticated app frame (plan 5.1/5.4).
  *
  * Landmark structure:
  *   skip link → <aside> sidebar (nav aria-label="Main" inside)
- *   → <main id="main"> page content
- * The <header> landmark is provided per-page by PageHeader; app-level
- * header features (search, notifications, period) arrive in 5.4.
+ *   → <header> AppHeader (palette, period, add, notifications, user)
+ *   → <main id="main"> page content (per-page <header> via PageHeader)
  */
 export default function AppShell({ children, sidebar }) {
   return (
@@ -17,9 +17,12 @@ export default function AppShell({ children, sidebar }) {
         Skip to content
       </a>
       {sidebar ?? <GlobalSidebar />}
-      <main id="main" className="app-main" tabIndex={-1}>
-        {children}
-      </main>
+      <div className="app-body">
+        <AppHeader />
+        <main id="main" className="app-main" tabIndex={-1}>
+          {children}
+        </main>
+      </div>
       <MobileNav />
       <style>{`
         .app-shell {
@@ -34,10 +37,17 @@ export default function AppShell({ children, sidebar }) {
           font-variant-numeric: tabular-nums;
         }
 
+        .app-body {
+          flex: 1;
+          min-width: 0;
+          display: flex;
+          flex-direction: column;
+        }
+
         .app-main {
           flex: 1;
           min-width: 0;
-          min-height: 100vh;
+          min-height: calc(100vh - 57px);
         }
 
         .app-main:focus {
