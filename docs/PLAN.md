@@ -4,7 +4,7 @@
 >
 > **How to use this file:** work top to bottom. One task = one branch (or one commit group) = one pull request. Tick the box only after every "Done when" line is true and CI is green. Never skip ahead, because later steps depend on earlier ones.
 
-**NEXT TASK:** `3.4` (update this line after every merged task)
+**NEXT TASK:** `3.5` (update this line after every merged task)
 
 Legend: `[x]` done, `[ ]` to do, `[~]` partly done. IDs like `3.4` are used in branch names and commit messages (`feat(3.4): add transactions api`).
 
@@ -226,7 +226,7 @@ Everything is local-first behind functions shaped like the future API. See `docs
 - [x] **3.3 Storage and client.**
   - `src/api/storage.js`: namespaced keys (`wf:v1:*`), JSON read and write, schema `version` with a `migrations` map, try/catch for quota and parse errors that emit a `storage-error` event (UI shows a banner in 7.8).
   - `src/api/client.js`: `localClient` with `list/get/create/update/remove` returning Promises, validating with zod, optional dev latency. Same interface the future HTTP client will use.
-- [ ] **3.4 Resource modules** in `src/api/`: `accounts.js`, `categories.js`, `transactions.js`, `budgets.js`, `goals.js` (with contributions), `assets.js`, `liabilities.js`, `holdings.js`, `recurring.js`, `settings.js`, `snapshots.js`, `notifications.js`. No component imports `localStorage` directly.
+- [x] **3.4 Resource modules** in `src/api/`: `accounts.js`, `categories.js`, `transactions.js`, `budgets.js`, `goals.js` (with contributions), `assets.js`, `liabilities.js`, `holdings.js`, `recurring.js`, `settings.js`, `snapshots.js`, `notifications.js`. No component imports `localStorage` directly.
 - [ ] **3.5 Query hooks** in `src/hooks/queries/` (`useTransactions`, `useCreateTransaction`, and so on) with a central `queryKeys.js`. Use optimistic updates for create, update and delete; invalidate dependent queries (a transaction changes account balances, net worth, budgets, insights).
 - [ ] **3.6 Derived rules.** Account balance is `openingBalance + Σ transactions` and is never stored. Transfers move money between accounts and are excluded from income and expense totals. Deleting an account is "archive" if it has transactions.
 - [ ] **3.7 Snapshots.** `ensureSnapshot()` runs on app start and (debounced) after data changes; one snapshot per day, the last write wins. Net worth history for charts is built from these.
