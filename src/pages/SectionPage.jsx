@@ -20,5 +20,5 @@ export default function SectionPage({ title }) {
         }
       `}</style>
     </main>
-  );
+  )
 }

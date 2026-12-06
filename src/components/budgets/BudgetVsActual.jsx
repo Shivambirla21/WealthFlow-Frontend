@@ -6,28 +6,28 @@ const categories = [
   { name: 'Entertainment', budget: 3000, actual: 3550 },
   { name: 'Utilities', budget: 5000, actual: 2830 },
   { name: 'Health', budget: 4000, actual: 1650 },
-  { name: 'Other', budget: 8000, actual: 1000 }
-];
+  { name: 'Other', budget: 8000, actual: 1000 },
+]
 
 export default function BudgetVsActual({ currency = '₹' }) {
-  const width = 640;
-  const height = 240;
-  const margin = { top: 30, right: 30, bottom: 40, left: 10 };
-  const chartWidth = width - margin.left - margin.right;
-  const chartHeight = height - margin.top - margin.bottom;
-  const maxValue = 22000;
+  const width = 640
+  const height = 240
+  const margin = { top: 30, right: 30, bottom: 40, left: 10 }
+  const chartWidth = width - margin.left - margin.right
+  const chartHeight = height - margin.top - margin.bottom
+  const maxValue = 22000
 
-  const barWidth = 26;
-  const barGap = 14;
-  const groupWidth = barWidth * 2 + barGap;
-  const startX = margin.left + 14;
+  const barWidth = 26
+  const barGap = 14
+  const groupWidth = barWidth * 2 + barGap
+  const startX = margin.left + 14
 
   const renderBars = () => {
     return categories.map((cat, i) => {
-      const x = startX + i * (groupWidth + 4);
-      const budgetHeight = (cat.budget / maxValue) * chartHeight;
-      const actualHeight = (cat.actual / maxValue) * chartHeight;
-      const isOver = cat.actual > cat.budget;
+      const x = startX + i * (groupWidth + 4)
+      const budgetHeight = (cat.budget / maxValue) * chartHeight
+      const actualHeight = (cat.actual / maxValue) * chartHeight
+      const isOver = cat.actual > cat.budget
 
       return (
         <g key={cat.name}>
@@ -60,42 +60,44 @@ export default function BudgetVsActual({ currency = '₹' }) {
             {cat.name.slice(0, 8)}
           </text>
         </g>
-      );
-    });
-  };
+      )
+    })
+  }
 
   const renderGridLines = () => {
-    const lines = [];
+    const lines = []
     for (let i = 0; i < 4; i++) {
-      const y = margin.top + (chartHeight * i) / 3;
-      lines.push(
-        <line
-          key={i}
-          x1="0"
-          x2={width}
-          y1={y}
-          y2={y}
-          stroke="var(--border)"
-        />
-      );
+      const y = margin.top + (chartHeight * i) / 3
+      lines.push(<line key={i} x1="0" x2={width} y1={y} y2={y} stroke="var(--border)" />)
     }
-    return lines;
-  };
+    return lines
+  }
 
   return (
     <div className="budget-vs-actual">
       <h3>Budget vs Actual</h3>
       <div className="subtitle">Where are you above or below plan?</div>
 
-      <svg width="100%" height={height} viewBox={`0 0 ${width} ${height}`} style={{ marginTop: 12 }}>
+      <svg
+        width="100%"
+        height={height}
+        viewBox={`0 0 ${width} ${height}`}
+        style={{ marginTop: 12 }}
+      >
         {renderGridLines()}
         {renderBars()}
       </svg>
 
       <div className="legend">
-        <span><i className="dot" style={{ background: '#3A3F5C' }}></i>Budget</span>
-        <span><i className="dot" style={{ background: 'var(--primary)' }}></i>Actual</span>
-        <span><i className="dot" style={{ background: 'var(--danger)' }}></i>Over budget</span>
+        <span>
+          <i className="dot" style={{ background: '#3A3F5C' }}></i>Budget
+        </span>
+        <span>
+          <i className="dot" style={{ background: 'var(--primary)' }}></i>Actual
+        </span>
+        <span>
+          <i className="dot" style={{ background: 'var(--danger)' }}></i>Over budget
+        </span>
       </div>
 
       <style>{`
@@ -144,5 +146,5 @@ export default function BudgetVsActual({ currency = '₹' }) {
         }
       `}</style>
     </div>
-  );
+  )
 }

@@ -44,10 +44,10 @@ input {
   display: none;
 }
 
-html[data-theme="light"] .wf-logo-for-dark {
+html[data-theme='light'] .wf-logo-for-dark {
   display: none;
 }
 
-html[data-theme="light"] .wf-logo-for-light {
+html[data-theme='light'] .wf-logo-for-light {
   display: block;
 }

@@ -1,25 +1,29 @@
 export default function DebtComposition({ liabilities, categories }) {
-  const totalOutstanding = liabilities.reduce((sum, l) => sum + l.outstanding, 0);
+  const totalOutstanding = liabilities.reduce((sum, l) => sum + l.outstanding, 0)
 
-  const categoryTotals = categories.map((cat, i) => {
-    const value = liabilities.filter(l => l.categoryIndex === i).reduce((sum, l) => sum + l.outstanding, 0);
-    return { ...cat, value, percentage: value / totalOutstanding * 100 };
-  }).filter(c => c.value > 0);
+  const categoryTotals = categories
+    .map((cat, i) => {
+      const value = liabilities
+        .filter((l) => l.categoryIndex === i)
+        .reduce((sum, l) => sum + l.outstanding, 0)
+      return { ...cat, value, percentage: (value / totalOutstanding) * 100 }
+    })
+    .filter((c) => c.value > 0)
 
   const loansRepaid = liabilities
-    .filter(l => l.categoryIndex > 0 && l.categoryIndex < 4)
-    .reduce((sum, l) => sum + (l.originalAmount - l.outstanding), 0);
+    .filter((l) => l.categoryIndex > 0 && l.categoryIndex < 4)
+    .reduce((sum, l) => sum + (l.originalAmount - l.outstanding), 0)
   const loansOriginal = liabilities
-    .filter(l => l.categoryIndex > 0 && l.categoryIndex < 4)
-    .reduce((sum, l) => sum + l.originalAmount, 0);
-  const repaidPct = loansOriginal > 0 ? (loansRepaid / loansOriginal * 100) : 0;
+    .filter((l) => l.categoryIndex > 0 && l.categoryIndex < 4)
+    .reduce((sum, l) => sum + l.originalAmount, 0)
+  const repaidPct = loansOriginal > 0 ? (loansRepaid / loansOriginal) * 100 : 0
 
   return (
     <div className="debt-composition">
       <h3>Debt composition</h3>
       <div className="subtitle">Where your balance sits</div>
       <div className="segment-bar">
-        {categoryTotals.map(cat => (
+        {categoryTotals.map((cat) => (
           <i
             key={cat.name}
             style={{ width: `${cat.percentage}%`, background: cat.color }}
@@ -28,7 +32,7 @@ export default function DebtComposition({ liabilities, categories }) {
         ))}
       </div>
       <div className="legend">
-        {categoryTotals.map(cat => (
+        {categoryTotals.map((cat) => (
           <span key={cat.name}>
             <i className="dot" style={{ background: cat.color }}></i>
             {cat.name}
@@ -98,5 +102,5 @@ export default function DebtComposition({ liabilities, categories }) {
         }
       `}</style>
     </div>
-  );
+  )
 }

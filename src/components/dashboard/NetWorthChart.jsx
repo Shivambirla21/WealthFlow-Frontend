@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
+import { useState } from 'react'
+import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts'
 
 const timeRanges = [
   { id: '1M', label: '1M' },
@@ -7,27 +7,29 @@ const timeRanges = [
   { id: '6M', label: '6M' },
   { id: '1Y', label: '1Y' },
   { id: '5Y', label: '5Y' },
-  { id: 'All', label: 'All' }
-];
+  { id: 'All', label: 'All' },
+]
 
 // Sample data - in production this would come from props
 const generateNetWorthData = () => {
-  const data = [];
-  const baseValue = 60000;
+  const data = []
+  const baseValue = 60000
   for (let i = 0; i < 12; i++) {
     data.push({
-      month: ['Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep'][i],
-      netWorth: baseValue + (i * 3000) + Math.random() * 5000,
-      assets: baseValue + (i * 3500) + Math.random() * 6000,
-      liabilities: 20000 + (i * 500) + Math.random() * 2000
-    });
+      month: ['Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep'][
+        i
+      ],
+      netWorth: baseValue + i * 3000 + Math.random() * 5000,
+      assets: baseValue + i * 3500 + Math.random() * 6000,
+      liabilities: 20000 + i * 500 + Math.random() * 2000,
+    })
   }
-  return data;
-};
+  return data
+}
 
 export default function NetWorthChart({ currency = '₹' }) {
-  const [selectedRange, setSelectedRange] = useState('1Y');
-  const data = generateNetWorthData();
+  const [selectedRange, setSelectedRange] = useState('1Y')
+  const data = generateNetWorthData()
 
   return (
     <div className="chart-card">
@@ -70,13 +72,13 @@ export default function NetWorthChart({ currency = '₹' }) {
             <Tooltip
               formatter={(value, name) => [
                 `${currency}${value.toFixed(0)}`,
-                name === 'netWorth' ? 'Net Worth' : name === 'assets' ? 'Assets' : 'Liabilities'
+                name === 'netWorth' ? 'Net Worth' : name === 'assets' ? 'Assets' : 'Liabilities',
               ]}
               contentStyle={{
                 background: 'var(--surface)',
                 border: '1px solid var(--border)',
                 borderRadius: 8,
-                fontSize: 12
+                fontSize: 12,
               }}
             />
             <Area
@@ -198,5 +200,5 @@ export default function NetWorthChart({ currency = '₹' }) {
         }
       `}</style>
     </div>
-  );
+  )
 }

@@ -7,14 +7,17 @@ export default function BudgetSummary({ currency = '₹' }) {
     remaining: 17650,
     dailyLeft: 630,
     overBudgetCount: 2,
-    daysIn: 28
-  };
+    daysIn: 28,
+  }
 
   return (
     <div className="budget-summary">
       <div className="summary-card main">
         <div className="label">Monthly budget</div>
-        <div className="value">{currency}{budgetData.monthlyBudget.toLocaleString()}</div>
+        <div className="value">
+          {currency}
+          {budgetData.monthlyBudget.toLocaleString()}
+        </div>
         <div className="progress-bar">
           <div className="progress-fill" style={{ width: `${budgetData.usedPercentage}%` }}></div>
         </div>
@@ -25,16 +28,23 @@ export default function BudgetSummary({ currency = '₹' }) {
 
       <div className="summary-card">
         <div className="label">Spent</div>
-        <div className="value">{currency}{budgetData.spent.toLocaleString()}</div>
+        <div className="value">
+          {currency}
+          {budgetData.spent.toLocaleString()}
+        </div>
         <span className="label">↑ {budgetData.spentChange}% under last month</span>
       </div>
 
       <div className="summary-card">
         <div className="label">Remaining</div>
         <div className="value" style={{ color: 'var(--success)' }}>
-          {currency}{budgetData.remaining.toLocaleString()}
+          {currency}
+          {budgetData.remaining.toLocaleString()}
         </div>
-        <span className="label">≈ {currency}{budgetData.dailyLeft} / day left</span>
+        <span className="label">
+          ≈ {currency}
+          {budgetData.dailyLeft} / day left
+        </span>
       </div>
 
       <div className="summary-card">
@@ -128,5 +138,5 @@ export default function BudgetSummary({ currency = '₹' }) {
         }
       `}</style>
     </div>
-  );
+  )
 }

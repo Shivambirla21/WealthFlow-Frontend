@@ -6,20 +6,23 @@ const categories = [
   { name: 'Utilities', amount: 5980, color: '#60A5FA' },
   { name: 'Entertainment', amount: 4200, color: '#A78BFA' },
   { name: 'Other', amount: 4000, color: '#9CA3AF' },
-  { name: 'Health', amount: 3100, color: '#34D399' }
-];
+  { name: 'Health', amount: 3100, color: '#34D399' },
+]
 
 export default function CashFlowByCategory({ currency = '₹', totalExpenses = 58580 }) {
-  const maxAmount = Math.max(...categories.map(c => c.amount));
+  const maxAmount = Math.max(...categories.map((c) => c.amount))
 
   const formatCurrency = (value) => {
-    return `${currency}${Math.round(value).toLocaleString('en-IN')}`;
-  };
+    return `${currency}${Math.round(value).toLocaleString('en-IN')}`
+  }
 
   return (
     <div className="cashflow-by-category">
       <h3>Cash flow by category</h3>
-      <div className="subtitle">Where your {currency}{totalExpenses.toLocaleString()} went</div>
+      <div className="subtitle">
+        Where your {currency}
+        {totalExpenses.toLocaleString()} went
+      </div>
 
       <div className="category-bars">
         {categories.map((cat) => (
@@ -90,5 +93,5 @@ export default function CashFlowByCategory({ currency = '₹', totalExpenses = 5
         }
       `}</style>
     </div>
-  );
+  )
 }

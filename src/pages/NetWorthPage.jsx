@@ -1,22 +1,22 @@
-import GlobalHeader from '../components/layout/GlobalHeader.jsx';
-import NetWorthHero from '../components/net-worth/NetWorthHero';
-import NetWorthChart from '../components/net-worth/NetWorthChart';
-import AssetsList from '../components/net-worth/AssetsList';
-import LiabilitiesList from '../components/net-worth/LiabilitiesList';
-import AssetsVsLiabilities from '../components/net-worth/AssetsVsLiabilities';
-import { useAuth } from '../context/AuthContext.jsx';
+import GlobalHeader from '../components/layout/GlobalHeader.jsx'
+import NetWorthHero from '../components/net-worth/NetWorthHero'
+import NetWorthChart from '../components/net-worth/NetWorthChart'
+import AssetsList from '../components/net-worth/AssetsList'
+import LiabilitiesList from '../components/net-worth/LiabilitiesList'
+import AssetsVsLiabilities from '../components/net-worth/AssetsVsLiabilities'
+import { useAuth } from '../context/AuthContext.jsx'
 
 export default function NetWorthPage() {
-  const { toggleTheme } = useAuth();
+  const { toggleTheme } = useAuth()
 
   const handleThemeToggle = () => {
-    const html = document.documentElement;
-    html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
-  };
+    const html = document.documentElement
+    html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark'
+  }
 
   const handleAddAsset = () => {
-    console.log('Add asset clicked');
-  };
+    console.log('Add asset clicked')
+  }
 
   return (
     <>
@@ -39,12 +39,16 @@ export default function NetWorthPage() {
 
         <div className="two-column">
           <div className="card">
-            <h3>Assets <span style={{ color: 'var(--success)' }}>₹1,05,820</span></h3>
+            <h3>
+              Assets <span style={{ color: 'var(--success)' }}>₹1,05,820</span>
+            </h3>
             <div className="subtitle">Everything you own</div>
             <AssetsList />
           </div>
           <div className="card">
-            <h3>Liabilities <span style={{ color: 'var(--danger)' }}>₹21,200</span></h3>
+            <h3>
+              Liabilities <span style={{ color: 'var(--danger)' }}>₹21,200</span>
+            </h3>
             <div className="subtitle">Everything you owe</div>
             <LiabilitiesList />
           </div>
@@ -118,5 +122,5 @@ export default function NetWorthPage() {
         }
       `}</style>
     </>
-  );
+  )
 }

@@ -1,36 +1,110 @@
-import { useState } from 'react';
+import { useState } from 'react'
 
 const goals = [
-  { id: 1, name: 'Emergency Fund', icon: '🛟', current: 145000, target: 200000, monthly: 10000, startMonth: 9, targetDate: 'Jun 2027', color: '#14B8A6' },
-  { id: 2, name: 'Vacation', icon: '🏝', current: 60000, target: 150000, monthly: 15000, startMonth: 6, targetDate: 'Apr 2027', color: '#F59E0B' },
-  { id: 3, name: 'New Laptop', icon: '💻', current: 60000, target: 120000, monthly: 12000, startMonth: 3, targetDate: 'Jan 2027', color: '#635BFF' },
-  { id: 4, name: 'Car', icon: '🚗', current: 180000, target: 800000, monthly: 25000, startMonth: 0, targetDate: 'Dec 2028', color: '#60A5FA' },
-  { id: 5, name: 'House', icon: '🏠', current: 400000, target: 5000000, monthly: 50000, startMonth: 0, targetDate: 'Dec 2032', color: '#A78BFA' },
-  { id: 6, name: 'Investment', icon: '📈', current: 130000, target: 300000, monthly: 12000, startMonth: 4, targetDate: 'Dec 2027', color: '#34D399' }
-];
+  {
+    id: 1,
+    name: 'Emergency Fund',
+    icon: '🛟',
+    current: 145000,
+    target: 200000,
+    monthly: 10000,
+    startMonth: 9,
+    targetDate: 'Jun 2027',
+    color: '#14B8A6',
+  },
+  {
+    id: 2,
+    name: 'Vacation',
+    icon: '🏝',
+    current: 60000,
+    target: 150000,
+    monthly: 15000,
+    startMonth: 6,
+    targetDate: 'Apr 2027',
+    color: '#F59E0B',
+  },
+  {
+    id: 3,
+    name: 'New Laptop',
+    icon: '💻',
+    current: 60000,
+    target: 120000,
+    monthly: 12000,
+    startMonth: 3,
+    targetDate: 'Jan 2027',
+    color: '#635BFF',
+  },
+  {
+    id: 4,
+    name: 'Car',
+    icon: '🚗',
+    current: 180000,
+    target: 800000,
+    monthly: 25000,
+    startMonth: 0,
+    targetDate: 'Dec 2028',
+    color: '#60A5FA',
+  },
+  {
+    id: 5,
+    name: 'House',
+    icon: '🏠',
+    current: 400000,
+    target: 5000000,
+    monthly: 50000,
+    startMonth: 0,
+    targetDate: 'Dec 2032',
+    color: '#A78BFA',
+  },
+  {
+    id: 6,
+    name: 'Investment',
+    icon: '📈',
+    current: 130000,
+    target: 300000,
+    monthly: 12000,
+    startMonth: 4,
+    targetDate: 'Dec 2027',
+    color: '#34D399',
+  },
+]
 
-const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const monthNames = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+]
 
 export default function GoalsGrid({ currency = '₹', onSelectGoal }) {
-  const [selectedId, setSelectedId] = useState(null);
+  const [selectedId, setSelectedId] = useState(null)
 
   const getGoalStatus = (current, target) => {
-    const percentage = (current / target) * 100;
-    if (percentage >= 100) return { status: 'ahead', label: '★ Ahead', color: 'var(--warning)' };
-    if (percentage >= 80) return { status: 'on-track', label: '✓ On track', color: 'var(--success)' };
-    return { status: 'behind', label: '▲ Behind', color: 'var(--danger)' };
-  };
+    const percentage = (current / target) * 100
+    if (percentage >= 100) return { status: 'ahead', label: '★ Ahead', color: 'var(--warning)' }
+    if (percentage >= 80)
+      return { status: 'on-track', label: '✓ On track', color: 'var(--success)' }
+    return { status: 'behind', label: '▲ Behind', color: 'var(--danger)' }
+  }
 
   const handleSelect = (goal) => {
-    setSelectedId(goal.id);
-    onSelectGoal?.(goal);
-  };
+    setSelectedId(goal.id)
+    onSelectGoal?.(goal)
+  }
 
   return (
     <div className="goals-grid">
       {goals.map((goal) => {
-        const status = getGoalStatus(goal.current, goal.target);
-        const percentage = (goal.current / goal.target) * 100;
+        const status = getGoalStatus(goal.current, goal.target)
+        const percentage = (goal.current / goal.target) * 100
 
         return (
           <div
@@ -46,14 +120,24 @@ export default function GoalsGrid({ currency = '₹', onSelectGoal }) {
               <span className={`status-badge ${status.status}`}>{status.label}</span>
             </div>
 
-            <div className="label">Target {currency}{goal.target.toLocaleString()}</div>
+            <div className="label">
+              Target {currency}
+              {goal.target.toLocaleString()}
+            </div>
 
             <div className="big-amount">
-              {currency}{goal.current.toLocaleString()} <span className="label" style={{ fontWeight: 500 }}>· {percentage.toFixed(1)}%</span>
+              {currency}
+              {goal.current.toLocaleString()}{' '}
+              <span className="label" style={{ fontWeight: 500 }}>
+                · {percentage.toFixed(1)}%
+              </span>
             </div>
 
             <div className="progress-bar">
-              <div className="progress-fill" style={{ width: `${percentage}%`, background: goal.color }}></div>
+              <div
+                className="progress-fill"
+                style={{ width: `${percentage}%`, background: goal.color }}
+              ></div>
             </div>
 
             <div className="row">
@@ -63,7 +147,10 @@ export default function GoalsGrid({ currency = '₹', onSelectGoal }) {
 
             <div className="row">
               <span>Monthly contribution</span>
-              <span>{currency}{goal.monthly.toLocaleString()}</span>
+              <span>
+                {currency}
+                {goal.monthly.toLocaleString()}
+              </span>
             </div>
 
             <style>{`
@@ -174,7 +261,7 @@ export default function GoalsGrid({ currency = '₹', onSelectGoal }) {
               }
             `}</style>
           </div>
-        );
+        )
       })}
 
       <style>{`
@@ -198,5 +285,5 @@ export default function GoalsGrid({ currency = '₹', onSelectGoal }) {
         }
       `}</style>
     </div>
-  );
+  )
 }

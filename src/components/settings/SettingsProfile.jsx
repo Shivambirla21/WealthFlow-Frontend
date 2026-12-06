@@ -1,16 +1,16 @@
-import { useState } from 'react';
+import { useState } from 'react'
 
 export default function SettingsProfile() {
-  const [fullName, setFullName] = useState('Shivam Birla');
-  const [email, setEmail] = useState('shivam@example.com');
-  const [currency, setCurrency] = useState('INR');
-  const [timezone, setTimezone] = useState('IST');
-  const [financialYear, setFinancialYear] = useState('apr-mar');
-  const [financialGoal, setFinancialGoal] = useState('savings');
+  const [fullName, setFullName] = useState('Shivam Birla')
+  const [email, setEmail] = useState('shivam@example.com')
+  const [currency, setCurrency] = useState('INR')
+  const [timezone, setTimezone] = useState('IST')
+  const [financialYear, setFinancialYear] = useState('apr-mar')
+  const [financialGoal, setFinancialGoal] = useState('savings')
 
   const handleSave = () => {
-    console.log('Profile saved');
-  };
+    console.log('Profile saved')
+  }
 
   return (
     <div className="settings-card">
@@ -26,8 +26,12 @@ export default function SettingsProfile() {
           </div>
         </div>
         <div>
-          <button type="button" className="btn">Upload</button>
-          <button type="button" className="btn">Remove</button>
+          <button type="button" className="btn">
+            Upload
+          </button>
+          <button type="button" className="btn">
+            Remove
+          </button>
         </div>
       </div>
 
@@ -87,7 +91,11 @@ export default function SettingsProfile() {
           <b>Financial year</b>
           <span className="subtitle">Used for tax reports</span>
         </div>
-        <select className="select" value={financialYear} onChange={(e) => setFinancialYear(e.target.value)}>
+        <select
+          className="select"
+          value={financialYear}
+          onChange={(e) => setFinancialYear(e.target.value)}
+        >
           <option value="apr-mar">April – March</option>
           <option value="jan-dec">January – December</option>
         </select>
@@ -98,7 +106,11 @@ export default function SettingsProfile() {
           <b>Primary financial goal</b>
           <span className="subtitle">Helps tailor your insights</span>
         </div>
-        <select className="select" value={financialGoal} onChange={(e) => setFinancialGoal(e.target.value)}>
+        <select
+          className="select"
+          value={financialGoal}
+          onChange={(e) => setFinancialGoal(e.target.value)}
+        >
           <option value="savings">Build savings</option>
           <option value="debt">Manage debt</option>
           <option value="investments">Grow investments</option>
@@ -107,8 +119,12 @@ export default function SettingsProfile() {
       </div>
 
       <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10, marginTop: 10 }}>
-        <button type="button" className="btn">Cancel</button>
-        <button type="button" className="btn primary" onClick={handleSave}>Save changes</button>
+        <button type="button" className="btn">
+          Cancel
+        </button>
+        <button type="button" className="btn primary" onClick={handleSave}>
+          Save changes
+        </button>
       </div>
 
       <style>{`
@@ -205,5 +221,5 @@ export default function SettingsProfile() {
         }
       `}</style>
     </div>
-  );
+  )
 }

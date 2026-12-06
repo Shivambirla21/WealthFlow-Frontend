@@ -1,22 +1,22 @@
-import GlobalHeader from '../components/layout/GlobalHeader.jsx';
-import CashFlowSummary from '../components/cash-flow/CashFlowSummary';
-import IncomeVsExpenses from '../components/cash-flow/IncomeVsExpenses';
-import CashFlowTrend from '../components/cash-flow/CashFlowTrend';
-import CashFlowByCategory from '../components/cash-flow/CashFlowByCategory';
-import MonthlyComparison from '../components/cash-flow/MonthlyComparison';
-import { useAuth } from '../context/AuthContext.jsx';
+import GlobalHeader from '../components/layout/GlobalHeader.jsx'
+import CashFlowSummary from '../components/cash-flow/CashFlowSummary'
+import IncomeVsExpenses from '../components/cash-flow/IncomeVsExpenses'
+import CashFlowTrend from '../components/cash-flow/CashFlowTrend'
+import CashFlowByCategory from '../components/cash-flow/CashFlowByCategory'
+import MonthlyComparison from '../components/cash-flow/MonthlyComparison'
+import { useAuth } from '../context/AuthContext.jsx'
 
 export default function CashFlowPage() {
-  const { toggleTheme } = useAuth();
+  const { toggleTheme } = useAuth()
 
   const handleThemeToggle = () => {
-    const html = document.documentElement;
-    html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
-  };
+    const html = document.documentElement
+    html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark'
+  }
 
   const handleAdd = () => {
-    console.log('Add clicked');
-  };
+    console.log('Add clicked')
+  }
 
   return (
     <>
@@ -79,5 +79,5 @@ export default function CashFlowPage() {
         }
       `}</style>
     </>
-  );
+  )
 }

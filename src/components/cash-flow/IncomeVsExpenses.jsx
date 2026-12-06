@@ -1,81 +1,68 @@
-import { useState } from 'react';
+import { useState } from 'react'
 
 const data = {
   m: {
     labels: ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep'],
     income: [78000, 80000, 82000, 84500, 85000, 87000],
-    expenses: [52000, 55500, 53000, 60000, 57500, 58580]
+    expenses: [52000, 55500, 53000, 60000, 57500, 58580],
   },
   q: {
     labels: ["Q3 '25", "Q4 '25", "Q1 '26", "Q2 '26", "Q3 '26"],
     income: [228000, 236000, 241000, 240000, 256500],
-    expenses: [160000, 168000, 164000, 160500, 176080]
+    expenses: [160000, 168000, 164000, 160500, 176080],
   },
   y: {
     labels: ['2023', '2024', '2025', '2026 YTD'],
     income: [780000, 880000, 960000, 496500],
-    expenses: [560000, 610000, 650000, 336580]
-  }
-};
+    expenses: [560000, 610000, 650000, 336580],
+  },
+}
 
 export default function IncomeVsExpenses({ currency = '₹' }) {
-  const [period, setPeriod] = useState('m');
+  const [period, setPeriod] = useState('m')
 
-  const currentData = data[period];
-  const width = 1000;
-  const height = 300;
-  const margin = { top: 34, right: 34, bottom: 40, left: 60 };
-  const chartWidth = width - margin.left - margin.right;
-  const chartHeight = height - margin.top - margin.bottom;
-  const maxValue = Math.max(...currentData.income) * 1.1;
+  const currentData = data[period]
+  const width = 1000
+  const height = 300
+  const margin = { top: 34, right: 34, bottom: 40, left: 60 }
+  const chartWidth = width - margin.left - margin.right
+  const chartHeight = height - margin.top - margin.bottom
+  const maxValue = Math.max(...currentData.income) * 1.1
 
   const formatCurrency = (value) => {
-    return `${currency}${Math.round(value).toLocaleString('en-IN')}`;
-  };
+    return `${currency}${Math.round(value).toLocaleString('en-IN')}`
+  }
 
   const formatShort = (value) => {
-    return `${currency}${(value / 1000).toFixed(0)}k`;
-  };
+    return `${currency}${(value / 1000).toFixed(0)}k`
+  }
 
-  const barWidth = 30;
-  const spacing = chartWidth / currentData.labels.length;
+  const barWidth = 30
+  const spacing = chartWidth / currentData.labels.length
 
   const renderChart = () => {
-    const elements = [];
+    const elements = []
 
     // Grid lines
     for (let i = 0; i < 4; i++) {
-      const y = margin.top + (chartHeight * i) / 3;
+      const y = margin.top + (chartHeight * i) / 3
       elements.push(
-        <line
-          key={`grid-${i}`}
-          x1={0}
-          x2={width}
-          y1={y}
-          y2={y}
-          stroke="var(--border)"
-        />
-      );
+        <line key={`grid-${i}`} x1={0} x2={width} y1={y} y2={y} stroke="var(--border)" />,
+      )
       elements.push(
-        <text
-          key={`label-${i}`}
-          x={0}
-          y={y - 5}
-          fontSize="11"
-          fill="#9CA3AF"
-        >
-          {formatShort(maxValue * i / 3 / 1000)}
-        </text>
-      );
+        <text key={`label-${i}`} x={0} y={y - 5} fontSize="11" fill="#9CA3AF">
+          {formatShort((maxValue * i) / 3 / 1000)}
+        </text>,
+      )
     }
 
     // Bars and line
-    const netPoints = [];
+    const netPoints = []
     currentData.labels.forEach((label, i) => {
-      const x = i * spacing + spacing / 2;
-      const incomeHeight = (currentData.income[i] / maxValue) * chartHeight;
-      const expenseHeight = (currentData.expenses[i] / maxValue) * chartHeight;
-      const netHeight = (currentData.income[i] - currentData.expenses[i]) / maxValue * chartHeight;
+      const x = i * spacing + spacing / 2
+      const incomeHeight = (currentData.income[i] / maxValue) * chartHeight
+      const expenseHeight = (currentData.expenses[i] / maxValue) * chartHeight
+      const netHeight = ((currentData.income[i] - currentData.expenses[i]) / maxValue) * chartHeight
 
       // Income bar
       elements.push(
@@ -88,9 +75,11 @@ export default function IncomeVsExpenses({ currency = '₹' }) {
           rx={6}
           fill="#10B981"
         >
-          <title>{label} income {formatCurrency(currentData.income[i])}</title>
-        </rect>
-      );
+          <title>
+            {label} income {formatCurrency(currentData.income[i])}
+          </title>
+        </rect>,
+      )
 
       // Expense bar
       elements.push(
@@ -103,9 +92,11 @@ export default function IncomeVsExpenses({ currency = '₹' }) {
           rx={6}
           fill="#F26B5B"
         >
-          <title>{label} expenses {formatCurrency(currentData.expenses[i])}</title>
-        </rect>
-      );
+          <title>
+            {label} expenses {formatCurrency(currentData.expenses[i])}
+          </title>
+        </rect>,
+      )
 
       // Label
       elements.push(
@@ -118,22 +109,15 @@ export default function IncomeVsExpenses({ currency = '₹' }) {
           fill="#9CA3AF"
         >
           {label}
-        </text>
-      );
+        </text>,
+      )
 
-      netPoints.push([x, margin.top + chartHeight - netHeight - 0]);
-    });
+      netPoints.push([x, margin.top + chartHeight - netHeight - 0])
+    })
 
     // Net cash flow line
-    const pathD = netPoints.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0]} ${p[1]}`).join(' ');
-    elements.push(
-      <path
-        d={pathD}
-        fill="none"
-        stroke="#635BFF"
-        strokeWidth={3}
-      />
-    );
+    const pathD = netPoints.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0]} ${p[1]}`).join(' ')
+    elements.push(<path d={pathD} fill="none" stroke="#635BFF" strokeWidth={3} />)
 
     // Net cash flow points
     netPoints.forEach((p, i) => {
@@ -147,14 +131,17 @@ export default function IncomeVsExpenses({ currency = '₹' }) {
           stroke="#635BFF"
           strokeWidth={3}
         >
-          <title>{currentData.labels[i]} net {formatCurrency(currentData.income[i] - currentData.expenses[i])}</title>
-        </circle>
-      );
-    });
+          <title>
+            {currentData.labels[i]} net{' '}
+            {formatCurrency(currentData.income[i] - currentData.expenses[i])}
+          </title>
+        </circle>,
+      )
+    })
 
     // Alert annotation for monthly view
     if (period === 'm') {
-      const alertX = 3 * spacing + spacing / 2 + 36;
+      const alertX = 3 * spacing + spacing / 2 + 36
       elements.push(
         <rect
           key="alert"
@@ -165,23 +152,17 @@ export default function IncomeVsExpenses({ currency = '₹' }) {
           rx={8}
           fill="var(--surface)"
           stroke="var(--border)"
-        />
-      );
+        />,
+      )
       elements.push(
-        <text
-          key="alert-text"
-          x={alertX + 18}
-          y={31}
-          fontSize="12"
-          fill="var(--text)"
-        >
+        <text key="alert-text" x={alertX + 18} y={31} fontSize="12" fill="var(--text)">
           ▲ Large increase in expenses
-        </text>
-      );
+        </text>,
+      )
     }
 
-    return elements;
-  };
+    return elements
+  }
 
   return (
     <div className="income-vs-expenses">
@@ -210,14 +191,25 @@ export default function IncomeVsExpenses({ currency = '₹' }) {
       </h3>
       <div className="subtitle">Net cash flow is the line.</div>
 
-      <svg width="100%" height={height} viewBox={`0 0 ${width} ${height}`} style={{ marginTop: 12 }}>
+      <svg
+        width="100%"
+        height={height}
+        viewBox={`0 0 ${width} ${height}`}
+        style={{ marginTop: 12 }}
+      >
         {renderChart()}
       </svg>
 
       <div className="legend">
-        <span><i className="dot" style={{ background: 'var(--success)' }}></i>Income</span>
-        <span><i className="dot" style={{ background: 'var(--danger)' }}></i>Expenses</span>
-        <span><i className="dot" style={{ background: 'var(--primary)' }}></i>Net cash flow</span>
+        <span>
+          <i className="dot" style={{ background: 'var(--success)' }}></i>Income
+        </span>
+        <span>
+          <i className="dot" style={{ background: 'var(--danger)' }}></i>Expenses
+        </span>
+        <span>
+          <i className="dot" style={{ background: 'var(--primary)' }}></i>Net cash flow
+        </span>
       </div>
 
       <style>{`
@@ -304,5 +296,5 @@ export default function IncomeVsExpenses({ currency = '₹' }) {
         }
       `}</style>
     </div>
-  );
+  )
 }

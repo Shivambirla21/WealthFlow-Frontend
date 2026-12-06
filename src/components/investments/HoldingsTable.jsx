@@ -1,10 +1,10 @@
-import { useState } from 'react';
+import { useState } from 'react'
 
 export default function HoldingsTable({ assetFilter }) {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [filterClass, setFilterClass] = useState('All');
-  const [sortKey, setSortKey] = useState('v');
-  const [sortDir, setSortDir] = useState(-1);
+  const [searchQuery, setSearchQuery] = useState('')
+  const [filterClass, setFilterClass] = useState('All')
+  const [sortKey, setSortKey] = useState('v')
+  const [sortDir, setSortDir] = useState(-1)
 
   const assets = [
     { name: 'Equity', color: '#635BFF' },
@@ -13,61 +13,74 @@ export default function HoldingsTable({ assetFilter }) {
     { name: 'Gold', color: '#F59E0B' },
     { name: 'Real Estate', color: '#14B8A6' },
     { name: 'Crypto', color: '#F26B5B' },
-    { name: 'Cash', color: '#9CA3AF' }
-  ];
+    { name: 'Cash', color: '#9CA3AF' },
+  ]
 
-  const colorMap = {};
-  assets.forEach(a => colorMap[a.name] = a.color);
+  const colorMap = {}
+  assets.forEach((a) => (colorMap[a.name] = a.color))
 
   const holdings = [
     { name: 'Reliance Industries', type: 'Equity', qty: 40, avgPrice: 2380, currPrice: 2910 },
     { name: 'HDFC Bank', type: 'Equity', qty: 70, avgPrice: 1420, currPrice: 1688 },
     { name: 'TCS', type: 'Equity', qty: 15, avgPrice: 3400, currPrice: 3820 },
     { name: 'Infosys', type: 'Equity', qty: 30, avgPrice: 1500, currPrice: 1590 },
-    { name: 'Nifty 50 Index Fund', type: 'Mutual Funds', qty: 1000, avgPrice: 148, currPrice: 176.4 },
-    { name: 'Parag Parikh Flexi Cap', type: 'Mutual Funds', qty: 2200, avgPrice: 62, currPrice: 74.5 },
+    {
+      name: 'Nifty 50 Index Fund',
+      type: 'Mutual Funds',
+      qty: 1000,
+      avgPrice: 148,
+      currPrice: 176.4,
+    },
+    {
+      name: 'Parag Parikh Flexi Cap',
+      type: 'Mutual Funds',
+      qty: 2200,
+      avgPrice: 62,
+      currPrice: 74.5,
+    },
     { name: 'HDFC Short Term Debt', type: 'Debt', qty: 2200, avgPrice: 52, currPrice: 56.2 },
     { name: 'Sovereign Gold Bond', type: 'Gold', qty: 12, avgPrice: 5800, currPrice: 6900 },
     { name: 'Bitcoin', type: 'Crypto', qty: 0.02, avgPrice: 2100000, currPrice: 2480000 },
-    { name: 'Embassy REIT', type: 'Real Estate', qty: 200, avgPrice: 290, currPrice: 310 }
-  ];
+    { name: 'Embassy REIT', type: 'Real Estate', qty: 200, avgPrice: 290, currPrice: 310 },
+  ]
 
-  const computedHoldings = holdings.map(h => ({
+  const computedHoldings = holdings.map((h) => ({
     ...h,
     value: h.qty * h.currPrice,
     gain: h.qty * (h.currPrice - h.avgPrice),
-    returnPct: (h.currPrice - h.avgPrice) / h.avgPrice * 100
-  }));
+    returnPct: ((h.currPrice - h.avgPrice) / h.avgPrice) * 100,
+  }))
 
-  const filteredHoldings = computedHoldings.filter(h => {
-    const matchesClass = filterClass === 'All' || h.type === filterClass;
-    const matchesSearch = !searchQuery || (h.name + h.type).toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesClass && matchesSearch;
-  });
+  const filteredHoldings = computedHoldings.filter((h) => {
+    const matchesClass = filterClass === 'All' || h.type === filterClass
+    const matchesSearch =
+      !searchQuery || (h.name + h.type).toLowerCase().includes(searchQuery.toLowerCase())
+    return matchesClass && matchesSearch
+  })
 
   const sortedHoldings = [...filteredHoldings].sort((a, b) => {
-    const x = a[sortKey];
-    const y = b[sortKey];
-    const cmp = typeof x === 'string' ? x.localeCompare(y) : x - y;
-    return cmp * sortDir * (sortKey === 'n' ? -1 : 1);
-  });
+    const x = a[sortKey]
+    const y = b[sortKey]
+    const cmp = typeof x === 'string' ? x.localeCompare(y) : x - y
+    return cmp * sortDir * (sortKey === 'n' ? -1 : 1)
+  })
 
   const handleSort = (key) => {
     if (sortKey === key) {
-      setSortDir(sortDir * -1);
+      setSortDir(sortDir * -1)
     } else {
-      setSortKey(key);
-      setSortDir(-1);
+      setSortKey(key)
+      setSortDir(-1)
     }
-  };
+  }
 
   const handleFilterClick = (cls) => {
-    setFilterClass(filterClass === cls ? 'All' : cls);
-  };
+    setFilterClass(filterClass === cls ? 'All' : cls)
+  }
 
-  const formatValue = (v) => '₹' + Math.round(v).toLocaleString('en-IN');
-  const formatPrice = (v) => '₹' + v.toLocaleString('en-IN', { maximumFractionDigits: 2 });
-  const formatPct = (v) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(1) + '%';
+  const formatValue = (v) => '₹' + Math.round(v).toLocaleString('en-IN')
+  const formatPrice = (v) => '₹' + v.toLocaleString('en-IN', { maximumFractionDigits: 2 })
+  const formatPct = (v) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(1) + '%'
 
   const columns = [
     { key: 'n', label: 'Asset' },
@@ -76,8 +89,8 @@ export default function HoldingsTable({ assetFilter }) {
     { key: 'cu', label: 'Current price' },
     { key: 'v', label: 'Value' },
     { key: 'g', label: 'Gain / Loss' },
-    { key: 'r', label: 'Return %' }
-  ];
+    { key: 'r', label: 'Return %' },
+  ]
 
   return (
     <div className="holdings-table">
@@ -101,7 +114,7 @@ export default function HoldingsTable({ assetFilter }) {
           >
             All
           </button>
-          {assets.map(a => (
+          {assets.map((a) => (
             <button
               key={a.name}
               type="button"
@@ -116,12 +129,8 @@ export default function HoldingsTable({ assetFilter }) {
       <table>
         <thead>
           <tr>
-            {columns.map(col => (
-              <th
-                key={col.key}
-                className="sortable"
-                onClick={() => handleSort(col.key)}
-              >
+            {columns.map((col) => (
+              <th key={col.key} className="sortable" onClick={() => handleSort(col.key)}>
                 {col.label}
                 {sortKey === col.key && (sortDir < 0 ? ' ▼' : ' ▲')}
               </th>
@@ -129,8 +138,8 @@ export default function HoldingsTable({ assetFilter }) {
           </tr>
         </thead>
         <tbody>
-          {sortedHoldings.map(h => {
-            const isPositive = h.gain >= 0;
+          {sortedHoldings.map((h) => {
+            const isPositive = h.gain >= 0
             return (
               <tr key={h.name}>
                 <td>
@@ -141,13 +150,16 @@ export default function HoldingsTable({ assetFilter }) {
                 <td>{h.qty.toLocaleString('en-IN', { maximumFractionDigits: 3 })}</td>
                 <td>{formatPrice(h.avgPrice)}</td>
                 <td>{formatPrice(h.currPrice)}</td>
-                <td><b>{formatValue(h.value)}</b></td>
+                <td>
+                  <b>{formatValue(h.value)}</b>
+                </td>
                 <td className={isPositive ? 'up' : 'down'}>
-                  {isPositive ? '▲ +' : '▼ −'}{formatValue(Math.abs(h.gain))}
+                  {isPositive ? '▲ +' : '▼ −'}
+                  {formatValue(Math.abs(h.gain))}
                 </td>
                 <td className={isPositive ? 'up' : 'down'}>{formatPct(h.returnPct)}</td>
               </tr>
-            );
+            )
           })}
           {sortedHoldings.length === 0 && (
             <tr>
@@ -311,5 +323,5 @@ export default function HoldingsTable({ assetFilter }) {
         }
       `}</style>
     </div>
-  );
+  )
 }

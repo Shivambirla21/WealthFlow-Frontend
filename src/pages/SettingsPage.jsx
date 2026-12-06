@@ -1,25 +1,25 @@
-import { useState } from 'react';
-import GlobalHeader from '../components/layout/GlobalHeader.jsx';
-import SettingsNavigation from '../components/settings/SettingsNavigation.jsx';
-import SettingsProfile from '../components/settings/SettingsProfile.jsx';
-import SettingsAppearance from '../components/settings/SettingsAppearance.jsx';
-import SettingsSecurity from '../components/settings/SettingsSecurity.jsx';
-import SettingsNotifications from '../components/settings/SettingsNotifications.jsx';
-import SettingsAccounts from '../components/settings/SettingsAccounts.jsx';
-import SettingsCategories from '../components/settings/SettingsCategories.jsx';
-import SettingsBudget from '../components/settings/SettingsBudget.jsx';
-import SettingsCurrency from '../components/settings/SettingsCurrency.jsx';
-import SettingsPrivacy from '../components/settings/SettingsPrivacy.jsx';
-import SettingsExport from '../components/settings/SettingsExport.jsx';
-import SettingsDelete from '../components/settings/SettingsDelete.jsx';
+import { useState } from 'react'
+import GlobalHeader from '../components/layout/GlobalHeader.jsx'
+import SettingsNavigation from '../components/settings/SettingsNavigation.jsx'
+import SettingsProfile from '../components/settings/SettingsProfile.jsx'
+import SettingsAppearance from '../components/settings/SettingsAppearance.jsx'
+import SettingsSecurity from '../components/settings/SettingsSecurity.jsx'
+import SettingsNotifications from '../components/settings/SettingsNotifications.jsx'
+import SettingsAccounts from '../components/settings/SettingsAccounts.jsx'
+import SettingsCategories from '../components/settings/SettingsCategories.jsx'
+import SettingsBudget from '../components/settings/SettingsBudget.jsx'
+import SettingsCurrency from '../components/settings/SettingsCurrency.jsx'
+import SettingsPrivacy from '../components/settings/SettingsPrivacy.jsx'
+import SettingsExport from '../components/settings/SettingsExport.jsx'
+import SettingsDelete from '../components/settings/SettingsDelete.jsx'
 
 export default function SettingsPage() {
-  const [activeSection, setActiveSection] = useState('profile');
+  const [activeSection, setActiveSection] = useState('profile')
 
   const handleThemeToggle = () => {
-    const html = document.documentElement;
-    html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
-  };
+    const html = document.documentElement
+    html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark'
+  }
 
   const sectionComponents = {
     profile: SettingsProfile,
@@ -33,9 +33,9 @@ export default function SettingsPage() {
     privacy: SettingsPrivacy,
     export: SettingsExport,
     delete: SettingsDelete,
-  };
+  }
 
-  const ActiveComponent = sectionComponents[activeSection];
+  const ActiveComponent = sectionComponents[activeSection]
 
   return (
     <div className="settings-page">
@@ -86,5 +86,5 @@ export default function SettingsPage() {
         }
       `}</style>
     </div>
-  );
+  )
 }

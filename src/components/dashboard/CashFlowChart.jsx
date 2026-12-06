@@ -1,11 +1,20 @@
-import { useState } from 'react';
-import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, LineChart, Line } from 'recharts';
+import { useState } from 'react'
+import {
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+  ResponsiveContainer,
+  LineChart,
+  Line,
+} from 'recharts'
 
 const periodOptions = [
   { id: 'monthly', label: 'Monthly' },
   { id: 'quarterly', label: 'Qtr' },
-  { id: 'yearly', label: 'Year' }
-];
+  { id: 'yearly', label: 'Year' },
+]
 
 // Sample data - in production this would come from props
 const generateCashFlowData = () => {
@@ -15,13 +24,13 @@ const generateCashFlowData = () => {
     { month: 'Jun', income: 8000, expenses: 4500, net: 3500 },
     { month: 'Jul', income: 8200, expenses: 5000, net: 3200 },
     { month: 'Aug', income: 8500, expenses: 4800, net: 3700 },
-    { month: 'Sep', income: 8450, expenses: 5210, net: 3240 }
-  ];
-};
+    { month: 'Sep', income: 8450, expenses: 5210, net: 3240 },
+  ]
+}
 
 export default function CashFlowChart({ currency = '₹' }) {
-  const [selectedPeriod, setSelectedPeriod] = useState('monthly');
-  const data = generateCashFlowData();
+  const [selectedPeriod, setSelectedPeriod] = useState('monthly')
+  const data = generateCashFlowData()
 
   return (
     <div className="chart-card">
@@ -58,13 +67,13 @@ export default function CashFlowChart({ currency = '₹' }) {
             <Tooltip
               formatter={(value, name) => [
                 `${currency}${value.toFixed(0)}`,
-                name === 'income' ? 'Income' : name === 'expenses' ? 'Expenses' : 'Net'
+                name === 'income' ? 'Income' : name === 'expenses' ? 'Expenses' : 'Net',
               ]}
               contentStyle={{
                 background: 'var(--surface)',
                 border: '1px solid var(--border)',
                 borderRadius: 8,
-                fontSize: 12
+                fontSize: 12,
               }}
             />
             <Bar dataKey="income" fill="var(--color-success)" radius={[4, 4, 0, 0]} />
@@ -165,5 +174,5 @@ export default function CashFlowChart({ currency = '₹' }) {
         }
       `}</style>
     </div>
-  );
+  )
 }

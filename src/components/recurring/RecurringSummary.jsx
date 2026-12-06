@@ -1,20 +1,26 @@
-const money = (value) => '₹' + Math.round(value).toLocaleString('en-IN');
+const money = (value) => '₹' + Math.round(value).toLocaleString('en-IN')
 
 export default function RecurringSummary({ items, categories }) {
   const monthly = items
     .filter((item) => categories[item.categoryIndex].variable)
-    .reduce((sum, item) => sum + (item.billing === 'Yearly' ? item.amount / 12 : item.amount), 0);
+    .reduce((sum, item) => sum + (item.billing === 'Yearly' ? item.amount / 12 : item.amount), 0)
   const fixed = items
     .filter((item) => !categories[item.categoryIndex].variable)
-    .reduce((sum, item) => sum + (item.billing === 'Yearly' ? item.amount / 12 : item.amount), 0);
-  const due = items.filter((item) => item.status !== 'Paid' && item.daysUntil >= 0 && item.daysUntil <= 7);
-  const dueTotal = due.reduce((sum, item) => sum + item.amount, 0);
+    .reduce((sum, item) => sum + (item.billing === 'Yearly' ? item.amount / 12 : item.amount), 0)
+  const due = items.filter(
+    (item) => item.status !== 'Paid' && item.daysUntil >= 0 && item.daysUntil <= 7,
+  )
+  const dueTotal = due.reduce((sum, item) => sum + item.amount, 0)
   const cards = [
-    ['Monthly recurring total', money(monthly), 'Subscriptions, utilities, insurance & memberships'],
+    [
+      'Monthly recurring total',
+      money(monthly),
+      'Subscriptions, utilities, insurance & memberships',
+    ],
     ['Annual recurring total', money(monthly * 12), money(monthly) + ' × 12'],
     ['Rent & loan EMIs', money(fixed), 'per month · fixed commitments'],
-    ['Due in next 7 days', money(dueTotal), due.length + ' payments']
-  ];
+    ['Due in next 7 days', money(dueTotal), due.length + ' payments'],
+  ]
 
   return (
     <section className="recurring-summary">
@@ -36,5 +42,5 @@ export default function RecurringSummary({ items, categories }) {
         @media(max-width:520px){.recurring-summary{grid-template-columns:1fr}.recurring-summary-card strong,.recurring-summary-card strong.large{font-size:26px}}
       `}</style>
     </section>
-  );
+  )
 }

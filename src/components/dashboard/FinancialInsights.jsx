@@ -1,17 +1,17 @@
 const insights = [
   {
     title: 'Spending',
-    description: 'You spent 18% more on dining this month.'
+    description: 'You spent 18% more on dining this month.',
   },
   {
     title: 'Savings',
-    description: "You're saving 24% of your monthly income."
+    description: "You're saving 24% of your monthly income.",
   },
   {
     title: 'Subscriptions',
-    description: 'You have 8 recurring subscriptions.'
-  }
-];
+    description: 'You have 8 recurring subscriptions.',
+  },
+]
 
 export default function FinancialInsights() {
   return (
@@ -22,7 +22,10 @@ export default function FinancialInsights() {
 
       <div className="insights-list">
         {insights.map((insight, index) => (
-          <div key={insight.title} className={`insight-card ${index === insights.length - 1 ? 'last' : ''}`}>
+          <div
+            key={insight.title}
+            className={`insight-card ${index === insights.length - 1 ? 'last' : ''}`}
+          >
             <strong>{insight.title}</strong>
             <span className="insight-description">{insight.description}</span>
           </div>
@@ -82,5 +85,5 @@ export default function FinancialInsights() {
         }
       `}</style>
     </div>
-  );
+  )
 }

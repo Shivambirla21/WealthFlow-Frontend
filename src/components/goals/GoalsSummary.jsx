@@ -4,21 +4,27 @@ const goals = [
   { name: 'New Laptop', icon: '💻', current: 60000, target: 120000, monthly: 12000 },
   { name: 'Car', icon: '🚗', current: 180000, target: 800000, monthly: 25000 },
   { name: 'House', icon: '🏠', current: 400000, target: 5000000, monthly: 50000 },
-  { name: 'Investment', icon: '📈', current: 130000, target: 300000, monthly: 12000 }
-];
+  { name: 'Investment', icon: '📈', current: 130000, target: 300000, monthly: 12000 },
+]
 
 export default function GoalsSummary({ currency = '₹' }) {
-  const totalCurrent = goals.reduce((sum, g) => sum + g.current, 0);
-  const totalTarget = goals.reduce((sum, g) => sum + g.target, 0);
-  const totalMonthly = goals.reduce((sum, g) => sum + g.monthly, 0);
-  const onTrackCount = goals.length; // Simplified for now
+  const totalCurrent = goals.reduce((sum, g) => sum + g.current, 0)
+  const totalTarget = goals.reduce((sum, g) => sum + g.target, 0)
+  const totalMonthly = goals.reduce((sum, g) => sum + g.monthly, 0)
+  const onTrackCount = goals.length // Simplified for now
 
   return (
     <div className="goals-summary">
       <div className="summary-card">
         <div className="label">Total saved toward goals</div>
-        <div className="value">{currency}{totalCurrent.toLocaleString()}</div>
-        <span className="label">of {currency}{totalTarget.toLocaleString()}</span>
+        <div className="value">
+          {currency}
+          {totalCurrent.toLocaleString()}
+        </div>
+        <span className="label">
+          of {currency}
+          {totalTarget.toLocaleString()}
+        </span>
       </div>
 
       <div className="summary-card">
@@ -29,7 +35,10 @@ export default function GoalsSummary({ currency = '₹' }) {
 
       <div className="summary-card">
         <div className="label">Monthly contributions</div>
-        <div className="value">{currency}{totalMonthly.toLocaleString()}</div>
+        <div className="value">
+          {currency}
+          {totalMonthly.toLocaleString()}
+        </div>
         <span className="label">across all goals</span>
       </div>
 
@@ -73,5 +82,5 @@ export default function GoalsSummary({ currency = '₹' }) {
         }
       `}</style>
     </div>
-  );
+  )
 }

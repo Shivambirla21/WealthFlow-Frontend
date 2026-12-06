@@ -1,12 +1,40 @@
 const assets = [
-  { name: 'Cash', icon: '💵', value: 32420, change: 2.1, description: 'HDFC Savings, SBI, Wallet', color: '#14B8A6' },
-  { name: 'Investments', icon: '📈', value: 48600, change: 4.3, description: 'Mutual funds, SIPs, Stocks', color: '#635BFF' },
-  { name: 'Property', icon: '🏠', value: 14800, change: 0.8, description: 'Land share', color: '#60A5FA' },
-  { name: 'Other assets', icon: '🧳', value: 10000, change: 0.0, description: 'Gold, vehicle', color: '#F59E0B' }
-];
+  {
+    name: 'Cash',
+    icon: '💵',
+    value: 32420,
+    change: 2.1,
+    description: 'HDFC Savings, SBI, Wallet',
+    color: '#14B8A6',
+  },
+  {
+    name: 'Investments',
+    icon: '📈',
+    value: 48600,
+    change: 4.3,
+    description: 'Mutual funds, SIPs, Stocks',
+    color: '#635BFF',
+  },
+  {
+    name: 'Property',
+    icon: '🏠',
+    value: 14800,
+    change: 0.8,
+    description: 'Land share',
+    color: '#60A5FA',
+  },
+  {
+    name: 'Other assets',
+    icon: '🧳',
+    value: 10000,
+    change: 0.0,
+    description: 'Gold, vehicle',
+    color: '#F59E0B',
+  },
+]
 
 export default function AssetsList({ currency = '₹', total = 105820 }) {
-  const formatCurrency = (value) => `${currency}${value.toLocaleString('en-IN')}`;
+  const formatCurrency = (value) => `${currency}${value.toLocaleString('en-IN')}`
 
   return (
     <div className="assets-list">
@@ -23,7 +51,8 @@ export default function AssetsList({ currency = '₹', total = 105820 }) {
           <div className="right">
             <b>{formatCurrency(asset.value)}</b>
             <span className={asset.change >= 0 ? 'up' : 'dn'} style={{ fontSize: 12 }}>
-              {asset.change >= 0 ? '↑ +' : '↓ −'}{Math.abs(asset.change)}%
+              {asset.change >= 0 ? '↑ +' : '↓ −'}
+              {Math.abs(asset.change)}%
             </span>
           </div>
         </div>
@@ -96,5 +125,5 @@ export default function AssetsList({ currency = '₹', total = 105820 }) {
         }
       `}</style>
     </div>
-  );
+  )
 }

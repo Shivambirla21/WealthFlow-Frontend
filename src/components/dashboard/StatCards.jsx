@@ -8,7 +8,7 @@ export default function StatCards({ currency = '₹' }) {
       changeLabel: 'vs last month',
       color: 'var(--color-primary)',
       isHero: true,
-      sparkline: 'M0 28C30 26 50 22 80 20S130 14 160 9 190 5 200 3'
+      sparkline: 'M0 28C30 26 50 22 80 20S130 14 160 9 190 5 200 3',
     },
     {
       label: 'Cash Flow',
@@ -18,7 +18,7 @@ export default function StatCards({ currency = '₹' }) {
       changeLabel: 'Income − expenses',
       color: 'var(--color-secondary)',
       isHero: false,
-      sparkline: 'M0 24C40 10 60 26 100 16S160 22 200 8'
+      sparkline: 'M0 24C40 10 60 26 100 16S160 22 200 8',
     },
     {
       label: 'Income',
@@ -28,7 +28,7 @@ export default function StatCards({ currency = '₹' }) {
       changeLabel: null,
       color: 'var(--color-success)',
       isHero: false,
-      sparkline: 'M0 26C50 22 90 24 130 14S180 8 200 6'
+      sparkline: 'M0 26C50 22 90 24 130 14S180 8 200 6',
     },
     {
       label: 'Expenses',
@@ -38,9 +38,9 @@ export default function StatCards({ currency = '₹' }) {
       changeLabel: null,
       color: 'var(--color-danger)',
       isHero: false,
-      sparkline: 'M0 8C40 14 80 6 120 18S170 22 200 26'
-    }
-  ];
+      sparkline: 'M0 8C40 14 80 6 120 18S170 22 200 26',
+    },
+  ]
 
   return (
     <div className="stat-cards-row">
@@ -48,18 +48,18 @@ export default function StatCards({ currency = '₹' }) {
         <div key={stat.label} className={`stat-card ${stat.isHero ? 'hero' : ''}`}>
           <div className="stat-label">{stat.label}</div>
           <div className="stat-value">
-            {currency}{stat.value.toLocaleString()}
+            {currency}
+            {stat.value.toLocaleString()}
           </div>
 
           <div className="stat-change">
             {stat.change !== null && (
               <span className={`change-indicator ${stat.changeType}`}>
-                {stat.changeType === 'positive' ? '↑ +' : '↓ −'}{stat.change}%
+                {stat.changeType === 'positive' ? '↑ +' : '↓ −'}
+                {stat.change}%
               </span>
             )}
-            {stat.changeLabel && (
-              <span className="change-label"> {stat.changeLabel}</span>
-            )}
+            {stat.changeLabel && <span className="change-label"> {stat.changeLabel}</span>}
           </div>
 
           <svg
@@ -68,12 +68,7 @@ export default function StatCards({ currency = '₹' }) {
             viewBox="0 0 200 34"
             className="sparkline"
           >
-            <path
-              d={stat.sparkline}
-              fill="none"
-              stroke={stat.color}
-              strokeWidth="2"
-            />
+            <path d={stat.sparkline} fill="none" stroke={stat.color} strokeWidth="2" />
           </svg>
         </div>
       ))}
@@ -147,5 +142,5 @@ export default function StatCards({ currency = '₹' }) {
         }
       `}</style>
     </div>
-  );
+  )
 }

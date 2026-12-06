@@ -1,23 +1,26 @@
-import { useState } from 'react';
+import { useState } from 'react'
 
-export default function LiabilitiesList({ liabilities, categories, filterCategory, onEdit, onDelete }) {
-  const [filter, setFilter] = useState(filterCategory || -1);
+export default function LiabilitiesList({
+  liabilities,
+  categories,
+  filterCategory,
+  onEdit,
+  onDelete,
+}) {
+  const [filter, setFilter] = useState(filterCategory || -1)
 
-  const today = 3;
+  const today = 3
 
-  const formatValue = (v) => '₹' + Math.round(Math.abs(v)).toLocaleString('en-IN');
+  const formatValue = (v) => '₹' + Math.round(Math.abs(v)).toLocaleString('en-IN')
 
   const handleFilterClick = (catIndex) => {
-    setFilter(catIndex);
-  };
+    setFilter(catIndex)
+  }
 
-  const visibleCategories = filter >= 0
-    ? categories.filter((_, i) => i === filter)
-    : categories;
+  const visibleCategories = filter >= 0 ? categories.filter((_, i) => i === filter) : categories
 
-  const filteredLiabilities = filter >= 0
-    ? liabilities.filter(l => l.categoryIndex === filter)
-    : liabilities;
+  const filteredLiabilities =
+    filter >= 0 ? liabilities.filter((l) => l.categoryIndex === filter) : liabilities
 
   if (filteredLiabilities.length === 0) {
     return (
@@ -40,7 +43,7 @@ export default function LiabilitiesList({ liabilities, categories, filterCategor
           }
         `}</style>
       </div>
-    );
+    )
   }
 
   return (
@@ -67,16 +70,18 @@ export default function LiabilitiesList({ liabilities, categories, filterCategor
 
       <div className="list-content">
         {visibleCategories.map((cat, i) => {
-          const categoryLiabilities = liabilities.filter(l => l.categoryIndex === i);
-          if (categoryLiabilities.length === 0) return null;
+          const categoryLiabilities = liabilities.filter((l) => l.categoryIndex === i)
+          if (categoryLiabilities.length === 0) return null
 
-          const categoryTotal = categoryLiabilities.reduce((sum, l) => sum + l.outstanding, 0);
+          const categoryTotal = categoryLiabilities.reduce((sum, l) => sum + l.outstanding, 0)
 
           return (
             <div key={i} className="category-section">
               <div className="category-header">
                 <div>
-                  <span className="icon" style={{ background: `${cat.color}33` }}>{cat.icon}</span>
+                  <span className="icon" style={{ background: `${cat.color}33` }}>
+                    {cat.icon}
+                  </span>
                   {cat.name}
                   <span className="subtitle"> · {categoryLiabilities.length}</span>
                 </div>
@@ -92,14 +97,20 @@ export default function LiabilitiesList({ liabilities, categories, filterCategor
                 <span className="actions-heading"></span>
               </div>
               {categoryLiabilities.map((liability, idx) => {
-                const progressPct = i === 0
-                  ? (liability.outstanding / liability.creditLimit) * 100
-                  : ((liability.originalAmount - liability.outstanding) / liability.originalAmount) * 100;
-                const daysUntilDue = (liability.dueDay - today + 31) % 31;
-                const isSoon = daysUntilDue <= 3;
-                const barColor = i === 0
-                  ? (progressPct > 30 ? 'var(--warning)' : 'var(--success)')
-                  : 'var(--primary)';
+                const progressPct =
+                  i === 0
+                    ? (liability.outstanding / liability.creditLimit) * 100
+                    : ((liability.originalAmount - liability.outstanding) /
+                        liability.originalAmount) *
+                      100
+                const daysUntilDue = (liability.dueDay - today + 31) % 31
+                const isSoon = daysUntilDue <= 3
+                const barColor =
+                  i === 0
+                    ? progressPct > 30
+                      ? 'var(--warning)'
+                      : 'var(--success)'
+                    : 'var(--primary)'
 
                 return (
                   <div key={idx} className="row">
@@ -112,30 +123,50 @@ export default function LiabilitiesList({ liabilities, categories, filterCategor
                           <i style={{ width: `${progressPct}%`, background: barColor }}></i>
                         </div>
                         <span className="subtitle" style={{ fontSize: '11px' }}>
-                          {i === 0 ? `${progressPct.toFixed(1)}% of limit used` : `${progressPct.toFixed(1)}% repaid`}
+                          {i === 0
+                            ? `${progressPct.toFixed(1)}% of limit used`
+                            : `${progressPct.toFixed(1)}% repaid`}
                         </span>
                       </span>
                     </span>
-                    <span><b>{formatValue(liability.outstanding)}</b></span>
-                    <span className="subtitle">{formatValue(i === 0 ? liability.creditLimit : liability.originalAmount)}</span>
+                    <span>
+                      <b>{formatValue(liability.outstanding)}</b>
+                    </span>
+                    <span className="subtitle">
+                      {formatValue(i === 0 ? liability.creditLimit : liability.originalAmount)}
+                    </span>
                     <span>{liability.rate}%</span>
                     <span>{formatValue(liability.minPayment)}</span>
                     <span className={isSoon ? 'warning' : 'up'}>
-                      {isSoon ? '▲ Due ' : '✓ '}Oct {liability.dueDay}{liability.dueDay >= 30 ? '' : ''}
+                      {isSoon ? '▲ Due ' : '✓ '}Oct {liability.dueDay}
+                      {liability.dueDay >= 30 ? '' : ''}
                       <br />
                       <span className="subtitle" style={{ fontWeight: 500 }}>
                         {isSoon ? `in ${daysUntilDue} days` : 'on schedule'}
                       </span>
                     </span>
                     <span className="actions">
-                      <button type="button" title="Edit" onClick={() => onEdit(liabilities.indexOf(liability))}>✎</button>
-                      <button type="button" title="Delete" className="delete" onClick={() => onDelete(liabilities.indexOf(liability))}>🗑</button>
+                      <button
+                        type="button"
+                        title="Edit"
+                        onClick={() => onEdit(liabilities.indexOf(liability))}
+                      >
+                        ✎
+                      </button>
+                      <button
+                        type="button"
+                        title="Delete"
+                        className="delete"
+                        onClick={() => onDelete(liabilities.indexOf(liability))}
+                      >
+                        🗑
+                      </button>
                     </span>
                   </div>
-                );
+                )
               })}
             </div>
-          );
+          )
         })}
       </div>
       <style>{`
@@ -320,5 +351,5 @@ export default function LiabilitiesList({ liabilities, categories, filterCategor
         }
       `}</style>
     </div>
-  );
+  )
 }

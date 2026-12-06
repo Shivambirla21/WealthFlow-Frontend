@@ -8,8 +8,12 @@ export default function BudgetsHeader({ onThemeToggle, onCreateBudget }) {
 
       <div className="header-actions">
         <div className="month-selector">‹ September 2026 ›</div>
-        <button className="action-btn" onClick={onThemeToggle}>◐ Theme</button>
-        <button className="action-btn primary" onClick={onCreateBudget}>+ Create budget</button>
+        <button className="action-btn" onClick={onThemeToggle}>
+          ◐ Theme
+        </button>
+        <button className="action-btn primary" onClick={onCreateBudget}>
+          + Create budget
+        </button>
       </div>
 
       <style>{`
@@ -82,5 +86,5 @@ export default function BudgetsHeader({ onThemeToggle, onCreateBudget }) {
         }
       `}</style>
     </div>
-  );
+  )
 }

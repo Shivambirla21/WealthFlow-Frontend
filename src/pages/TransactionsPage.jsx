@@ -1,27 +1,27 @@
-import { useState } from 'react';
-import GlobalHeader from '../components/layout/GlobalHeader.jsx';
-import TransactionSummary from '../components/transactions/TransactionSummary';
-import TransactionFilters from '../components/transactions/TransactionFilters';
-import TransactionTable from '../components/transactions/TransactionTable';
-import TransactionModal from '../components/transactions/TransactionModal';
-import { useAuth } from '../context/AuthContext.jsx';
+import { useState } from 'react'
+import GlobalHeader from '../components/layout/GlobalHeader.jsx'
+import TransactionSummary from '../components/transactions/TransactionSummary'
+import TransactionFilters from '../components/transactions/TransactionFilters'
+import TransactionTable from '../components/transactions/TransactionTable'
+import TransactionModal from '../components/transactions/TransactionModal'
+import { useAuth } from '../context/AuthContext.jsx'
 
 export default function TransactionsPage() {
-  const { toggleTheme } = useAuth();
-  const [activeTab, setActiveTab] = useState('all');
-  const [showModal, setShowModal] = useState(false);
+  const { toggleTheme } = useAuth()
+  const [activeTab, setActiveTab] = useState('all')
+  const [showModal, setShowModal] = useState(false)
 
-  const handleAddTransaction = () => setShowModal(true);
-  const handleModalClose = () => setShowModal(false);
+  const handleAddTransaction = () => setShowModal(true)
+  const handleModalClose = () => setShowModal(false)
   const handleModalSave = () => {
-    console.log('Transaction saved');
-    setShowModal(false);
-  };
+    console.log('Transaction saved')
+    setShowModal(false)
+  }
 
   const handleThemeToggle = () => {
-    const html = document.documentElement;
-    html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
-  };
+    const html = document.documentElement
+    html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark'
+  }
 
   return (
     <>
@@ -45,18 +45,11 @@ export default function TransactionsPage() {
             onSearch={() => {}}
           />
 
-          <TransactionTable
-            activeTab={activeTab}
-            currency="₹"
-          />
+          <TransactionTable activeTab={activeTab} currency="₹" />
         </div>
       </main>
 
-      <TransactionModal
-        isOpen={showModal}
-        onClose={handleModalClose}
-        onSave={handleModalSave}
-      />
+      <TransactionModal isOpen={showModal} onClose={handleModalClose} onSave={handleModalSave} />
 
       <style>{`
         .transactions-main {
@@ -88,5 +81,5 @@ export default function TransactionsPage() {
         }
       `}</style>
     </>
-  );
+  )
 }

@@ -2,8 +2,8 @@ export default function BudgetFilters({ activeFilter, onFilterChange }) {
   const filters = [
     { id: 'all', label: 'All' },
     { id: 'over', label: 'Over' },
-    { id: 'on-track', label: 'On track' }
-  ];
+    { id: 'on-track', label: 'On track' },
+  ]
 
   return (
     <div className="budget-filters">
@@ -82,5 +82,5 @@ export default function BudgetFilters({ activeFilter, onFilterChange }) {
         }
       `}</style>
     </div>
-  );
+  )
 }

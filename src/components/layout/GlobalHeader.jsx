@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import { Search, X } from 'lucide-react';
-import { ActionIcons } from '../Icon.jsx';
+import { useState } from 'react'
+import { Search, X } from 'lucide-react'
+import { ActionIcons } from '../Icon.jsx'
 
 export default function GlobalHeader({
   title,
@@ -12,16 +12,16 @@ export default function GlobalHeader({
   additionalActions,
   onThemeToggle,
 }) {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [isSearchFocused, setIsSearchFocused] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('')
+  const [isSearchFocused, setIsSearchFocused] = useState(false)
 
   const handleSearch = (e) => {
-    setSearchQuery(e.target.value);
-  };
+    setSearchQuery(e.target.value)
+  }
 
   const clearSearch = () => {
-    setSearchQuery('');
-  };
+    setSearchQuery('')
+  }
 
   return (
     <div className="global-header">
@@ -211,5 +211,5 @@ export default function GlobalHeader({
         }
       `}</style>
     </div>
-  );
+  )
 }

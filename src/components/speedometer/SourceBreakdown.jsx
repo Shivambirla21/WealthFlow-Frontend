@@ -6,16 +6,16 @@ const sourceRows = [
   { name: 'Property', icon: '🏠', amount: 9250, type: 'estimate' },
   { name: 'Vehicle', icon: '🛵', amount: -650, type: 'estimate' },
   { name: 'Gold & other', icon: '💎', amount: 700, type: 'live' },
-];
+]
 
 const formatAmount = (value, digits = 0) =>
   Math.abs(value).toLocaleString('en-IN', {
     minimumFractionDigits: digits,
     maximumFractionDigits: digits,
-  });
+  })
 
 export default function SourceBreakdown({ multiplier, unit, digits }) {
-  const maxAmount = Math.max(...sourceRows.map((row) => Math.abs(row.amount)));
+  const maxAmount = Math.max(...sourceRows.map((row) => Math.abs(row.amount)))
 
   return (
     <section className="speed-card">
@@ -26,13 +26,9 @@ export default function SourceBreakdown({ multiplier, unit, digits }) {
 
       <div className="source-list">
         {sourceRows.map((row) => {
-          const value = row.amount * multiplier;
+          const value = row.amount * multiplier
           const label =
-            row.type === 'live'
-              ? '● LIVE'
-              : row.type === 'estimate'
-                ? '◐ ESTIMATE'
-                : '◆ ACCRUAL';
+            row.type === 'live' ? '● LIVE' : row.type === 'estimate' ? '◐ ESTIMATE' : '◆ ACCRUAL'
 
           return (
             <div className="source-row" key={row.name}>
@@ -57,7 +53,7 @@ export default function SourceBreakdown({ multiplier, unit, digits }) {
                 {value >= 0 ? '▲ +' : '▼ −'}₹{formatAmount(value, digits)}
               </strong>
             </div>
-          );
+          )
         })}
       </div>
 
@@ -166,5 +162,5 @@ export default function SourceBreakdown({ multiplier, unit, digits }) {
         }
       `}</style>
     </section>
-  );
+  )
 }

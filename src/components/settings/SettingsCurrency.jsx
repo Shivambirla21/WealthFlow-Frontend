@@ -1,15 +1,15 @@
-import { useState } from 'react';
+import { useState } from 'react'
 
 export default function SettingsCurrency() {
-  const [selectedCurrency, setSelectedCurrency] = useState(0);
-  const [numberFormat, setNumberFormat] = useState('indian');
+  const [selectedCurrency, setSelectedCurrency] = useState(0)
+  const [numberFormat, setNumberFormat] = useState('indian')
 
   const currencies = [
     { symbol: '₹', code: 'INR' },
     { symbol: '$', code: 'USD' },
     { symbol: '€', code: 'EUR' },
     { symbol: '£', code: 'GBP' },
-  ];
+  ]
 
   const OptionButtons = ({ options, selected, onSelect }) => (
     <div className="options">
@@ -20,7 +20,7 @@ export default function SettingsCurrency() {
         </div>
       ))}
     </div>
-  );
+  )
 
   return (
     <div className="settings-card">
@@ -29,7 +29,11 @@ export default function SettingsCurrency() {
 
       <div className="currency-grid">
         {currencies.map((c, i) => (
-          <div key={i} className={selectedCurrency === i ? 'on' : ''} onClick={() => setSelectedCurrency(i)}>
+          <div
+            key={i}
+            className={selectedCurrency === i ? 'on' : ''}
+            onClick={() => setSelectedCurrency(i)}
+          >
             <b>{c.symbol}</b>
             <span>{c.code}</span>
           </div>
@@ -42,7 +46,10 @@ export default function SettingsCurrency() {
           <span className="subtitle">How large numbers are grouped</span>
         </div>
         <OptionButtons
-          options={[['Indian', '12,84,000'], ['International', '1,284,000']]}
+          options={[
+            ['Indian', '12,84,000'],
+            ['International', '1,284,000'],
+          ]}
           selected={numberFormat === 'indian' ? 0 : 1}
           onSelect={(i) => setNumberFormat(i === 0 ? 'indian' : 'international')}
         />
@@ -51,7 +58,10 @@ export default function SettingsCurrency() {
       <div className="preview">
         <div>
           <div className="subtitle">Example</div>
-          <b>{currencies[selectedCurrency].symbol}{numberFormat === 'indian' ? '12,84,000' : '1,284,000'}</b>
+          <b>
+            {currencies[selectedCurrency].symbol}
+            {numberFormat === 'indian' ? '12,84,000' : '1,284,000'}
+          </b>
         </div>
         <span className="subtitle">Portfolio value</span>
       </div>
@@ -76,5 +86,5 @@ export default function SettingsCurrency() {
         .preview b { font-size: 24px; letter-spacing: -0.8px; }
       `}</style>
     </div>
-  );
+  )
 }

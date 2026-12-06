@@ -1,36 +1,42 @@
-import { useState } from 'react';
+import { useState } from 'react'
 
 export default function SettingsDelete() {
-  const [showModal, setShowModal] = useState(false);
-  const [deleteText, setDeleteText] = useState('');
+  const [showModal, setShowModal] = useState(false)
+  const [deleteText, setDeleteText] = useState('')
 
   const handleDeleteClick = () => {
-    setDeleteText('');
-    setShowModal(true);
-  };
+    setDeleteText('')
+    setShowModal(true)
+  }
 
   const handleCloseModal = () => {
-    setShowModal(false);
-  };
+    setShowModal(false)
+  }
 
   const handleConfirmDelete = () => {
     if (deleteText === 'DELETE') {
-      handleCloseModal();
-      console.log('Demo only — nothing was deleted');
+      handleCloseModal()
+      console.log('Demo only — nothing was deleted')
     }
-  };
+  }
 
   return (
     <>
       <div className="settings-card danger">
         <h2 style={{ color: 'var(--danger)' }}>Delete account</h2>
-        <div className="subtitle">Permanently delete your WealthFlow account and all associated data. This can't be undone.</div>
+        <div className="subtitle">
+          Permanently delete your WealthFlow account and all associated data. This can't be undone.
+        </div>
         <div className="row">
           <div>
             <b>Before you go</b>
-            <span className="subtitle">Export your data first. Deleted accounts can't be recovered.</span>
+            <span className="subtitle">
+              Export your data first. Deleted accounts can't be recovered.
+            </span>
           </div>
-          <button type="button" className="btn danger" onClick={handleDeleteClick}>Delete account…</button>
+          <button type="button" className="btn danger" onClick={handleDeleteClick}>
+            Delete account…
+          </button>
         </div>
       </div>
 
@@ -38,7 +44,10 @@ export default function SettingsDelete() {
         <div className="modal-overlay" onClick={handleCloseModal}>
           <div className="modal" onClick={(e) => e.stopPropagation()}>
             <h3>Delete your account?</h3>
-            <div className="subtitle">This permanently removes your profile, accounts and history. Type <b style={{ color: 'var(--text)' }}>DELETE</b> to confirm.</div>
+            <div className="subtitle">
+              This permanently removes your profile, accounts and history. Type{' '}
+              <b style={{ color: 'var(--text)' }}>DELETE</b> to confirm.
+            </div>
             <input
               type="text"
               className="input"
@@ -47,7 +56,9 @@ export default function SettingsDelete() {
               onChange={(e) => setDeleteText(e.target.value)}
             />
             <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
-              <button type="button" className="btn" onClick={handleCloseModal}>Cancel</button>
+              <button type="button" className="btn" onClick={handleCloseModal}>
+                Cancel
+              </button>
               <button
                 type="button"
                 className={`btn danger ${deleteText === 'DELETE' ? 'filled' : ''}`}
@@ -80,5 +91,5 @@ export default function SettingsDelete() {
         .input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(99, 91, 255, 0.25); }
       `}</style>
     </>
-  );
+  )
 }

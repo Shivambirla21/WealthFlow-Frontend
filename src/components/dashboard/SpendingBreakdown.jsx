@@ -1,17 +1,66 @@
-import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
+import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts'
 
 const spendingData = [
-  { name: 'Housing', value: 1460, color: 'var(--color-primary)', percent: 28, change: 2, changeType: 'positive' },
-  { name: 'Food', value: 1040, color: 'var(--color-secondary)', percent: 20, change: 18, changeType: 'negative' },
-  { name: 'Transport', value: 730, color: 'var(--color-warning)', percent: 14, change: 5, changeType: 'positive' },
-  { name: 'Shopping', value: 625, color: 'var(--color-danger)', percent: 12, change: 8, changeType: 'positive' },
-  { name: 'Entertainment', value: 520, color: 'var(--color-chart-info)', percent: 10, change: 0, changeType: 'neutral' },
-  { name: 'Utilities', value: 415, color: 'var(--color-chart-violet)', percent: 8, change: 0, changeType: 'neutral' },
-  { name: 'Other', value: 380, color: 'var(--color-text-muted)', percent: 8, change: 0, changeType: 'neutral' }
-];
+  {
+    name: 'Housing',
+    value: 1460,
+    color: 'var(--color-primary)',
+    percent: 28,
+    change: 2,
+    changeType: 'positive',
+  },
+  {
+    name: 'Food',
+    value: 1040,
+    color: 'var(--color-secondary)',
+    percent: 20,
+    change: 18,
+    changeType: 'negative',
+  },
+  {
+    name: 'Transport',
+    value: 730,
+    color: 'var(--color-warning)',
+    percent: 14,
+    change: 5,
+    changeType: 'positive',
+  },
+  {
+    name: 'Shopping',
+    value: 625,
+    color: 'var(--color-danger)',
+    percent: 12,
+    change: 8,
+    changeType: 'positive',
+  },
+  {
+    name: 'Entertainment',
+    value: 520,
+    color: 'var(--color-chart-info)',
+    percent: 10,
+    change: 0,
+    changeType: 'neutral',
+  },
+  {
+    name: 'Utilities',
+    value: 415,
+    color: 'var(--color-chart-violet)',
+    percent: 8,
+    change: 0,
+    changeType: 'neutral',
+  },
+  {
+    name: 'Other',
+    value: 380,
+    color: 'var(--color-text-muted)',
+    percent: 8,
+    change: 0,
+    changeType: 'neutral',
+  },
+]
 
 export default function SpendingBreakdown({ currency = '₹', month = 'Sep 2026' }) {
-  const total = spendingData.reduce((sum, item) => sum + item.value, 0);
+  const total = spendingData.reduce((sum, item) => sum + item.value, 0)
 
   return (
     <div className="chart-card">
@@ -43,14 +92,17 @@ export default function SpendingBreakdown({ currency = '₹', month = 'Sep 2026'
                   background: 'var(--surface)',
                   border: '1px solid var(--border)',
                   borderRadius: 8,
-                  fontSize: 12
+                  fontSize: 12,
                 }}
               />
             </PieChart>
           </ResponsiveContainer>
           <div className="pie-center">
             <div className="pie-center-label">Total</div>
-            <div className="pie-center-value">{currency}{total.toLocaleString()}</div>
+            <div className="pie-center-value">
+              {currency}
+              {total.toLocaleString()}
+            </div>
           </div>
         </div>
 
@@ -63,11 +115,17 @@ export default function SpendingBreakdown({ currency = '₹', month = 'Sep 2026'
               </div>
               <div className="category-right">
                 <span className="category-value">
-                  {currency}{item.value.toLocaleString()} · {item.percent}%
+                  {currency}
+                  {item.value.toLocaleString()} · {item.percent}%
                 </span>
                 {item.change !== 0 && (
                   <span className={`category-change ${item.changeType}`}>
-                    {item.changeType === 'positive' ? '↑' : item.changeType === 'negative' ? '↑' : ''}{item.change}%
+                    {item.changeType === 'positive'
+                      ? '↑'
+                      : item.changeType === 'negative'
+                        ? '↑'
+                        : ''}
+                    {item.change}%
                   </span>
                 )}
               </div>
@@ -205,5 +263,5 @@ export default function SpendingBreakdown({ currency = '₹', month = 'Sep 2026'
         }
       `}</style>
     </div>
-  );
+  )
 }

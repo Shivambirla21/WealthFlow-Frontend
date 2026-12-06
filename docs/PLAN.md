@@ -13,6 +13,7 @@ Legend: `[x]` done, `[ ]` to do, `[~]` partly done. IDs like `3.4` are used in b
 ## 0. Phase 1 scope
 
 ### In scope (Phase 1)
+
 - Manual income, expense and transfer entry, with edit, delete and split.
 - Accounts (manual), categories, recurring payments.
 - Assets, liabilities and investments entered by the user.
@@ -24,6 +25,7 @@ Legend: `[x]` done, `[ ]` to do, `[~]` partly done. IDs like `3.4` are used in b
 - Responsive layouts (390, 768, 1024, 1280, 1440px), accessibility, tests, CI and deployment.
 
 ### Out of scope (Phase 2 and later)
+
 - Backend, real authentication, multi-device sync.
 - UPI, bank, Account Aggregator or SMS integrations.
 - Simulated live market ticks or real-time prices.
@@ -31,6 +33,7 @@ Legend: `[x]` done, `[ ]` to do, `[~]` partly done. IDs like `3.4` are used in b
 - Push notifications, email.
 
 ### Locked decisions
+
 See `docs/DECISIONS.md`. Do not change them without writing a new decision there first.
 
 ---
@@ -40,6 +43,7 @@ See `docs/DECISIONS.md`. Do not change them without writing a new decision there
 Already good: token-based theme (`src/styles/theme.css`), Tailwind mapped to tokens, feature component folders, a shared header and sidebar, pages for nearly every design, Prettier config, `jsx-a11y` plugin, `.env.example`, `.nvmrc`.
 
 Known problems this plan fixes:
+
 - Theme toggle bypasses state on Dashboard and Recurring (not persisted).
 - `AuthContext` falls back to a developer's name for new users.
 - `TransactionModal` has demo defaults, discards the form data, never resets, and uses `defaultProps` (ignored in React 19).
@@ -56,6 +60,7 @@ Known problems this plan fixes:
 ## 2. Definitions of Done
 
 ### 2.1 Task DoD (every task)
+
 - [ ] Only the files needed for the task changed; no unrelated refactors.
 - [ ] `npm run lint`, `npm run format:check`, `npm test` and `npm run build` all pass.
 - [ ] New logic has tests (domain code: tests first).
@@ -64,6 +69,7 @@ Known problems this plan fixes:
 - [ ] PR description filled using the template; checkbox ticked in this file.
 
 ### 2.2 Page DoD (every page in Step 6)
+
 - [ ] Reads and writes real data through the data layer (no seed arrays inside the page file).
 - [ ] Add, edit and delete where relevant, with `ConfirmDialog` for destructive actions and an Undo toast where possible.
 - [ ] Forms validate inline with clear messages; amounts are positive integers in paise.
@@ -384,11 +390,11 @@ Rules: pages stay thin; components never touch storage; domain has no React; one
 
 ## 6. Risks
 
-| Risk | Mitigation |
-| --- | --- |
-| Agent redesigns the UI | The HTML previews are the visual reference; reject visual drift in review |
-| Money bugs | Paise integers, domain tests first, review every calculation by hand |
-| Scope creep into Phase 2 | Phase 1 scope list above; park ideas in `docs/PHASE2.md` |
-| Big PRs | One task per PR; split anything above about 400 lines |
-| Agent weakens tests to pass | Reviewer rule: tests may only change with a stated reason |
-| localStorage limits and loss | Export reminders, quota banner, import and reset flows |
+| Risk                         | Mitigation                                                                |
+| ---------------------------- | ------------------------------------------------------------------------- |
+| Agent redesigns the UI       | The HTML previews are the visual reference; reject visual drift in review |
+| Money bugs                   | Paise integers, domain tests first, review every calculation by hand      |
+| Scope creep into Phase 2     | Phase 1 scope list above; park ideas in `docs/PHASE2.md`                  |
+| Big PRs                      | One task per PR; split anything above about 400 lines                     |
+| Agent weakens tests to pass  | Reviewer rule: tests may only change with a stated reason                 |
+| localStorage limits and loss | Export reminders, quota banner, import and reset flows                    |

@@ -1,26 +1,26 @@
-import { useState } from 'react';
-import GlobalHeader from '../components/layout/GlobalHeader.jsx';
-import BudgetSummary from '../components/budgets/BudgetSummary';
-import BudgetFilters from '../components/budgets/BudgetFilters';
-import BudgetCard from '../components/budgets/BudgetCard';
-import BudgetVsActual from '../components/budgets/BudgetVsActual';
-import BudgetAlerts from '../components/budgets/BudgetAlerts';
-import MonthlySpending from '../components/budgets/MonthlySpending';
-import BudgetUtilization from '../components/budgets/BudgetUtilization';
-import { useAuth } from '../context/AuthContext.jsx';
+import { useState } from 'react'
+import GlobalHeader from '../components/layout/GlobalHeader.jsx'
+import BudgetSummary from '../components/budgets/BudgetSummary'
+import BudgetFilters from '../components/budgets/BudgetFilters'
+import BudgetCard from '../components/budgets/BudgetCard'
+import BudgetVsActual from '../components/budgets/BudgetVsActual'
+import BudgetAlerts from '../components/budgets/BudgetAlerts'
+import MonthlySpending from '../components/budgets/MonthlySpending'
+import BudgetUtilization from '../components/budgets/BudgetUtilization'
+import { useAuth } from '../context/AuthContext.jsx'
 
 export default function BudgetsPage() {
-  const { toggleTheme } = useAuth();
-  const [filter, setFilter] = useState('all');
+  const { toggleTheme } = useAuth()
+  const [filter, setFilter] = useState('all')
 
   const handleThemeToggle = () => {
-    const html = document.documentElement;
-    html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
-  };
+    const html = document.documentElement
+    html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark'
+  }
 
   const handleCreateBudget = () => {
-    console.log('Create budget clicked');
-  };
+    console.log('Create budget clicked')
+  }
 
   return (
     <>
@@ -90,5 +90,5 @@ export default function BudgetsPage() {
         }
       `}</style>
     </>
-  );
+  )
 }

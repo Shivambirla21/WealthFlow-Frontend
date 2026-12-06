@@ -1,41 +1,76 @@
-import { useState } from 'react';
+import { useState } from 'react'
 
 export default function NetWorthHero({ currency = '₹' }) {
-  const [range, setRange] = useState('1Y');
-  const [scope, setScope] = useState('n');
+  const [range, setRange] = useState('1Y')
+  const [scope, setScope] = useState('n')
 
   const data = {
     netWorth: 84620,
     change: 8.4,
     changeAmount: 6570,
     totalAssets: 105820,
-    totalLiabilities: 21200
-  };
+    totalLiabilities: 21200,
+  }
 
   return (
     <div className="networth-hero">
       <div>
         <div className="label">Net Worth</div>
-        <div className="big">{currency}{data.netWorth.toLocaleString()}</div>
-        <span className="up">↑ +{data.change}%</span> <span className="label">vs last month · +{currency}{data.changeAmount.toLocaleString()}</span>
+        <div className="big">
+          {currency}
+          {data.netWorth.toLocaleString()}
+        </div>
+        <span className="up">↑ +{data.change}%</span>{' '}
+        <span className="label">
+          vs last month · +{currency}
+          {data.changeAmount.toLocaleString()}
+        </span>
         <div className="sub">
-          <div><span className="label">Total assets</span><span style={{ color: 'var(--success)' }}>{currency}{data.totalAssets.toLocaleString()}</span></div>
-          <div><span className="label">Total liabilities</span><span style={{ color: 'var(--danger)' }}>{currency}{data.totalLiabilities.toLocaleString()}</span></div>
+          <div>
+            <span className="label">Total assets</span>
+            <span style={{ color: 'var(--success)' }}>
+              {currency}
+              {data.totalAssets.toLocaleString()}
+            </span>
+          </div>
+          <div>
+            <span className="label">Total liabilities</span>
+            <span style={{ color: 'var(--danger)' }}>
+              {currency}
+              {data.totalLiabilities.toLocaleString()}
+            </span>
+          </div>
         </div>
       </div>
 
       <div className="controls">
         <div className="pill" id="range">
-          <button className={range === '1M' ? 'active' : ''} onClick={() => setRange('1M')}>1M</button>
-          <button className={range === '6M' ? 'active' : ''} onClick={() => setRange('6M')}>6M</button>
-          <button className={range === '1Y' ? 'active' : ''} onClick={() => setRange('1Y')}>1Y</button>
-          <button className={range === '5Y' ? 'active' : ''} onClick={() => setRange('5Y')}>5Y</button>
-          <button className={range === 'All' ? 'active' : ''} onClick={() => setRange('All')}>All</button>
+          <button className={range === '1M' ? 'active' : ''} onClick={() => setRange('1M')}>
+            1M
+          </button>
+          <button className={range === '6M' ? 'active' : ''} onClick={() => setRange('6M')}>
+            6M
+          </button>
+          <button className={range === '1Y' ? 'active' : ''} onClick={() => setRange('1Y')}>
+            1Y
+          </button>
+          <button className={range === '5Y' ? 'active' : ''} onClick={() => setRange('5Y')}>
+            5Y
+          </button>
+          <button className={range === 'All' ? 'active' : ''} onClick={() => setRange('All')}>
+            All
+          </button>
         </div>
         <div className="pill" id="scope">
-          <button className={scope === 'n' ? 'active' : ''} onClick={() => setScope('n')}>Net Worth</button>
-          <button className={scope === 'a' ? 'active' : ''} onClick={() => setScope('a')}>Assets</button>
-          <button className={scope === 'l' ? 'active' : ''} onClick={() => setScope('l')}>Liabilities</button>
+          <button className={scope === 'n' ? 'active' : ''} onClick={() => setScope('n')}>
+            Net Worth
+          </button>
+          <button className={scope === 'a' ? 'active' : ''} onClick={() => setScope('a')}>
+            Assets
+          </button>
+          <button className={scope === 'l' ? 'active' : ''} onClick={() => setScope('l')}>
+            Liabilities
+          </button>
         </div>
       </div>
 
@@ -142,5 +177,5 @@ export default function NetWorthHero({ currency = '₹' }) {
         }
       `}</style>
     </div>
-  );
+  )
 }

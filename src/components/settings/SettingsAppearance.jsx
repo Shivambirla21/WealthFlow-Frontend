@@ -1,48 +1,46 @@
-import { useState } from 'react';
+import { useState } from 'react'
 
 export default function SettingsAppearance() {
-  const [theme, setTheme] = useState('dark');
-  const [density, setDensity] = useState('comfortable');
-  const [accentColor, setAccentColor] = useState('#635BFF');
-  const [smoothCharts, setSmoothCharts] = useState(true);
-  const [gridlines, setGridlines] = useState(true);
-  const [animate, setAnimate] = useState(true);
+  const [theme, setTheme] = useState('dark')
+  const [density, setDensity] = useState('comfortable')
+  const [accentColor, setAccentColor] = useState('#635BFF')
+  const [smoothCharts, setSmoothCharts] = useState(true)
+  const [gridlines, setGridlines] = useState(true)
+  const [animate, setAnimate] = useState(true)
 
-  const colors = ['#635BFF', '#0EA5E9', '#14B8A6', '#F59E0B', '#EC4899'];
+  const colors = ['#635BFF', '#0EA5E9', '#14B8A6', '#F59E0B', '#EC4899']
 
   const handleThemeChange = (mode) => {
-    setTheme(mode);
-    const html = document.documentElement;
+    setTheme(mode)
+    const html = document.documentElement
     if (mode === 'system') {
-      html.dataset.theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      html.dataset.theme = window.matchMedia('(prefers-color-scheme: light)').matches
+        ? 'light'
+        : 'dark'
     } else {
-      html.dataset.theme = mode;
+      html.dataset.theme = mode
     }
-  };
+  }
 
   const handleColorChange = (color) => {
-    setAccentColor(color);
-    document.documentElement.style.setProperty('--primary', color);
-  };
+    setAccentColor(color)
+    document.documentElement.style.setProperty('--primary', color)
+  }
 
   const OptionButtons = ({ options, selected, onSelect, smallLabels }) => (
     <div className="options">
       {options.map((opt, i) => (
-        <div
-          key={i}
-          className={selected === i ? 'on' : ''}
-          onClick={() => onSelect(i)}
-        >
+        <div key={i} className={selected === i ? 'on' : ''} onClick={() => onSelect(i)}>
           {opt[0]}
           {opt[1] && <small>{opt[1]}</small>}
         </div>
       ))}
     </div>
-  );
+  )
 
   const Toggle = ({ on, onChange }) => (
     <div className={`toggle ${on ? 'on' : ''}`} onClick={() => onChange(!on)}></div>
-  );
+  )
 
   return (
     <div className="settings-card">
@@ -67,7 +65,10 @@ export default function SettingsAppearance() {
           <span className="subtitle">How much space between elements</span>
         </div>
         <OptionButtons
-          options={[['Comfortable', 'More space'], ['Compact', 'More data']]}
+          options={[
+            ['Comfortable', 'More space'],
+            ['Compact', 'More data'],
+          ]}
           selected={density === 'comfortable' ? 0 : 1}
           onSelect={(i) => setDensity(i === 0 ? 'comfortable' : 'compact')}
         />
@@ -123,7 +124,9 @@ export default function SettingsAppearance() {
           <span style={{ color: 'var(--success)', fontWeight: 600, fontSize: 13 }}>▲ +8.4%</span>
         </div>
         <span className="bar"></span>
-        <button type="button" className="btn primary">Button</button>
+        <button type="button" className="btn primary">
+          Button
+        </button>
       </div>
 
       <style>{`
@@ -292,5 +295,5 @@ export default function SettingsAppearance() {
         }
       `}</style>
     </div>
-  );
+  )
 }

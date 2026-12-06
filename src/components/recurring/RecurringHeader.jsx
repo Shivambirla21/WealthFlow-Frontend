@@ -6,8 +6,12 @@ export default function RecurringHeader({ onAdd, onThemeToggle }) {
         <p>Subscriptions, bills and commitments, all in one place.</p>
       </div>
       <div className="recurring-header-actions">
-        <button type="button" className="recurring-action" onClick={onThemeToggle}>◐ Theme</button>
-        <button type="button" className="recurring-action primary" onClick={onAdd}>+ Add recurring</button>
+        <button type="button" className="recurring-action" onClick={onThemeToggle}>
+          ◐ Theme
+        </button>
+        <button type="button" className="recurring-action primary" onClick={onAdd}>
+          + Add recurring
+        </button>
       </div>
       <style>{`
         .recurring-header{display:flex;justify-content:space-between;align-items:center;gap:16px}
@@ -21,5 +25,5 @@ export default function RecurringHeader({ onAdd, onThemeToggle }) {
         @media(max-width:700px){.recurring-header{align-items:flex-start;flex-direction:column}.recurring-header-actions{width:100%}}
       `}</style>
     </header>
-  );
+  )
 }

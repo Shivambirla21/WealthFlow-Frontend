@@ -11,12 +11,12 @@ export default function SettingsNavigation({ activeSection, onSectionChange }) {
     { id: 'privacy', label: 'Data & Privacy', icon: '🛡' },
     { id: 'export', label: 'Export data', icon: '⬇' },
     { id: 'delete', label: 'Delete account', icon: '⚠' },
-  ];
+  ]
 
   return (
     <div className="settings-nav">
       {sections.map((section, i) => {
-        if (i === 9) return <hr key="divider" />;
+        if (i === 9) return <hr key="divider" />
         return (
           <div
             key={section.id}
@@ -26,7 +26,7 @@ export default function SettingsNavigation({ activeSection, onSectionChange }) {
             <span>{section.icon}</span>
             {section.label}
           </div>
-        );
+        )
       })}
       <style>{`
         .settings-nav {
@@ -67,5 +67,5 @@ export default function SettingsNavigation({ activeSection, onSectionChange }) {
         }
       `}</style>
     </div>
-  );
+  )
 }

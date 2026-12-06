@@ -3,15 +3,17 @@
 This project uses **lucide-react** icons with a centralized icon system for consistency.
 
 ## Installation
+
 Already installed: `lucide-react@^0.453.0`
 
 ## Usage
 
 ### 1. Direct Import (Most Common)
+
 Import any Lucide icon directly:
 
 ```jsx
-import { Home, User, Settings, Search } from 'lucide-react';
+import { Home, User, Settings, Search } from 'lucide-react'
 
 function MyComponent() {
   return (
@@ -21,15 +23,16 @@ function MyComponent() {
       <Settings strokeWidth={2} />
       <Search />
     </div>
-  );
+  )
 }
 ```
 
 ### 2. Using the Icon Component
+
 Use the generic Icon component when you need dynamic icon names:
 
 ```jsx
-import Icon from '../components/Icon';
+import Icon from '../components/Icon'
 
 function MyComponent() {
   return (
@@ -37,20 +40,21 @@ function MyComponent() {
       <Icon name="Home" size={24} />
       <Icon name="User" className="text-blue-500" />
     </div>
-  );
+  )
 }
 ```
 
 ### 3. Using Pre-configured Icon Sets
+
 Use pre-configured icon sets for common use cases:
 
 ```jsx
-import { NavigationIcons, ActionIcons, StatusIcons } from '../components/Icon';
+import { NavigationIcons, ActionIcons, StatusIcons } from '../components/Icon'
 
 function MyComponent() {
-  const OverviewIcon = NavigationIcons.Overview;
-  const AddIcon = ActionIcons.Add;
-  const SuccessIcon = StatusIcons.Success;
+  const OverviewIcon = NavigationIcons.Overview
+  const AddIcon = ActionIcons.Add
+  const SuccessIcon = StatusIcons.Success
 
   return (
     <div>
@@ -58,13 +62,14 @@ function MyComponent() {
       <AddIcon />
       <SuccessIcon className="text-green-500" />
     </div>
-  );
+  )
 }
 ```
 
 ## Available Icon Sets
 
 ### NavigationIcons
+
 - Overview (LayoutDashboard)
 - Transactions (ArrowLeftRight)
 - Budgets (PiggyBank)
@@ -81,6 +86,7 @@ function MyComponent() {
 - Settings (Settings)
 
 ### ActionIcons
+
 - Add (Plus)
 - Edit (Pencil)
 - Delete (Trash2)
@@ -98,6 +104,7 @@ function MyComponent() {
 - Close (X)
 
 ### StatusIcons
+
 - Success (CheckCircle)
 - Error (XCircle)
 - Warning (AlertTriangle)
@@ -105,11 +112,13 @@ function MyComponent() {
 - Loading (Loader2)
 
 ### ThemeIcons
+
 - Sun (Sun)
 - Moon (Moon)
 - Theme (Palette)
 
 ### UserIcons
+
 - User (User)
 - Users (Users)
 - LogOut (LogOut)
@@ -119,6 +128,7 @@ function MyComponent() {
 - Clock (Clock)
 
 ### FinancialIcons
+
 - Rupee (IndianRupee)
 - Dollar (DollarSign)
 - Euro (Euro)
@@ -142,6 +152,7 @@ All Lucide icons support these props:
 - `absoluteStrokeWidth` - Preserve stroke width when scaling
 
 Example:
+
 ```jsx
 <Home size={32} strokeWidth={2.5} color="#635BFF" className="my-icon" />
 ```
@@ -155,6 +166,7 @@ Browse all available icons at: https://lucide.dev/icons/
 Replace emoji icons with Lucide icons for a more professional look:
 
 **Before:**
+
 ```jsx
 <span>🏦</span>
 <span>💳</span>
@@ -162,6 +174,7 @@ Replace emoji icons with Lucide icons for a more professional look:
 ```
 
 **After:**
+
 ```jsx
 import { Building2, CreditCard, TrendingUp } from 'lucide-react';
 

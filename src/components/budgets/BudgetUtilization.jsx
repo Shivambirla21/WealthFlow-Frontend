@@ -1,6 +1,6 @@
 export default function BudgetUtilization({ currency = '₹' }) {
-  const usedPercentage = 70.6;
-  const totalBudget = 60000;
+  const usedPercentage = 70.6
+  const totalBudget = 60000
 
   return (
     <div className="budget-utilization">
@@ -20,11 +20,19 @@ export default function BudgetUtilization({ currency = '₹' }) {
               strokeDasharray={`${usedPercentage} ${100 - usedPercentage}`}
             />
           </g>
-          <text x="21" y="22.5" textAnchor="middle" fontSize="7" fontWeight="700" fill="var(--text)">
+          <text
+            x="21"
+            y="22.5"
+            textAnchor="middle"
+            fontSize="7"
+            fontWeight="700"
+            fill="var(--text)"
+          >
             {usedPercentage}%
           </text>
           <text x="21" y="27" textAnchor="middle" fontSize="2.6" fill="var(--text-muted)">
-            of {currency}{totalBudget.toLocaleString()}
+            of {currency}
+            {totalBudget.toLocaleString()}
           </text>
         </svg>
       </div>
@@ -62,5 +70,5 @@ export default function BudgetUtilization({ currency = '₹' }) {
         }
       `}</style>
     </div>
-  );
+  )
 }

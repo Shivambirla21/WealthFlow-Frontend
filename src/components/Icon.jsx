@@ -1,19 +1,19 @@
-import * as LucideIcons from 'lucide-react';
+import * as LucideIcons from 'lucide-react'
 
 // Re-export all Lucide icons for direct import
-export * from 'lucide-react';
+export * from 'lucide-react'
 
 // Common icon mappings for easy access
 export const Icon = ({ name, size = 20, className = '', ...props }) => {
-  const IconComponent = LucideIcons[name];
+  const IconComponent = LucideIcons[name]
 
   if (!IconComponent) {
-    console.warn(`Icon "${name}" not found in lucide-react`);
-    return null;
+    console.warn(`Icon "${name}" not found in lucide-react`)
+    return null
   }
 
-  return <IconComponent size={size} className={className} {...props} />;
-};
+  return <IconComponent size={size} className={className} {...props} />
+}
 
 // Pre-configured icon sets for common use cases
 export const NavigationIcons = {
@@ -33,7 +33,7 @@ export const NavigationIcons = {
   Insights: LucideIcons.Lightbulb,
   Help: LucideIcons.HelpCircle,
   Settings: LucideIcons.Settings,
-};
+}
 
 export const ActionIcons = {
   Add: LucideIcons.Plus,
@@ -51,7 +51,7 @@ export const ActionIcons = {
   Copy: LucideIcons.Copy,
   Check: LucideIcons.Check,
   Close: LucideIcons.X,
-};
+}
 
 export const StatusIcons = {
   Success: LucideIcons.CheckCircle,
@@ -59,13 +59,13 @@ export const StatusIcons = {
   Warning: LucideIcons.AlertTriangle,
   Info: LucideIcons.Info,
   Loading: LucideIcons.Loader2,
-};
+}
 
 export const ThemeIcons = {
   Sun: LucideIcons.Sun,
   Moon: LucideIcons.Moon,
   Theme: LucideIcons.Palette,
-};
+}
 
 export const UserIcons = {
   User: LucideIcons.User,
@@ -75,7 +75,7 @@ export const UserIcons = {
   Bell: LucideIcons.Bell,
   Calendar: LucideIcons.Calendar,
   Clock: LucideIcons.Clock,
-};
+}
 
 export const FinancialIcons = {
   Rupee: LucideIcons.IndianRupee,
@@ -89,6 +89,6 @@ export const FinancialIcons = {
   ArrowUp: LucideIcons.ArrowUp,
   ArrowDown: LucideIcons.ArrowDown,
   Percent: LucideIcons.Percent,
-};
+}
 
-export default Icon;
+export default Icon

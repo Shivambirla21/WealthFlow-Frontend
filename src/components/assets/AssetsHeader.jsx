@@ -68,5 +68,5 @@ export default function AssetsHeader({ onThemeToggle, onAddAsset }) {
         }
       `}</style>
     </div>
-  );
+  )
 }

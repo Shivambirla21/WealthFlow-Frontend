@@ -6,11 +6,20 @@ export default function RecentReports({ reports, onPreview, onDownload }) {
         <div className="recent-report" key={report.id}>
           <div className="recent-report-info">
             <span className="recent-report-icon">📄</span>
-            <span><b>{report.title}</b><small>{report.period} · {report.date}</small></span>
+            <span>
+              <b>{report.title}</b>
+              <small>
+                {report.period} · {report.date}
+              </small>
+            </span>
           </div>
           <div className="recent-report-actions">
-            <button type="button" onClick={() => onPreview(report.index)}>Preview</button>
-            <button type="button" onClick={() => onDownload(report.index)}>PDF</button>
+            <button type="button" onClick={() => onPreview(report.index)}>
+              Preview
+            </button>
+            <button type="button" onClick={() => onDownload(report.index)}>
+              PDF
+            </button>
           </div>
         </div>
       ))}
@@ -28,5 +37,5 @@ export default function RecentReports({ reports, onPreview, onDownload }) {
         @media(max-width:520px){.recent-report{align-items:flex-start;flex-direction:column}.recent-report-actions{width:100%}.recent-report-actions button{flex:1}}
       `}</style>
     </section>
-  );
+  )
 }

@@ -1,19 +1,19 @@
-import { useState } from 'react';
+import { useState } from 'react'
 
 const tabs = [
   { id: 'all', label: 'All' },
   { id: 'inc', label: 'Income' },
   { id: 'exp', label: 'Expense' },
-  { id: 'tr', label: 'Transfer' }
-];
+  { id: 'tr', label: 'Transfer' },
+]
 
 export default function TransactionFilters({ activeTab, onTabChange, onSearch }) {
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState('')
 
   const handleSearch = (value) => {
-    setSearch(value);
-    onSearch?.(value);
-  };
+    setSearch(value)
+    onSearch?.(value)
+  }
 
   return (
     <div className="transaction-filters">
@@ -142,5 +142,5 @@ export default function TransactionFilters({ activeTab, onTabChange, onSearch })
         }
       `}</style>
     </div>
-  );
+  )
 }

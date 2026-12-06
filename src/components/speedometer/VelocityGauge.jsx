@@ -1,17 +1,17 @@
 const polar = (angle, radius = 150) => ({
   x: 200 + radius * Math.sin((angle * Math.PI) / 180),
   y: 200 - radius * Math.cos((angle * Math.PI) / 180),
-});
+})
 
 const arc = (startAngle, endAngle) => {
-  const start = polar(startAngle);
-  const end = polar(endAngle);
+  const start = polar(startAngle)
+  const end = polar(endAngle)
 
-  return `M ${start.x} ${start.y} A 150 150 0 0 1 ${end.x} ${end.y}`;
-};
+  return `M ${start.x} ${start.y} A 150 150 0 0 1 ${end.x} ${end.y}`
+}
 
 export default function VelocityGauge({ value, max, calm }) {
-  const angle = Math.max(-90, Math.min(90, (value / max) * 90));
+  const angle = Math.max(-90, Math.min(90, (value / max) * 90))
 
   return (
     <div className={`speed-gauge${calm ? ' calm' : ''}`}>
@@ -41,8 +41,8 @@ export default function VelocityGauge({ value, max, calm }) {
         />
 
         {Array.from({ length: 11 }, (_, index) => -90 + index * 18).map((tick) => {
-          const start = polar(tick, 126);
-          const end = polar(tick, tick % 90 === 0 ? 112 : 118);
+          const start = polar(tick, 126)
+          const end = polar(tick, tick % 90 === 0 ? 112 : 118)
 
           return (
             <line
@@ -54,7 +54,7 @@ export default function VelocityGauge({ value, max, calm }) {
               stroke="var(--text-muted)"
               strokeWidth="2"
             />
-          );
+          )
         })}
 
         <text x="40" y="222" fontSize="11" fill="var(--danger)" textAnchor="middle">
@@ -70,7 +70,14 @@ export default function VelocityGauge({ value, max, calm }) {
         <g className="speed-needle" style={{ transform: `rotate(${angle}deg)` }}>
           <path d="M196 200 L200 70 L204 200 Z" fill="var(--text)" />
         </g>
-        <circle cx="200" cy="200" r="11" fill="var(--surface)" stroke="var(--text)" strokeWidth="3" />
+        <circle
+          cx="200"
+          cy="200"
+          r="11"
+          fill="var(--surface)"
+          stroke="var(--text)"
+          strokeWidth="3"
+        />
       </svg>
 
       <style>{`
@@ -95,5 +102,5 @@ export default function VelocityGauge({ value, max, calm }) {
         }
       `}</style>
     </div>
-  );
+  )
 }

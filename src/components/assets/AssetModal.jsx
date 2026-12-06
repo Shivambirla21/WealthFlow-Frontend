@@ -1,50 +1,52 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react'
 
 export default function AssetModal({ isOpen, onClose, onSave, categories, editAsset }) {
-  const [name, setName] = useState('');
-  const [categoryIndex, setCategoryIndex] = useState(0);
-  const [value, setValue] = useState('');
-  const [purchaseValue, setPurchaseValue] = useState('');
+  const [name, setName] = useState('')
+  const [categoryIndex, setCategoryIndex] = useState(0)
+  const [value, setValue] = useState('')
+  const [purchaseValue, setPurchaseValue] = useState('')
 
   useEffect(() => {
     if (editAsset) {
-      setName(editAsset.name);
-      setCategoryIndex(editAsset.categoryIndex);
-      setValue(editAsset.value.toLocaleString('en-IN'));
-      setPurchaseValue(editAsset.purchaseValue.toLocaleString('en-IN'));
+      setName(editAsset.name)
+      setCategoryIndex(editAsset.categoryIndex)
+      setValue(editAsset.value.toLocaleString('en-IN'))
+      setPurchaseValue(editAsset.purchaseValue.toLocaleString('en-IN'))
     } else {
-      setName('');
-      setCategoryIndex(0);
-      setValue('');
-      setPurchaseValue('');
+      setName('')
+      setCategoryIndex(0)
+      setValue('')
+      setPurchaseValue('')
     }
-  }, [editAsset, isOpen]);
+  }, [editAsset, isOpen])
 
-  const parseNumber = (str) => parseInt(String(str).replace(/[^0-9]/g, '')) || 0;
+  const parseNumber = (str) => parseInt(String(str).replace(/[^0-9]/g, '')) || 0
 
   const handleSave = () => {
-    const v = parseNumber(value);
-    const p = parseNumber(purchaseValue) || v;
-    const n = name.trim() || 'New asset';
+    const v = parseNumber(value)
+    const p = parseNumber(purchaseValue) || v
+    const n = name.trim() || 'New asset'
 
     onSave({
       name: n,
       categoryIndex,
       value: v,
       purchaseValue: p,
-      status: 'Manual'
-    });
-    onClose();
-  };
+      status: 'Manual',
+    })
+    onClose()
+  }
 
-  if (!isOpen) return null;
+  if (!isOpen) return null
 
   return (
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal" onClick={(e) => e.stopPropagation()}>
         <h2>
           <span>{editAsset ? 'Edit asset' : 'Add asset'}</span>
-          <span onClick={onClose} style={{ cursor: 'pointer', color: 'var(--text-muted)' }}>✕</span>
+          <span onClick={onClose} style={{ cursor: 'pointer', color: 'var(--text-muted)' }}>
+            ✕
+          </span>
         </h2>
         <label>Asset name</label>
         <input
@@ -208,5 +210,5 @@ export default function AssetModal({ isOpen, onClose, onSave, categories, editAs
         `}</style>
       </div>
     </div>
-  );
+  )
 }

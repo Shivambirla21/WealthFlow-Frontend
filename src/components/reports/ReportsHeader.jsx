@@ -6,15 +6,24 @@ export default function ReportsHeader({ period, onPeriodChange, onNewReport, onT
         <p>Clear, shareable summaries of your finances.</p>
       </div>
       <div className="reports-header-actions">
-        <select className="reports-control" value={period} onChange={(event) => onPeriodChange(event.target.value)} aria-label="Report period">
+        <select
+          className="reports-control"
+          value={period}
+          onChange={(event) => onPeriodChange(event.target.value)}
+          aria-label="Report period"
+        >
           <option value="September 2026">September 2026</option>
           <option value="August 2026">August 2026</option>
           <option value="July 2026">July 2026</option>
           <option value="Last 6 months">Last 6 months</option>
           <option value="FY 2025-26">FY 2025-26</option>
         </select>
-        <button type="button" className="reports-control" onClick={onThemeToggle}>◐ Theme</button>
-        <button type="button" className="reports-control primary" onClick={onNewReport}>+ New report</button>
+        <button type="button" className="reports-control" onClick={onThemeToggle}>
+          ◐ Theme
+        </button>
+        <button type="button" className="reports-control primary" onClick={onNewReport}>
+          + New report
+        </button>
       </div>
       <style>{`
         .reports-header{display:flex;justify-content:space-between;align-items:center;gap:16px}
@@ -27,5 +36,5 @@ export default function ReportsHeader({ period, onPeriodChange, onNewReport, onT
         @media(max-width:760px){.reports-header{align-items:flex-start;flex-direction:column}.reports-header-actions{width:100%;flex-wrap:wrap}.reports-control{flex:1}}
       `}</style>
     </header>
-  );
+  )
 }

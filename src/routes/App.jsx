@@ -1,37 +1,37 @@
-import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom';
-import { AuthProvider, useAuth } from '../context/AuthContext.jsx';
-import LandingPage from '../pages/LandingPage.jsx';
-import LoginPage from '../pages/LoginPage.jsx';
-import DashboardPage from '../pages/DashboardPage.jsx';
-import SpeedometerPage from '../pages/SpeedometerPage.jsx';
-import WealthChartPage from '../pages/WealthChartPage.jsx';
-import TransactionsPage from '../pages/TransactionsPage.jsx';
-import BudgetsPage from '../pages/BudgetsPage.jsx';
-import CashFlowPage from '../pages/CashFlowPage.jsx';
-import GoalsPage from '../pages/GoalsPage.jsx';
-import NetWorthPage from '../pages/NetWorthPage.jsx';
-import InvestmentsPage from '../pages/InvestmentsPage.jsx';
-import AssetsPage from '../pages/AssetsPage.jsx';
-import LiabilitiesPage from '../pages/LiabilitiesPage.jsx';
-import RecurringPage from '../pages/RecurringPage.jsx';
-import ReportsPage from '../pages/ReportsPage.jsx';
-import InsightsPage from '../pages/InsightsPage.jsx';
-import SettingsPage from '../pages/SettingsPage.jsx';
-import SectionPage from '../pages/SectionPage.jsx';
-import GlobalSidebar from '../components/layout/GlobalSidebar.jsx';
+import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom'
+import { AuthProvider, useAuth } from '../context/AuthContext.jsx'
+import LandingPage from '../pages/LandingPage.jsx'
+import LoginPage from '../pages/LoginPage.jsx'
+import DashboardPage from '../pages/DashboardPage.jsx'
+import SpeedometerPage from '../pages/SpeedometerPage.jsx'
+import WealthChartPage from '../pages/WealthChartPage.jsx'
+import TransactionsPage from '../pages/TransactionsPage.jsx'
+import BudgetsPage from '../pages/BudgetsPage.jsx'
+import CashFlowPage from '../pages/CashFlowPage.jsx'
+import GoalsPage from '../pages/GoalsPage.jsx'
+import NetWorthPage from '../pages/NetWorthPage.jsx'
+import InvestmentsPage from '../pages/InvestmentsPage.jsx'
+import AssetsPage from '../pages/AssetsPage.jsx'
+import LiabilitiesPage from '../pages/LiabilitiesPage.jsx'
+import RecurringPage from '../pages/RecurringPage.jsx'
+import ReportsPage from '../pages/ReportsPage.jsx'
+import InsightsPage from '../pages/InsightsPage.jsx'
+import SettingsPage from '../pages/SettingsPage.jsx'
+import SectionPage from '../pages/SectionPage.jsx'
+import GlobalSidebar from '../components/layout/GlobalSidebar.jsx'
 
 function GuestOnly() {
-  const { ready, currentUser } = useAuth();
-  if (!ready) return null;
-  if (currentUser) return <Navigate to="/dashboard" replace />;
-  return <Outlet />;
+  const { ready, currentUser } = useAuth()
+  if (!ready) return null
+  if (currentUser) return <Navigate to="/dashboard" replace />
+  return <Outlet />
 }
 
 function RequireAuth() {
-  const { ready, currentUser } = useAuth();
-  if (!ready) return null;
-  if (!currentUser) return <Navigate to="/login" replace />;
-  return <Outlet />;
+  const { ready, currentUser } = useAuth()
+  if (!ready) return null
+  if (!currentUser) return <Navigate to="/login" replace />
+  return <Outlet />
 }
 
 function AppLayout() {
@@ -53,7 +53,7 @@ function AppLayout() {
         }
       `}</style>
     </div>
-  );
+  )
 }
 
 export default function App() {
@@ -92,5 +92,5 @@ export default function App() {
         </Routes>
       </BrowserRouter>
     </AuthProvider>
-  );
+  )
 }

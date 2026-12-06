@@ -1,25 +1,50 @@
-const money = (value) => '₹' + Math.round(value).toLocaleString('en-IN');
+const money = (value) => '₹' + Math.round(value).toLocaleString('en-IN')
 
 export default function CategoryBreakdown({ items, categories }) {
-  const totals = categories.map((category, index) => items
-    .filter((item) => item.categoryIndex === index)
-    .reduce((sum, item) => sum + (item.billing === 'Yearly' ? item.amount / 12 : item.amount), 0));
-  const total = totals.reduce((sum, value) => sum + value, 0);
-  const subscriptions = items.filter((item) => item.categoryIndex === 0);
-  const largest = subscriptions.reduce((current, item) => item.amount > (current?.amount || 0) ? item : current, null);
+  const totals = categories.map((category, index) =>
+    items
+      .filter((item) => item.categoryIndex === index)
+      .reduce((sum, item) => sum + (item.billing === 'Yearly' ? item.amount / 12 : item.amount), 0),
+  )
+  const total = totals.reduce((sum, value) => sum + value, 0)
+  const subscriptions = items.filter((item) => item.categoryIndex === 0)
+  const largest = subscriptions.reduce(
+    (current, item) => (item.amount > (current?.amount || 0) ? item : current),
+    null,
+  )
 
   return (
     <section className="recurring-panel category-panel">
-      <h3>By category <span>Monthly equivalent</span></h3>
+      <h3>
+        By category <span>Monthly equivalent</span>
+      </h3>
       <div className="category-bar">
-        {totals.map((value, index) => <i key={categories[index].name} style={{ width: (total ? value / total * 100 : 0) + '%', background: categories[index].color }} title={categories[index].name + ' ' + money(value)} />)}
+        {totals.map((value, index) => (
+          <i
+            key={categories[index].name}
+            style={{
+              width: (total ? (value / total) * 100 : 0) + '%',
+              background: categories[index].color,
+            }}
+            title={categories[index].name + ' ' + money(value)}
+          />
+        ))}
       </div>
       <div className="category-legend">
-        {categories.map((category, index) => <span key={category.name}><i style={{ background: category.color }} />{category.name}<b>{money(totals[index])}</b></span>)}
+        {categories.map((category, index) => (
+          <span key={category.name}>
+            <i style={{ background: category.color }} />
+            {category.name}
+            <b>{money(totals[index])}</b>
+          </span>
+        ))}
       </div>
       <div className="recurring-insight">
         <b>You have {subscriptions.length} recurring subscriptions.</b>
-        <small>They cost {money(totals[0])} a month, about {money(Math.round(totals[0]) * 12)} a year.{largest ? ' ' + largest.name + ' is the largest at ' + money(largest.amount) + '.' : ''}</small>
+        <small>
+          They cost {money(totals[0])} a month, about {money(Math.round(totals[0]) * 12)} a year.
+          {largest ? ' ' + largest.name + ' is the largest at ' + money(largest.amount) + '.' : ''}
+        </small>
       </div>
       <style>{`
         .category-panel h3{margin-bottom:14px}
@@ -34,5 +59,5 @@ export default function CategoryBreakdown({ items, categories }) {
         .recurring-insight small{color:var(--text-muted);font-size:12px;margin-top:3px}
       `}</style>
     </section>
-  );
+  )
 }

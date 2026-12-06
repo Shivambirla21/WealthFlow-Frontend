@@ -3,25 +3,34 @@ const statusLabels = {
   important: '▼ Important',
   onTrack: '✓ On track',
   info: 'ⓘ Info',
-};
+}
 
 export default function InsightCard({ insight, expanded, onToggleWhy, onAction, onDismiss }) {
   return (
     <article className="insight-card">
       <div className="insight-card-top">
-        <span>{insight.categoryIcon} {insight.category}</span>
+        <span>
+          {insight.categoryIcon} {insight.category}
+        </span>
         <span className={`insight-status ${insight.status}`}>{statusLabels[insight.status]}</span>
       </div>
       <h3>{insight.title}</h3>
       <p className="insight-description">{insight.description}</p>
-      <div className="insight-metric"><strong>{insight.metric}</strong><span>{insight.metricLabel}</span></div>
+      <div className="insight-metric">
+        <strong>{insight.metric}</strong>
+        <span>{insight.metricLabel}</span>
+      </div>
       <button type="button" className="insight-why" onClick={onToggleWhy}>
         {expanded ? 'Hide why it matters ▲' : 'Why it matters ▼'}
       </button>
       {expanded && <p className="insight-explanation">{insight.why}</p>}
       <div className="insight-card-footer">
-        <button type="button" className="insight-action" onClick={onAction}>{insight.action} <span>→</span></button>
-        <button type="button" className="insight-dismiss" onClick={onDismiss}>Dismiss</button>
+        <button type="button" className="insight-action" onClick={onAction}>
+          {insight.action} <span>→</span>
+        </button>
+        <button type="button" className="insight-dismiss" onClick={onDismiss}>
+          Dismiss
+        </button>
       </div>
       <style>{`
         .insight-card{display:flex;flex-direction:column;gap:11px;min-width:0;transition:border-color .15s}
@@ -46,5 +55,5 @@ export default function InsightCard({ insight, expanded, onToggleWhy, onAction, 
         .insight-dismiss:hover{color:var(--text)}
       `}</style>
     </article>
-  );
+  )
 }

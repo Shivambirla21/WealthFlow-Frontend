@@ -7,8 +7,12 @@ export default function NetWorthHeader({ onThemeToggle, onAddAsset }) {
       </div>
 
       <div className="header-actions">
-        <button className="action-btn" onClick={onThemeToggle}>◐ Theme</button>
-        <button className="action-btn primary" onClick={onAddAsset}>+ Add asset</button>
+        <button className="action-btn" onClick={onThemeToggle}>
+          ◐ Theme
+        </button>
+        <button className="action-btn primary" onClick={onAddAsset}>
+          + Add asset
+        </button>
       </div>
 
       <style>{`
@@ -66,5 +70,5 @@ export default function NetWorthHeader({ onThemeToggle, onAddAsset }) {
         }
       `}</style>
     </div>
-  );
+  )
 }

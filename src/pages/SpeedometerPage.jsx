@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
-import { useAuth } from '../context/AuthContext.jsx';
-import GlobalHeader from '../components/layout/GlobalHeader.jsx';
-import SourceBreakdown from '../components/speedometer/SourceBreakdown.jsx';
-import VelocityGauge from '../components/speedometer/VelocityGauge.jsx';
+import { useEffect, useState } from 'react'
+import { useAuth } from '../context/AuthContext.jsx'
+import GlobalHeader from '../components/layout/GlobalHeader.jsx'
+import SourceBreakdown from '../components/speedometer/SourceBreakdown.jsx'
+import VelocityGauge from '../components/speedometer/VelocityGauge.jsx'
 
 const periods = {
   min: ['Minute', 'min', 1 / 43200, 2],
@@ -10,52 +10,51 @@ const periods = {
   day: ['Day', 'day', 1 / 30, 0],
   mo: ['Month', 'mo', 1, 0],
   yr: ['Year', 'yr', 12, 0],
-};
+}
 
-const monthlyVelocity = 87000 - 58580 - 16590 + 9100 + 9250 - 650 + 700;
+const monthlyVelocity = 87000 - 58580 - 16590 + 9100 + 9250 - 650 + 700
 
 const formatAmount = (value, digits = 0) =>
   Math.abs(value).toLocaleString('en-IN', {
     minimumFractionDigits: digits,
     maximumFractionDigits: digits,
-  });
+  })
 
 const formatSignedAmount = (value, digits = 2) =>
-  `${value >= 0 ? '+₹' : '−₹'}${formatAmount(value, digits)}`;
+  `${value >= 0 ? '+₹' : '−₹'}${formatAmount(value, digits)}`
 
 export default function SpeedometerPage() {
-  const { toggleTheme } = useAuth();
-  const [period, setPeriod] = useState('day');
-  const [paused, setPaused] = useState(false);
-  const [calm, setCalm] = useState(false);
-  const [netWorth, setNetWorth] = useState(84620);
-  const [sinceMidnight, setSinceMidnight] = useState(0);
+  const { toggleTheme } = useAuth()
+  const [period, setPeriod] = useState('day')
+  const [paused, setPaused] = useState(false)
+  const [calm, setCalm] = useState(false)
+  const [netWorth, setNetWorth] = useState(84620)
+  const [sinceMidnight, setSinceMidnight] = useState(0)
 
   const handleThemeToggle = () => {
-    const html = document.documentElement;
-    html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
-  };
+    const html = document.documentElement
+    html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark'
+  }
 
-  const selectedPeriod = periods[period];
-  const velocity = monthlyVelocity * selectedPeriod[2];
-  const minuteVelocity = monthlyVelocity * periods.min[2];
+  const selectedPeriod = periods[period]
+  const velocity = monthlyVelocity * selectedPeriod[2]
+  const minuteVelocity = monthlyVelocity * periods.min[2]
 
   useEffect(() => {
     if (paused) {
-      return undefined;
+      return undefined
     }
 
     const timer = window.setInterval(() => {
-      const now = new Date();
-      const secondsSinceMidnight =
-        now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+      const now = new Date()
+      const secondsSinceMidnight = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds()
 
-      setNetWorth((currentValue) => currentValue + monthlyVelocity / 2592000);
-      setSinceMidnight((monthlyVelocity / 2592000) * secondsSinceMidnight);
-    }, 1000);
+      setNetWorth((currentValue) => currentValue + monthlyVelocity / 2592000)
+      setSinceMidnight((monthlyVelocity / 2592000) * secondsSinceMidnight)
+    }, 1000)
 
-    return () => window.clearInterval(timer);
-  }, [paused]);
+    return () => window.clearInterval(timer)
+  }, [paused])
 
   return (
     <main className="speedometer-page">
@@ -162,16 +161,14 @@ export default function SpeedometerPage() {
           <div className="freedom-track">
             <i />
           </div>
-          <p>
-            to reach ₹5,00,000 net worth at your current speed (16.9% there).
-          </p>
+          <p>to reach ₹5,00,000 net worth at your current speed (16.9% there).</p>
         </article>
       </section>
 
       <p className="speed-disclaimer">
-        Income and spending are spread evenly across the month. Live items follow market
-        prices and estimated items use average growth rates, so the speed is an estimate,
-        not a bank figure. Illustrative numbers only.
+        Income and spending are spread evenly across the month. Live items follow market prices and
+        estimated items use average growth rates, so the speed is an estimate, not a bank figure.
+        Illustrative numbers only.
       </p>
 
       <style>{`
@@ -465,5 +462,5 @@ export default function SpeedometerPage() {
         }
       `}</style>
     </main>
-  );
+  )
 }

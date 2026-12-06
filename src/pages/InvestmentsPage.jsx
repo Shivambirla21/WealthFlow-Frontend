@@ -1,22 +1,22 @@
-import { useState } from 'react';
-import GlobalHeader from '../components/layout/GlobalHeader.jsx';
-import InvestmentsSummary from '../components/investments/InvestmentsSummary.jsx';
-import PortfolioPerformance from '../components/investments/PortfolioPerformance.jsx';
-import InvestmentReturns from '../components/investments/InvestmentReturns.jsx';
-import AssetAllocation from '../components/investments/AssetAllocation.jsx';
-import HoldingsTable from '../components/investments/HoldingsTable.jsx';
+import { useState } from 'react'
+import GlobalHeader from '../components/layout/GlobalHeader.jsx'
+import InvestmentsSummary from '../components/investments/InvestmentsSummary.jsx'
+import PortfolioPerformance from '../components/investments/PortfolioPerformance.jsx'
+import InvestmentReturns from '../components/investments/InvestmentReturns.jsx'
+import AssetAllocation from '../components/investments/AssetAllocation.jsx'
+import HoldingsTable from '../components/investments/HoldingsTable.jsx'
 
 export default function InvestmentsPage() {
-  const [assetFilter, setAssetFilter] = useState('All');
+  const [assetFilter, setAssetFilter] = useState('All')
 
   const handleThemeToggle = () => {
-    const html = document.documentElement;
-    html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
-  };
+    const html = document.documentElement
+    html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark'
+  }
 
   const handleFilterChange = (filter) => {
-    setAssetFilter(filter);
-  };
+    setAssetFilter(filter)
+  }
 
   return (
     <div className="investments-page">
@@ -58,5 +58,5 @@ export default function InvestmentsPage() {
         }
       `}</style>
     </div>
-  );
+  )
 }

@@ -1,17 +1,19 @@
 export default function AssetAllocation({ assets, categories }) {
-  const totalValue = assets.reduce((sum, a) => sum + a.value, 0);
+  const totalValue = assets.reduce((sum, a) => sum + a.value, 0)
 
-  const categoryTotals = categories.map((cat, i) => {
-    const value = assets.filter(a => a.categoryIndex === i).reduce((sum, a) => sum + a.value, 0);
-    return { ...cat, value, percentage: value / totalValue * 100 };
-  }).filter(c => c.value > 0);
+  const categoryTotals = categories
+    .map((cat, i) => {
+      const value = assets.filter((a) => a.categoryIndex === i).reduce((sum, a) => sum + a.value, 0)
+      return { ...cat, value, percentage: (value / totalValue) * 100 }
+    })
+    .filter((c) => c.value > 0)
 
   return (
     <div className="asset-allocation">
       <h3>Asset allocation</h3>
       <div className="subtitle">How your wealth is spread across categories</div>
       <div className="segment-bar">
-        {categoryTotals.map(cat => (
+        {categoryTotals.map((cat) => (
           <i
             key={cat.name}
             style={{ width: `${cat.percentage}%`, background: cat.color }}
@@ -20,7 +22,7 @@ export default function AssetAllocation({ assets, categories }) {
         ))}
       </div>
       <div className="legend">
-        {categoryTotals.map(cat => (
+        {categoryTotals.map((cat) => (
           <span key={cat.name}>
             <i className="dot" style={{ background: cat.color }}></i>
             {cat.name}
@@ -83,5 +85,5 @@ export default function AssetAllocation({ assets, categories }) {
         }
       `}</style>
     </div>
-  );
+  )
 }
