@@ -1,6 +1,7 @@
 import GlobalSidebar from './GlobalSidebar.jsx'
 import MobileNav from './MobileNav.jsx'
 import AppHeader from './AppHeader.jsx'
+import RouteScrollFocus from '../routing/RouteScrollFocus.jsx'
 
 /*
  * AppShell — authenticated app frame (plan 5.1/5.4).
@@ -19,6 +20,7 @@ export default function AppShell({ children, sidebar }) {
       {sidebar ?? <GlobalSidebar />}
       <div className="app-body">
         <AppHeader />
+        <RouteScrollFocus />
         <main id="main" className="app-main" tabIndex={-1}>
           {children}
         </main>
