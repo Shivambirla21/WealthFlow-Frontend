@@ -7,9 +7,9 @@ import clsx from 'clsx'
 const tones = {
   neutral: 'bg-surface-hover text-content-muted',
   primary: 'bg-primary-soft text-primary-text',
-  success: 'bg-emerald-500/15 text-success-text',
-  warning: 'bg-amber-500/15 text-warning-text',
-  danger: 'bg-red-500/15 text-danger-text',
+  success: 'bg-success-soft text-success-text',
+  warning: 'bg-warning-soft text-warning-text',
+  danger: 'bg-danger-soft text-danger-text',
 }
 
 export default function Badge({ tone = 'neutral', className, children, ...rest }) {

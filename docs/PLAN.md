@@ -4,7 +4,7 @@
 >
 > **How to use this file:** work top to bottom. One task = one branch (or one commit group) = one pull request. Tick the box only after every "Done when" line is true and CI is green. Never skip ahead, because later steps depend on earlier ones.
 
-**NEXT TASK:** `2.7` (update this line after every merged task)
+**NEXT TASK:** `3.1` (update this line after every merged task)
 
 Legend: `[x]` done, `[ ]` to do, `[~]` partly done. IDs like `3.4` are used in branch names and commit messages (`feat(3.4): add transactions api`).
 
@@ -199,7 +199,7 @@ Each task is its own commit. Add a test where it is practical.
 - [x] **2.6 Styling policy.**
   - New and touched components use Tailwind utilities with token classes (`bg-surface`, `text-content-muted`, `border-line`). Add `clsx` for conditional classes.
   - Shared global CSS only in `styles/`. Page-specific CSS is not allowed except for chart internals.
-- [ ] **2.7 Dev showcase.** Route `/dev/ui` (only when `import.meta.env.DEV`) rendering every primitive in all states, with a theme toggle.
+- [x] **2.7 Dev showcase.** Route `/dev/ui` (only when `import.meta.env.DEV`) rendering every primitive in all states, with a theme toggle.
 
 **Done when:** `/dev/ui` looks right in dark and light, and primitives have tests.
 

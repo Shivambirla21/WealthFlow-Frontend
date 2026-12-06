@@ -35,14 +35,17 @@ export default {
         success: {
           DEFAULT: 'var(--color-success)',
           text: 'var(--color-success-text)',
+          soft: 'var(--color-success-soft)',
         },
         danger: {
           DEFAULT: 'var(--color-danger)',
           text: 'var(--color-danger-text)',
+          soft: 'var(--color-danger-soft)',
         },
         warning: {
           DEFAULT: 'var(--color-warning)',
           text: 'var(--color-warning-text)',
+          soft: 'var(--color-warning-soft)',
         },
         chart: {
           1: 'var(--color-chart-1)',

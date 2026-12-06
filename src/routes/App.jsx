@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom'
 import AuthProvider from '../context/AuthContext.jsx'
 import SettingsProvider from '../context/SettingsContext.jsx'
@@ -23,6 +24,8 @@ import InsightsPage from '../pages/InsightsPage.jsx'
 import SettingsPage from '../pages/SettingsPage.jsx'
 import SectionPage from '../pages/SectionPage.jsx'
 import GlobalSidebar from '../components/layout/GlobalSidebar.jsx'
+
+const DevUiPage = lazy(() => import('../pages/DevUiPage.jsx'))
 
 function GuestOnly() {
   const { ready, currentUser } = useAuth()
@@ -68,6 +71,16 @@ export default function App() {
           <AuthProvider>
             <BrowserRouter>
               <Routes>
+                {import.meta.env.DEV && (
+                  <Route
+                    path="/dev/ui"
+                    element={
+                      <Suspense fallback={null}>
+                        <DevUiPage />
+                      </Suspense>
+                    }
+                  />
+                )}
                 <Route element={<GuestOnly />}>
                   <Route path="/" element={<LandingPage />} />
                   <Route path="/login" element={<LoginPage mode="login" />} />
