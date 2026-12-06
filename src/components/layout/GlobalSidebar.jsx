@@ -25,14 +25,8 @@ const navItems = [
 
 export default function GlobalSidebar() {
   const [isCollapsed, setIsCollapsed] = useState(false)
-  const { userName, signOut } = useAuth()
+  const { userName, userInitials, signOut } = useAuth()
   const navigate = useNavigate()
-  const initials = userName
-    .split(' ')
-    .map((word) => word[0])
-    .join('')
-    .toUpperCase()
-    .slice(0, 2)
 
   const handleSignOut = () => {
     flushSync(() => signOut())
@@ -105,14 +99,14 @@ export default function GlobalSidebar() {
         </button>
         {!isCollapsed && (
           <div className="user-profile">
-            <div className="user-avatar">{initials}</div>
+            <div className="user-avatar">{userInitials}</div>
             <span className="user-name">{userName}</span>
           </div>
         )}
         {isCollapsed && (
           <div className="user-profile collapsed">
             <div className="user-avatar" title={userName}>
-              {initials}
+              {userInitials}
             </div>
           </div>
         )}

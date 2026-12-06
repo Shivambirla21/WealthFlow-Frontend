@@ -4,7 +4,7 @@
 >
 > **How to use this file:** work top to bottom. One task = one branch (or one commit group) = one pull request. Tick the box only after every "Done when" line is true and CI is green. Never skip ahead, because later steps depend on earlier ones.
 
-**NEXT TASK:** `1.2` (update this line after every merged task)
+**NEXT TASK:** `1.3` (update this line after every merged task)
 
 Legend: `[x]` done, `[ ]` to do, `[~]` partly done. IDs like `3.4` are used in branch names and commit messages (`feat(3.4): add transactions api`).
 
@@ -126,7 +126,7 @@ Each task is its own commit. Add a test where it is practical.
   - Add a tiny blocking script in `index.html` `<head>` that sets `data-theme` from storage before first paint (no flash).
   - Replace the "◐ Theme" text button with an `IconButton` having `aria-label` and `aria-pressed`.
   - **Done when:** toggling on any page persists after reload, there is no flash, "system" follows the OS.
-- [ ] **1.2 Remove the developer-name fallback.**
+- [x] **1.2 Remove the developer-name fallback.**
   - In `AuthContext`, `userName` falls back to `'there'` (never a real name).
   - Initials fall back to `?`. Greeting uses first name or "there".
   - **Done when:** a user with no name sees "Good morning, there".

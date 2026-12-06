@@ -8,6 +8,7 @@ import {
   signUpWithEmail,
 } from '../api/auth.js'
 import { getConnectionErrorMessage } from '../utils/networkError.js'
+import { getDemoUser } from '../data/sample/demoUsers.js'
 import { AuthContext } from './auth-context.js'
 
 function captureAuthTokenFromUrl() {
@@ -49,7 +50,18 @@ export default function AuthProvider({ children }) {
   }, [])
 
   const value = useMemo(() => {
-    const userName = currentUser?.name || currentUser?.email?.split('@')[0] || 'Shivam Birla'
+    const demoName = currentUser ? getDemoUser(currentUser.id)?.name : null
+    const profileName = currentUser?.name?.trim() || ''
+    const displayName = demoName || profileName
+    const userName = displayName || 'there'
+    const userInitials = displayName
+      ? displayName
+          .split(' ')
+          .map((word) => word[0])
+          .join('')
+          .toUpperCase()
+          .slice(0, 2)
+      : '?'
 
     const signIn = async (email, password) => {
       try {
@@ -80,6 +92,7 @@ export default function AuthProvider({ children }) {
       ready,
       currentUser,
       userName,
+      userInitials,
       signIn,
       signUp,
       signInWithGoogle: () => signInWithProvider('google'),
