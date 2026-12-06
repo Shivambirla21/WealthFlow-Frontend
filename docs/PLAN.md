@@ -4,7 +4,7 @@
 >
 > **How to use this file:** work top to bottom. One task = one branch (or one commit group) = one pull request. Tick the box only after every "Done when" line is true and CI is green. Never skip ahead, because later steps depend on earlier ones.
 
-**NEXT TASK:** `2.1` (update this line after every merged task)
+**NEXT TASK:** `2.2` (update this line after every merged task)
 
 Legend: `[x]` done, `[ ]` to do, `[~]` partly done. IDs like `3.4` are used in branch names and commit messages (`feat(3.4): add transactions api`).
 
@@ -173,7 +173,7 @@ Each task is its own commit. Add a test where it is practical.
   - Add `vitest`, `jsdom`, `@testing-library/react`, `@testing-library/user-event`, `@testing-library/jest-dom`, `@vitest/coverage-v8`.
   - Scripts: `test` (`vitest run`), `test:watch`, `test:coverage`.
   - `vitest.config.js` (jsdom, setup file, coverage thresholds applied later in Step 8). Move the existing `networkError.test.js` to run under it.
-- [ ] **2.1 Utilities** in `src/utils/` with unit tests.
+- [x] **2.1 Utilities** in `src/utils/` with unit tests.
   - `money.js`: `toPaise(rupees)`, `fromPaise(paise)`, `formatMoney(paise, { currency, grouping, signed, compact })`, Indian vs international grouping, never floating-point math on money.
   - `percent.js`: `formatPercent`, `safeDivide`, `clamp`.
   - `date.js`: ISO helpers (`toISODate`, `parseISODate`, `addDays`, `addMonths`, `startOfMonth`, `endOfMonth`, `daysBetween`, `isSameMonth`, `formatDate`).
