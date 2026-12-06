@@ -4,7 +4,7 @@
 >
 > **How to use this file:** work top to bottom. One task = one branch (or one commit group) = one pull request. Tick the box only after every "Done when" line is true and CI is green. Never skip ahead, because later steps depend on earlier ones.
 
-**NEXT TASK:** `5.5` (update this line after every merged task)
+**NEXT TASK:** `5.6` (update this line after every merged task)
 
 Legend: `[x]` done, `[ ]` to do, `[~]` partly done. IDs like `3.4` are used in branch names and commit messages (`feat(3.4): add transactions api`).
 
@@ -272,7 +272,7 @@ Pure functions in `src/domain/`, no React, no storage. Write tests first. Target
   - Notification bell with unread count and dropdown.
   - User menu: profile, settings, sign out.
   - Global period selector (Today, This week, This month, Last month, Quarter, Year, Custom), stored in the URL query `?period=`.
-- [ ] **5.5 Routing.**
+- [x] **5.5 Routing.**
   - Lazy-load every route with `React.lazy` and a skeleton `Suspense` fallback (replace the blank `return null` while auth loads).
   - Error boundary per route with a retry button; a proper 404 page; redirect to `/onboarding` on first use.
   - Move `App.jsx` routes into `routes/AppRoutes.jsx`; keep `App.jsx` for providers.
