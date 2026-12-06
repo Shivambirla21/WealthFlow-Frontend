@@ -4,7 +4,7 @@
 >
 > **How to use this file:** work top to bottom. One task = one branch (or one commit group) = one pull request. Tick the box only after every "Done when" line is true and CI is green. Never skip ahead, because later steps depend on earlier ones.
 
-**NEXT TASK:** `5.6` (update this line after every merged task)
+**NEXT TASK:** `6.1` (update this line after every merged task)
 
 Legend: `[x]` done, `[ ]` to do, `[~]` partly done. IDs like `3.4` are used in branch names and commit messages (`feat(3.4): add transactions api`).
 
@@ -276,8 +276,8 @@ Pure functions in `src/domain/`, no React, no storage. Write tests first. Target
   - Lazy-load every route with `React.lazy` and a skeleton `Suspense` fallback (replace the blank `return null` while auth loads).
   - Error boundary per route with a retry button; a proper 404 page; redirect to `/onboarding` on first use.
   - Move `App.jsx` routes into `routes/AppRoutes.jsx`; keep `App.jsx` for providers.
-- [ ] **5.6 Navigation behaviour.** On route change, scroll to top and move focus to the page `<h1>`.
-- [ ] **5.7 Keyboard shortcuts.** `g` then `d`/`t`/`b` to navigate, `n` for new transaction, `/` for search, `?` opens a shortcuts dialog. Ignore shortcuts while typing in a field.
+- [x] **5.6 Navigation behaviour.** On route change, scroll to top and move focus to the page `<h1>`.
+- [x] **5.7 Keyboard shortcuts.** `g` then `d`/`t`/`b` to navigate, `n` for new transaction, `/` for search, `?` opens a shortcuts dialog. Ignore shortcuts while typing in a field.
 
 **Done when:** every existing page works at 390px with the new shell, and navigation works by keyboard.
 
