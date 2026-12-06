@@ -4,7 +4,7 @@
 >
 > **How to use this file:** work top to bottom. One task = one branch (or one commit group) = one pull request. Tick the box only after every "Done when" line is true and CI is green. Never skip ahead, because later steps depend on earlier ones.
 
-**NEXT TASK:** `0.4` (update this line after every merged task)
+**NEXT TASK:** `0.5` (update this line after every merged task)
 
 Legend: `[x]` done, `[ ]` to do, `[~]` partly done. IDs like `3.4` are used in branch names and commit messages (`feat(3.4): add transactions api`).
 
@@ -93,7 +93,7 @@ Estimated effort for one developer working with an AI agent: about 5 weeks.
 - [x] **0.1** Prettier installed with `.prettierrc.json`, `.prettierignore`, scripts `format` and `format:check`.
 - [x] **0.2** `eslint-plugin-jsx-a11y` installed (verify it is enabled in `eslint.config.js`, task 0.8).
 - [x] **0.3** `.env.example` and `.nvmrc` (Node 22.16.0) exist.
-- [ ] **0.4** Run `npm run format` once and commit it alone as `style: format codebase`. After merge, make `format:check` blocking in CI (remove `continue-on-error` in `.github/workflows/ci.yml`).
+- [x] **0.4** Run `npm run format` once and commit it alone as `style: format codebase`. After merge, make `format:check` blocking in CI (remove `continue-on-error` in `.github/workflows/ci.yml`).
 - [ ] **0.5** Add the `@` import alias.
   - `vite.config.js`: `resolve.alias: { '@': path.resolve(rootDir, 'src') }`.
   - Add `jsconfig.json` with `paths: { "@/*": ["src/*"] }`.
