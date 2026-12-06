@@ -4,7 +4,7 @@
 >
 > **How to use this file:** work top to bottom. One task = one branch (or one commit group) = one pull request. Tick the box only after every "Done when" line is true and CI is green. Never skip ahead, because later steps depend on earlier ones.
 
-**NEXT TASK:** `0.6` (update this line after every merged task)
+**NEXT TASK:** `0.7` (update this line after every merged task)
 
 Legend: `[x]` done, `[ ]` to do, `[~]` partly done. IDs like `3.4` are used in branch names and commit messages (`feat(3.4): add transactions api`).
 
@@ -98,7 +98,7 @@ Estimated effort for one developer working with an AI agent: about 5 weeks.
   - `vite.config.js`: `resolve.alias: { '@': path.resolve(rootDir, 'src') }`.
   - Add `jsconfig.json` with `paths: { "@/*": ["src/*"] }`.
   - New code must use `@/...` imports; migrate old imports only when you touch a file.
-- [ ] **0.6** Rename folders to plural kebab-case with `git mv`, then fix imports.
+- [x] **0.6** Rename folders to plural kebab-case with `git mv`, then fix imports.
   - `components/transaction` → `components/transactions`
   - `components/cashflow` → `components/cash-flow`
   - `components/networth` → `components/net-worth`
