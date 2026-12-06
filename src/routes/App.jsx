@@ -26,7 +26,7 @@ import InsightsPage from '../pages/InsightsPage.jsx'
 import SettingsPage from '../pages/SettingsPage.jsx'
 import SectionPage from '../pages/SectionPage.jsx'
 import SnapshotSync from '../components/SnapshotSync.jsx'
-import GlobalSidebar from '../components/layout/GlobalSidebar.jsx'
+import AppShell from '../components/layout/AppShell.jsx'
 
 const DevUiPage = lazy(() => import('../pages/DevUiPage.jsx'))
 
@@ -46,23 +46,9 @@ function RequireAuth() {
 
 function AppLayout() {
   return (
-    <div className="app-shell">
-      <GlobalSidebar />
+    <AppShell>
       <Outlet />
-      <style>{`
-        .app-shell {
-          display: flex;
-          width: 100%;
-          min-height: 100vh;
-          background: var(--color-bg);
-          color: var(--color-text);
-          font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-          font-size: 14px;
-          line-height: 1.5;
-          font-variant-numeric: tabular-nums;
-        }
-      `}</style>
-    </div>
+    </AppShell>
   )
 }
 

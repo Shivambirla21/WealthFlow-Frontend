@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 import { now } from '../utils/clock.js'
-import GlobalHeader from '../components/layout/GlobalHeader.jsx'
+import PageHeader from '../components/layout/PageHeader.jsx'
 import RecurringSummary from '../components/recurring/RecurringSummary.jsx'
 import PaymentCalendar from '../components/recurring/PaymentCalendar.jsx'
 import UpcomingPayments from '../components/recurring/UpcomingPayments.jsx'
@@ -115,8 +115,8 @@ export default function RecurringPage() {
   const viewItems = items.map(withDaysUntil)
 
   return (
-    <main className="recurring-page">
-      <GlobalHeader
+    <div className="recurring-page">
+      <PageHeader
         title="Recurring"
         subtitle="Track your subscriptions and recurring payments"
         showSearch={false}
@@ -160,6 +160,6 @@ export default function RecurringPage() {
         @media(max-width:1200px){.recurring-page{padding:22px 24px 44px}.recurring-overview{grid-template-columns:1fr}}
         @media(max-width:768px){.recurring-page{padding:16px;gap:16px}.recurring-panel{padding:16px}}
       `}</style>
-    </main>
+    </div>
   )
 }

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import GlobalHeader from '../components/layout/GlobalHeader.jsx'
+import PageHeader from '../components/layout/PageHeader.jsx'
 import GoalsSummary from '../components/goals/GoalsSummary'
 import GoalsGrid from '../components/goals/GoalsGrid'
 import GoalsDetail from '../components/goals/GoalsDetail'
@@ -38,7 +38,7 @@ export default function GoalsPage() {
 
   return (
     <div className="goals-page">
-      <GlobalHeader
+      <PageHeader
         title="Goals"
         subtitle="Track what you're saving for"
         showSearch={false}

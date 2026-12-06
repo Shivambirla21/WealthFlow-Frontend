@@ -38,7 +38,10 @@ export default function GlobalSidebar() {
   }
 
   return (
-    <aside className={`global-sidebar ${isCollapsed ? 'collapsed' : ''}`}>
+    <aside
+      className={`global-sidebar ${isCollapsed ? 'collapsed' : ''}`}
+      aria-label="Main navigation"
+    >
       <div className="sidebar-header">
         <div className="sidebar-logo">
           {!isCollapsed && <Logo height={32} />}
@@ -54,7 +57,7 @@ export default function GlobalSidebar() {
         </button>
       </div>
 
-      <nav className="sidebar-nav">
+      <nav className="sidebar-nav" aria-label="Main">
         {navItems.map((item) => {
           const IconComponent = item.icon
           return (

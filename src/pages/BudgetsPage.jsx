@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import GlobalHeader from '../components/layout/GlobalHeader.jsx'
+import PageHeader from '../components/layout/PageHeader.jsx'
 import BudgetSummary from '../components/budgets/BudgetSummary'
 import BudgetFilters from '../components/budgets/BudgetFilters'
 import BudgetCard from '../components/budgets/BudgetCard'
@@ -28,8 +28,8 @@ export default function BudgetsPage() {
 
   return (
     <>
-      <main className="budgets-main">
-        <GlobalHeader
+      <div className="budgets-main">
+        <PageHeader
           title="Budgets"
           subtitle="Plan your spending and stay on track"
           showSearch={false}
@@ -53,7 +53,7 @@ export default function BudgetsPage() {
           <MonthlySpending />
           <BudgetUtilization />
         </div>
-      </main>
+      </div>
 
       <BudgetModal
         isOpen={showModal}
