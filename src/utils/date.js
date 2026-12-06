@@ -57,6 +57,17 @@ export function isSameMonth(aISO, bISO) {
   return a.y === b.y && a.m === b.m
 }
 
+// Whole calendar months from `fromISO` to `toISO` (negative if `to` is
+// earlier). Day-of-month is honoured: 2026-01-31 → 2026-02-28 is 0
+// months because Feb 28 is before the 31st.
+export function monthsBetween(fromISO, toISO) {
+  const a = parts(fromISO)
+  const b = parts(toISO)
+  let months = (b.y - a.y) * 12 + (b.m - a.m)
+  if (b.d < a.d) months -= 1
+  return months
+}
+
 export function formatDate(iso, options) {
   return parseISODate(iso).toLocaleDateString('en-IN', options)
 }
