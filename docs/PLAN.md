@@ -4,7 +4,7 @@
 >
 > **How to use this file:** work top to bottom. One task = one branch (or one commit group) = one pull request. Tick the box only after every "Done when" line is true and CI is green. Never skip ahead, because later steps depend on earlier ones.
 
-**NEXT TASK:** `3.3` (update this line after every merged task)
+**NEXT TASK:** `3.4` (update this line after every merged task)
 
 Legend: `[x]` done, `[ ]` to do, `[~]` partly done. IDs like `3.4` are used in branch names and commit messages (`feat(3.4): add transactions api`).
 
@@ -223,7 +223,7 @@ Everything is local-first behind functions shaped like the future API. See `docs
   - `Settings { currency, grouping, weekStart, fyStart, theme, density, hideBalances, onboardingDone }`
   - `Snapshot { date, assets, liabilities, netWorth }`
   - `NotificationState { id, read, dismissed }` and `InsightState { id, dismissed }`
-- [ ] **3.3 Storage and client.**
+- [x] **3.3 Storage and client.**
   - `src/api/storage.js`: namespaced keys (`wf:v1:*`), JSON read and write, schema `version` with a `migrations` map, try/catch for quota and parse errors that emit a `storage-error` event (UI shows a banner in 7.8).
   - `src/api/client.js`: `localClient` with `list/get/create/update/remove` returning Promises, validating with zod, optional dev latency. Same interface the future HTTP client will use.
 - [ ] **3.4 Resource modules** in `src/api/`: `accounts.js`, `categories.js`, `transactions.js`, `budgets.js`, `goals.js` (with contributions), `assets.js`, `liabilities.js`, `holdings.js`, `recurring.js`, `settings.js`, `snapshots.js`, `notifications.js`. No component imports `localStorage` directly.
