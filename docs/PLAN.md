@@ -4,7 +4,7 @@
 >
 > **How to use this file:** work top to bottom. One task = one branch (or one commit group) = one pull request. Tick the box only after every "Done when" line is true and CI is green. Never skip ahead, because later steps depend on earlier ones.
 
-**NEXT TASK:** `4.5` (update this line after every merged task)
+**NEXT TASK:** `4.6` (update this line after every merged task)
 
 Legend: `[x]` done, `[ ]` to do, `[~]` partly done. IDs like `3.4` are used in branch names and commit messages (`feat(3.4): add transactions api`).
 
@@ -245,7 +245,7 @@ Pure functions in `src/domain/`, no React, no storage. Write tests first. Target
 - [x] **4.2 `cashFlow.js`:** income, expenses, net, savings rate by period; by category; monthly series; transfers excluded.
 - [x] **4.3 `budgets.js`:** spent per category and month, remaining, percent, status (`ok` below 80%, `near` 80 to 100, `over` above 100), overall summary.
 - [x] **4.4 `goals.js`:** progress, remaining, projected completion date from the monthly contribution, status (`ahead`, `on-track`, `behind`), amount needed per month to hit the date.
-- [ ] **4.5 `liabilities.js`:** monthly interest = `balance × rate / 12`, amortization schedule, payoff date, total interest, extra-payment projection (highest rate first), debt-free date, credit-card utilization.
+- [x] **4.5 `liabilities.js`:** monthly interest = `balance × rate / 12`, amortization schedule, payoff date, total interest, extra-payment projection (highest rate first), debt-free date, credit-card utilization.
 - [ ] **4.6 `investments.js`:** value, invested, gain, return %, allocation by asset class, per-holding gain.
 - [ ] **4.7 `recurring.js`:** monthly equivalent (yearly ÷ 12, weekly × 52 ÷ 12), next due date, status (`upcoming`, `paid`, `overdue`), due within N days, calendar mapping.
 - [ ] **4.8 `velocity.js`:** wealth speed per minute, hour, day, month and year = income − expenses − loan interest + estimated asset growth. Asset growth comes from valuation history (last 90 days, annualised) and is marked `estimate`. Also the freedom clock (months to a chosen target).
