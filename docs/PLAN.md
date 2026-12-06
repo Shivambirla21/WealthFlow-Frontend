@@ -4,7 +4,7 @@
 >
 > **How to use this file:** work top to bottom. One task = one branch (or one commit group) = one pull request. Tick the box only after every "Done when" line is true and CI is green. Never skip ahead, because later steps depend on earlier ones.
 
-**NEXT TASK:** `5.1` (update this line after every merged task)
+**NEXT TASK:** `6.1` (update this line after every merged task)
 
 Legend: `[x]` done, `[ ]` to do, `[~]` partly done. IDs like `3.4` are used in branch names and commit messages (`feat(3.4): add transactions api`).
 
@@ -259,25 +259,25 @@ Pure functions in `src/domain/`, no React, no storage. Write tests first. Target
 
 ### Step 5: App shell (about 3 days)
 
-- [ ] **5.1 Layout components** in `src/components/layout/`: `AppShell`, `PageContainer` (the shared padding and max width), `PageHeader` (replaces `GlobalHeader` page usage), real `<header>`, `<nav aria-label="Main">`, `<main id="main">`, and a "Skip to content" link.
-- [ ] **5.2 Sidebar.**
+- [x] **5.1 Layout components** in `src/components/layout/`: `AppShell`, `PageContainer` (the shared padding and max width), `PageHeader` (replaces `GlobalHeader` page usage), real `<header>`, `<nav aria-label="Main">`, `<main id="main">`, and a "Skip to content" link.
+- [x] **5.2 Sidebar.**
   - Group items: **Overview** (Speedometer, Wealth Chart, Overview), **Money** (Transactions, Budgets, Cash Flow, Recurring, Accounts), **Wealth** (Net Worth, Assets, Liabilities, Investments, Goals), **Insights** (Insights, Reports).
   - Remember the collapsed state in settings; `aria-label` and `aria-expanded` on the toggle; remove the `flushSync` workaround.
-- [ ] **5.3 Responsive navigation.**
+- [x] **5.3 Responsive navigation.**
   - 1280px and up: full sidebar. 768 to 1279px: icon rail.
   - Below 768px: a bottom bar (Home, Transactions, Goals, Insights, More) plus a floating "+" button; "More" opens the full navigation as a drawer.
-- [ ] **5.4 Header features.**
+- [x] **5.4 Header features.**
   - Command palette `Cmd/Ctrl+K` (search pages, transactions, accounts, categories, goals, reports; keyboard navigable).
   - "+ Add" menu: Expense, Income, Transfer, Goal contribution, Asset, Liability, Investment.
   - Notification bell with unread count and dropdown.
   - User menu: profile, settings, sign out.
   - Global period selector (Today, This week, This month, Last month, Quarter, Year, Custom), stored in the URL query `?period=`.
-- [ ] **5.5 Routing.**
+- [x] **5.5 Routing.**
   - Lazy-load every route with `React.lazy` and a skeleton `Suspense` fallback (replace the blank `return null` while auth loads).
   - Error boundary per route with a retry button; a proper 404 page; redirect to `/onboarding` on first use.
   - Move `App.jsx` routes into `routes/AppRoutes.jsx`; keep `App.jsx` for providers.
-- [ ] **5.6 Navigation behaviour.** On route change, scroll to top and move focus to the page `<h1>`.
-- [ ] **5.7 Keyboard shortcuts.** `g` then `d`/`t`/`b` to navigate, `n` for new transaction, `/` for search, `?` opens a shortcuts dialog. Ignore shortcuts while typing in a field.
+- [x] **5.6 Navigation behaviour.** On route change, scroll to top and move focus to the page `<h1>`.
+- [x] **5.7 Keyboard shortcuts.** `g` then `d`/`t`/`b` to navigate, `n` for new transaction, `/` for search, `?` opens a shortcuts dialog. Ignore shortcuts while typing in a field.
 
 **Done when:** every existing page works at 390px with the new shell, and navigation works by keyboard.
 

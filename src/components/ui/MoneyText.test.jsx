@@ -1,9 +1,9 @@
-import { render, screen } from '@testing-library/react'
+import { screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import MoneyText from './MoneyText.jsx'
-import SettingsProvider from '../../context/SettingsContext.jsx'
+import { renderWithProviders } from '../../test/render.jsx'
 
-const renderWithSettings = (ui) => render(<SettingsProvider>{ui}</SettingsProvider>)
+const renderWithSettings = (ui) => renderWithProviders(ui)
 
 describe('MoneyText', () => {
   it('shows down arrow and danger colour for negative paise', () => {

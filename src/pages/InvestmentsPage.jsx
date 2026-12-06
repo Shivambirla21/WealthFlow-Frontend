@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import GlobalHeader from '../components/layout/GlobalHeader.jsx'
+import PageHeader from '../components/layout/PageHeader.jsx'
 import InvestmentsSummary from '../components/investments/InvestmentsSummary.jsx'
 import PortfolioPerformance from '../components/investments/PortfolioPerformance.jsx'
 import InvestmentReturns from '../components/investments/InvestmentReturns.jsx'
@@ -27,7 +27,7 @@ export default function InvestmentsPage() {
 
   return (
     <div className="investments-page">
-      <GlobalHeader
+      <PageHeader
         title="Investments"
         subtitle="How are your investments performing?"
         showSearch={true}

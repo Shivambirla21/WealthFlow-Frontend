@@ -3,7 +3,12 @@ import { Moon, Search, Sun, X } from 'lucide-react'
 import IconButton from '../ui/IconButton.jsx'
 import { useTheme } from '../../hooks/useTheme.js'
 
-export default function GlobalHeader({
+/*
+ * PageHeader — per-page header (plan 5.1). Drop-in replacement for the
+ * old GlobalHeader: same props, semantic <header> landmark and a real
+ * <h1>. The command palette (5.4) will replace the local search box.
+ */
+export default function PageHeader({
   title,
   subtitle,
   showSearch = true,
@@ -26,7 +31,7 @@ export default function GlobalHeader({
   }
 
   return (
-    <div className="global-header">
+    <header className="page-header">
       <div className="header-left">
         <h1>{title}</h1>
         {subtitle && <div className="subtitle">{subtitle}</div>}
@@ -39,13 +44,19 @@ export default function GlobalHeader({
             <input
               type="text"
               placeholder="Search..."
+              aria-label="Search"
               value={searchQuery}
               onChange={handleSearch}
               onFocus={() => setIsSearchFocused(true)}
               onBlur={() => setIsSearchFocused(false)}
             />
             {searchQuery && (
-              <button type="button" className="clear-btn" onClick={clearSearch}>
+              <button
+                type="button"
+                className="clear-btn"
+                onClick={clearSearch}
+                aria-label="Clear search"
+              >
                 <X size={16} />
               </button>
             )}
@@ -68,7 +79,7 @@ export default function GlobalHeader({
       </div>
 
       <style>{`
-        .global-header {
+        .page-header {
           display: flex;
           justify-content: space-between;
           align-items: center;
@@ -206,7 +217,7 @@ export default function GlobalHeader({
         }
 
         @media (max-width: 1024px) {
-          .global-header {
+          .page-header {
             flex-wrap: wrap;
             gap: 12px;
           }
@@ -225,6 +236,6 @@ export default function GlobalHeader({
           }
         }
       `}</style>
-    </div>
+    </header>
   )
 }

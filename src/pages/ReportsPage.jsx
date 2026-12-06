@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import GlobalHeader from '../components/layout/GlobalHeader.jsx'
+import PageHeader from '../components/layout/PageHeader.jsx'
 import ReportCard from '../components/reports/ReportCard.jsx'
 import RecentReports from '../components/reports/RecentReports.jsx'
 import ReportPreview from '../components/reports/ReportPreview.jsx'
@@ -150,10 +150,10 @@ export default function ReportsPage() {
   }
 
   return (
-    <main className="reports-page">
+    <div className="reports-page">
       {previewIndex === null ? (
         <>
-          <GlobalHeader
+          <PageHeader
             title="Reports"
             subtitle="Generate and export financial reports"
             showSearch={false}
@@ -203,6 +203,6 @@ export default function ReportsPage() {
         @media(max-width:1200px){.reports-page{padding:22px 24px 44px}.reports-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
         @media(max-width:768px){.reports-page{padding:16px;gap:16px}.reports-grid{grid-template-columns:1fr}.reports-panel{padding:16px}}
       `}</style>
-    </main>
+    </div>
   )
 }

@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
-import GlobalHeader from '../components/layout/GlobalHeader.jsx'
+import PageHeader from '../components/layout/PageHeader.jsx'
 import FinancialHealth from '../components/insights/FinancialHealth.jsx'
 import InsightCard from '../components/insights/InsightCard.jsx'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle.js'
@@ -229,8 +229,8 @@ export default function InsightsPage() {
   }
 
   return (
-    <main className="insights-page">
-      <GlobalHeader
+    <div className="insights-page">
+      <PageHeader
         title="Insights"
         subtitle="AI-powered analysis of your finances"
         showSearch={false}
@@ -372,6 +372,6 @@ export default function InsightsPage() {
         @media(max-width:1200px){.insights-page{padding:22px 24px 44px}.insights-overview{grid-template-columns:1fr}.insight-grid{grid-template-columns:1fr}}
         @media(max-width:768px){.insights-page{padding:16px;gap:16px}.insights-panel{padding:16px}.insight-grid>.insights-panel{padding:16px}}
       `}</style>
-    </main>
+    </div>
   )
 }

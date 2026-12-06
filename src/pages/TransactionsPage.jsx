@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import GlobalHeader from '../components/layout/GlobalHeader.jsx'
+import PageHeader from '../components/layout/PageHeader.jsx'
 import TransactionSummary from '../components/transactions/TransactionSummary'
 import TransactionFilters from '../components/transactions/TransactionFilters'
 import TransactionTable from '../components/transactions/TransactionTable'
@@ -19,8 +19,8 @@ export default function TransactionsPage() {
 
   return (
     <>
-      <main className="transactions-main">
-        <GlobalHeader
+      <div className="transactions-main">
+        <PageHeader
           title="Transactions"
           subtitle="Every rupee in and out, in one place"
           showSearch={true}
@@ -40,7 +40,7 @@ export default function TransactionsPage() {
 
           <TransactionTable activeTab={activeTab} />
         </div>
-      </main>
+      </div>
 
       <TransactionModal isOpen={showModal} onClose={handleModalClose} onSave={handleModalSave} />
 

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import GlobalHeader from '../components/layout/GlobalHeader.jsx'
+import PageHeader from '../components/layout/PageHeader.jsx'
 import WealthChart from '../components/wealth-chart/WealthChart.jsx'
 import {
   WealthCandleStats,
@@ -77,7 +77,7 @@ export default function WealthChartPage() {
   }, [paused, timeframe, series])
 
   return (
-    <main className="wealth-chart-page">
+    <div className="wealth-chart-page">
       {error && (
         <div
           style={{
@@ -91,7 +91,7 @@ export default function WealthChartPage() {
           Error: {error}
         </div>
       )}
-      <GlobalHeader
+      <PageHeader
         title="Live Wealth Chart"
         subtitle="Your net worth as market candles. Spot the patterns in your money."
         showSearch={false}
@@ -656,6 +656,6 @@ export default function WealthChartPage() {
           }
         }
       `}</style>
-    </main>
+    </div>
   )
 }

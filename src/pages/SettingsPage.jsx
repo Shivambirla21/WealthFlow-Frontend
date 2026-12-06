@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import GlobalHeader from '../components/layout/GlobalHeader.jsx'
+import PageHeader from '../components/layout/PageHeader.jsx'
 import SettingsNavigation from '../components/settings/SettingsNavigation.jsx'
 import SettingsProfile from '../components/settings/SettingsProfile.jsx'
 import SettingsAppearance from '../components/settings/SettingsAppearance.jsx'
@@ -36,7 +36,7 @@ export default function SettingsPage() {
 
   return (
     <div className="settings-page">
-      <GlobalHeader
+      <PageHeader
         title="Settings"
         subtitle="Manage your account, preferences and data"
         showSearch={false}

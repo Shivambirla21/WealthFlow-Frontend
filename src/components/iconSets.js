@@ -14,6 +14,7 @@ export const NavigationIcons = {
   Assets: LucideIcons.Wallet,
   Liabilities: LucideIcons.CreditCard,
   Recurring: LucideIcons.RefreshCw,
+  Accounts: LucideIcons.Landmark,
   Reports: LucideIcons.FileText,
   Insights: LucideIcons.Lightbulb,
   Help: LucideIcons.HelpCircle,

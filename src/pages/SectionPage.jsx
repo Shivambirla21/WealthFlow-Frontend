@@ -3,7 +3,7 @@ import { useDocumentTitle } from '@/hooks/useDocumentTitle.js'
 export default function SectionPage({ title }) {
   useDocumentTitle(title)
   return (
-    <main className="section-main">
+    <div className="section-main">
       <h1>{title}</h1>
       <p>This section is on its own page and ready for its screen.</p>
       <style>{`
@@ -22,6 +22,6 @@ export default function SectionPage({ title }) {
           color: var(--color-text-muted);
         }
       `}</style>
-    </main>
+    </div>
   )
 }

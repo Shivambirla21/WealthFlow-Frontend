@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom'
-import GlobalHeader from '../components/layout/GlobalHeader.jsx'
+import PageHeader from '../components/layout/PageHeader.jsx'
 import NetWorthHero from '../components/net-worth/NetWorthHero'
 import NetWorthChart from '../components/net-worth/NetWorthChart'
 import AssetsList from '../components/net-worth/AssetsList'
@@ -19,8 +19,8 @@ export default function NetWorthPage() {
 
   return (
     <>
-      <main className="networth-main">
-        <GlobalHeader
+      <div className="networth-main">
+        <PageHeader
           title="Net Worth"
           subtitle="Your total wealth at a glance"
           showSearch={false}
@@ -53,7 +53,7 @@ export default function NetWorthPage() {
         </div>
 
         <AssetsVsLiabilities />
-      </main>
+      </div>
 
       <style>{`
         .networth-main {

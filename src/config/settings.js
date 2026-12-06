@@ -14,4 +14,5 @@ export const DEFAULT_SETTINGS = {
   density: 'comfortable',
   hideBalances: false,
   onboardingDone: false,
+  sidebarCollapsed: false,
 }

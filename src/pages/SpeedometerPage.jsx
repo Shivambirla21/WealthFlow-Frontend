@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { now } from '../utils/clock.js'
-import GlobalHeader from '../components/layout/GlobalHeader.jsx'
+import PageHeader from '../components/layout/PageHeader.jsx'
 import SourceBreakdown from '../components/speedometer/SourceBreakdown.jsx'
 import VelocityGauge from '../components/speedometer/VelocityGauge.jsx'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle.js'
@@ -54,8 +54,8 @@ export default function SpeedometerPage() {
   }, [paused])
 
   return (
-    <main className="speedometer-page">
-      <GlobalHeader
+    <div className="speedometer-page">
+      <PageHeader
         title="Wealth Speedometer"
         subtitle="How fast your wealth is moving, right now."
         showSearch={false}
@@ -463,6 +463,6 @@ export default function SpeedometerPage() {
           }
         }
       `}</style>
-    </main>
+    </div>
   )
 }

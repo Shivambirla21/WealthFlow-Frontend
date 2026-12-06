@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import GlobalHeader from '../components/layout/GlobalHeader.jsx'
+import PageHeader from '../components/layout/PageHeader.jsx'
 import TransactionModal from '../components/transactions/TransactionModal.jsx'
 import CashFlowSummary from '../components/cash-flow/CashFlowSummary'
 import IncomeVsExpenses from '../components/cash-flow/IncomeVsExpenses'
@@ -16,8 +16,8 @@ export default function CashFlowPage() {
 
   return (
     <>
-      <main className="cashflow-main">
-        <GlobalHeader
+      <div className="cashflow-main">
+        <PageHeader
           title="Cash Flow"
           subtitle="Money in, money out, and what's left"
           showSearch={false}
@@ -36,7 +36,7 @@ export default function CashFlowPage() {
         </div>
 
         <MonthlyComparison />
-      </main>
+      </div>
 
       <TransactionModal isOpen={showModal} onClose={() => setShowModal(false)} />
 

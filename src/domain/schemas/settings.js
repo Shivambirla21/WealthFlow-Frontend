@@ -14,5 +14,6 @@ export const settingsSchema = z.object({
   density: densitySchema,
   hideBalances: z.boolean(),
   onboardingDone: z.boolean(),
+  sidebarCollapsed: z.boolean().default(false),
   defaultMonthlyBudget: nonNegativePaiseSchema.optional(),
 })

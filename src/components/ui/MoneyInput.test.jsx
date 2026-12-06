@@ -1,9 +1,9 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import MoneyInput from './MoneyInput.jsx'
-import SettingsProvider from '../../context/SettingsContext.jsx'
+import { renderWithProviders } from '../../test/render.jsx'
 
-const renderWithSettings = (ui) => render(<SettingsProvider>{ui}</SettingsProvider>)
+const renderWithSettings = (ui) => renderWithProviders(ui)
 
 describe('MoneyInput', () => {
   it('emits integer paise on change', () => {
