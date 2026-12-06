@@ -7,8 +7,10 @@ import AssetAllocation from '../components/investments/AssetAllocation.jsx'
 import HoldingsTable from '../components/investments/HoldingsTable.jsx'
 import InvestmentModal from '../components/investments/InvestmentModal.jsx'
 import { sampleHoldings } from '../data/sample/investments.js'
+import { useDocumentTitle } from '@/hooks/useDocumentTitle.js'
 
 export default function InvestmentsPage() {
+  useDocumentTitle('Investments')
   const [assetFilter, setAssetFilter] = useState('All')
   const [holdings, setHoldings] = useState(sampleHoldings)
   const [showModal, setShowModal] = useState(false)

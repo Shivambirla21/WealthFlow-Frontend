@@ -13,8 +13,10 @@ import UpcomingPayments from '../components/dashboard/UpcomingPayments'
 import FinancialInsights from '../components/dashboard/FinancialInsights'
 import GoalsProgress from '../components/dashboard/GoalsProgress'
 import { useAuth } from '../hooks/useAuth.js'
+import { useDocumentTitle } from '@/hooks/useDocumentTitle.js'
 
 export default function DashboardPage({ currency = '₹' }) {
+  useDocumentTitle('Dashboard')
   const { userName } = useAuth()
   const [showModal, setShowModal] = useState(false)
 

@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth.js'
 import Logo from '../components/Logo.jsx'
+import { useDocumentTitle } from '@/hooks/useDocumentTitle.js'
 
 export default function LandingPage() {
+  useDocumentTitle()
   const { signInWithGoogle } = useAuth()
   return (
     <div className="landing-page">

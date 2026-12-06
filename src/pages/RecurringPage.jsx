@@ -8,6 +8,7 @@ import UpcomingPayments from '../components/recurring/UpcomingPayments.jsx'
 import CategoryBreakdown from '../components/recurring/CategoryBreakdown.jsx'
 import RecurringList from '../components/recurring/RecurringList.jsx'
 import RecurringModal from '../components/recurring/RecurringModal.jsx'
+import { useDocumentTitle } from '@/hooks/useDocumentTitle.js'
 
 const categories = [
   { name: 'Subscriptions', icon: '🔁', color: '#635BFF', variable: true },
@@ -72,6 +73,7 @@ function withDaysUntil(item) {
 }
 
 export default function RecurringPage() {
+  useDocumentTitle('Recurring')
   const [items, setItems] = useState(initialItems)
   const [activeTab, setActiveTab] = useState('All')
   const [activeCategory, setActiveCategory] = useState(-1)

@@ -3,6 +3,7 @@ import { now } from '../utils/clock.js'
 import GlobalHeader from '../components/layout/GlobalHeader.jsx'
 import SourceBreakdown from '../components/speedometer/SourceBreakdown.jsx'
 import VelocityGauge from '../components/speedometer/VelocityGauge.jsx'
+import { useDocumentTitle } from '@/hooks/useDocumentTitle.js'
 
 const periods = {
   min: ['Minute', 'min', 1 / 43200, 2],
@@ -24,6 +25,7 @@ const formatSignedAmount = (value, digits = 2) =>
   `${value >= 0 ? '+₹' : '−₹'}${formatAmount(value, digits)}`
 
 export default function SpeedometerPage() {
+  useDocumentTitle('Speedometer')
   const [period, setPeriod] = useState('day')
   const [paused, setPaused] = useState(false)
   const [calm, setCalm] = useState(false)

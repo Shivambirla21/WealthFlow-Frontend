@@ -6,8 +6,10 @@ import LiabilitiesList from '../components/liabilities/LiabilitiesList.jsx'
 import DebtAnalytics from '../components/liabilities/DebtAnalytics.jsx'
 import DebtPayoffProjection from '../components/liabilities/DebtPayoffProjection.jsx'
 import LiabilityModal from '../components/liabilities/LiabilityModal.jsx'
+import { useDocumentTitle } from '@/hooks/useDocumentTitle.js'
 
 export default function LiabilitiesPage() {
+  useDocumentTitle('Liabilities')
   const categories = [
     { name: 'Credit cards', icon: '💳', color: '#F26B5B' },
     { name: 'Personal loans', icon: '🏦', color: '#F59E0B' },

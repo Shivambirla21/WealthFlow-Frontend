@@ -4,7 +4,7 @@
 >
 > **How to use this file:** work top to bottom. One task = one branch (or one commit group) = one pull request. Tick the box only after every "Done when" line is true and CI is green. Never skip ahead, because later steps depend on earlier ones.
 
-**NEXT TASK:** `1.7` (update this line after every merged task)
+**NEXT TASK:** `1.8` (update this line after every merged task)
 
 Legend: `[x]` done, `[ ]` to do, `[~]` partly done. IDs like `3.4` are used in branch names and commit messages (`feat(3.4): add transactions api`).
 
@@ -154,7 +154,7 @@ Each task is its own commit. Add a test where it is practical.
   - Update `.env.example` with all variables and comments.
   - `vercel.json`: replace legacy `builds` and `routes` with `{ "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }] }` plus security headers (see 7.7). Set Framework Preset to Vite in the Vercel dashboard.
   - **Done when:** `npm run build` works from a clean clone with no `../server` folder and no localhost URLs in `dist/`.
-- [ ] **1.7 Meta and titles.**
+- [x] **1.7 Meta and titles.**
   - `index.html`: `<title>WealthFlow</title>`, meta description, `theme-color` for both schemes.
   - Add `src/hooks/useDocumentTitle.js`; every page calls `useDocumentTitle('Budgets')` giving "Budgets · WealthFlow".
 - [ ] **1.8 Error model.**

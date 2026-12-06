@@ -1,4 +1,7 @@
+import { useDocumentTitle } from '@/hooks/useDocumentTitle.js'
+
 export default function SectionPage({ title }) {
+  useDocumentTitle(title)
   return (
     <main className="section-main">
       <h1>{title}</h1>

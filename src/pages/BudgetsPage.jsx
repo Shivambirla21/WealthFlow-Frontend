@@ -9,8 +9,10 @@ import MonthlySpending from '../components/budgets/MonthlySpending'
 import BudgetUtilization from '../components/budgets/BudgetUtilization'
 import BudgetModal from '../components/budgets/BudgetModal.jsx'
 import { sampleBudgets } from '../data/sample/budgets.js'
+import { useDocumentTitle } from '@/hooks/useDocumentTitle.js'
 
 export default function BudgetsPage() {
+  useDocumentTitle('Budgets')
   const [filter, setFilter] = useState('all')
   const [budgets, setBudgets] = useState(sampleBudgets)
   const [showModal, setShowModal] = useState(false)

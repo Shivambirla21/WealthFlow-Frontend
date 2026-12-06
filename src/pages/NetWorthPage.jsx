@@ -5,8 +5,10 @@ import NetWorthChart from '../components/net-worth/NetWorthChart'
 import AssetsList from '../components/net-worth/AssetsList'
 import LiabilitiesList from '../components/net-worth/LiabilitiesList'
 import AssetsVsLiabilities from '../components/net-worth/AssetsVsLiabilities'
+import { useDocumentTitle } from '@/hooks/useDocumentTitle.js'
 
 export default function NetWorthPage() {
+  useDocumentTitle('Net Worth')
   const navigate = useNavigate()
 
   const handleAddAsset = () => {

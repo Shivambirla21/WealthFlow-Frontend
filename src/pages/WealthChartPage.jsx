@@ -11,6 +11,7 @@ import {
   formatINR,
   getTimeframeLabel,
 } from '../components/wealth-chart/chartData.js'
+import { useDocumentTitle } from '@/hooks/useDocumentTitle.js'
 
 const TIMEFRAMES = ['1m', '5m', '1H', '1D', '1M', '1Y']
 const SERIES = [
@@ -25,6 +26,7 @@ const CHART_TYPES = [
 ]
 
 export default function WealthChartPage() {
+  useDocumentTitle('Wealth Chart')
   const [timeframe, setTimeframe] = useState('1D')
   const [series, setSeries] = useState('n')
   const [chartType, setChartType] = useState('candles')

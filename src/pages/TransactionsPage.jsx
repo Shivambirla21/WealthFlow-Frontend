@@ -4,8 +4,10 @@ import TransactionSummary from '../components/transactions/TransactionSummary'
 import TransactionFilters from '../components/transactions/TransactionFilters'
 import TransactionTable from '../components/transactions/TransactionTable'
 import TransactionModal from '../components/transactions/TransactionModal'
+import { useDocumentTitle } from '@/hooks/useDocumentTitle.js'
 
 export default function TransactionsPage() {
+  useDocumentTitle('Transactions')
   const [activeTab, setActiveTab] = useState('all')
   const [showModal, setShowModal] = useState(false)
 

@@ -6,8 +6,10 @@ import IncomeVsExpenses from '../components/cash-flow/IncomeVsExpenses'
 import CashFlowTrend from '../components/cash-flow/CashFlowTrend'
 import CashFlowByCategory from '../components/cash-flow/CashFlowByCategory'
 import MonthlyComparison from '../components/cash-flow/MonthlyComparison'
+import { useDocumentTitle } from '@/hooks/useDocumentTitle.js'
 
 export default function CashFlowPage() {
+  useDocumentTitle('Cash Flow')
   const [showModal, setShowModal] = useState(false)
 
   const handleAdd = () => setShowModal(true)

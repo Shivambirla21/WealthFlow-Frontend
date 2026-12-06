@@ -5,8 +5,10 @@ import GoalsGrid from '../components/goals/GoalsGrid'
 import GoalsDetail from '../components/goals/GoalsDetail'
 import GoalModal from '../components/goals/GoalModal.jsx'
 import { sampleGoals } from '../data/sample/goals.js'
+import { useDocumentTitle } from '@/hooks/useDocumentTitle.js'
 
 export default function GoalsPage() {
+  useDocumentTitle('Goals')
   const [goals, setGoals] = useState(sampleGoals)
   const [selectedGoal, setSelectedGoal] = useState(null)
   const [showToast, setShowToast] = useState(false)
