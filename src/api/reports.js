@@ -1,6 +1,7 @@
+import { API_BASE_URL } from '../config/env.js'
 import { getStoredToken } from './auth.js'
 
-const API_BASE = import.meta.env.VITE_API_BASE || import.meta.env.VITE_BACKEND_URL || ''
+const API_BASE = API_BASE_URL
 
 const REPORTS_ENDPOINT = '/api/reports'
 

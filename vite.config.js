@@ -6,8 +6,12 @@ import react from '@vitejs/plugin-react'
 const rootDir = path.dirname(fileURLToPath(import.meta.url))
 
 export default defineConfig(({ mode }) => {
-  const serverEnv = loadEnv(mode, path.resolve(rootDir, '../server'), '')
-  const backendOrigin = (serverEnv.BACKEND_ORIGIN || 'http://localhost:5000').replace(/\/$/, '')
+  const env = loadEnv(mode, rootDir, '')
+  const proxyTarget = (
+    process.env.DEV_PROXY_TARGET ||
+    env.DEV_PROXY_TARGET ||
+    'http://localhost:5000'
+  ).replace(/\/$/, '')
 
   return {
     plugins: [react()],
@@ -16,13 +20,10 @@ export default defineConfig(({ mode }) => {
         '@': path.resolve(rootDir, 'src'),
       },
     },
-    define: {
-      'import.meta.env.VITE_BACKEND_URL': JSON.stringify(backendOrigin),
-    },
     server: {
       proxy: {
         '/api': {
-          target: backendOrigin,
+          target: proxyTarget,
           changeOrigin: true,
         },
       },

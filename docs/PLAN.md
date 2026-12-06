@@ -4,7 +4,7 @@
 >
 > **How to use this file:** work top to bottom. One task = one branch (or one commit group) = one pull request. Tick the box only after every "Done when" line is true and CI is green. Never skip ahead, because later steps depend on earlier ones.
 
-**NEXT TASK:** `1.6` (update this line after every merged task)
+**NEXT TASK:** `1.7` (update this line after every merged task)
 
 Legend: `[x]` done, `[ ]` to do, `[~]` partly done. IDs like `3.4` are used in branch names and commit messages (`feat(3.4): add transactions api`).
 
@@ -147,7 +147,7 @@ Each task is its own commit. Add a test where it is practical.
   - Replace every `new Date(2026, 9, 3)` and fixed "Oct 2026" label.
   - `getGreeting(hour)`: morning (5–11), afternoon (12–16), evening (17–21), night otherwise.
   - Compute "days until due" at render time, not at module load.
-- [ ] **1.6 Environment and deployment config.**
+- [x] **1.6 Environment and deployment config.**
   - `vite.config.js`: remove `loadEnv(.../server)` and the `define` block. Keep a dev-only proxy using `process.env.DEV_PROXY_TARGET` (default `http://localhost:5000`).
   - Create `src/config/env.js` exporting `API_BASE_URL` (`VITE_API_BASE_URL`, default `''`) and `AUTH_MODE` (`VITE_AUTH_MODE`: `mock` or `api`, default `mock`).
   - `src/api/auth.js` uses only `env.js`. Remove `VITE_BACKEND_URL` and `VITE_API_BASE`.

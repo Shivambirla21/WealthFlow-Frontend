@@ -1,5 +1,7 @@
+import { API_BASE_URL } from '../config/env.js'
+
 const AUTH_TOKEN_KEY = 'wealthflow:auth_token'
-const API_BASE = import.meta.env.VITE_API_BASE || ''
+const API_BASE = API_BASE_URL
 
 function getAuthToken() {
   if (typeof window === 'undefined') return null
@@ -60,11 +62,9 @@ export async function signInWithEmail(email, password) {
 }
 
 export function signInWithProvider(provider) {
-  // Google client id and secret stay in server/.env. Vite injects only BACKEND_ORIGIN.
-  const backendUrl = (import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000').replace(
-    /\/$/,
-    '',
-  )
+  // Google client id and secret stay on the server; the browser only needs
+  // the API origin (empty API_BASE_URL means same origin via the dev proxy).
+  const backendUrl = (API_BASE_URL || window.location.origin).replace(/\/$/, '')
   const url = new URL(`${backendUrl}/api/auth/oauth/${provider}`)
   url.searchParams.set('return_to', window.location.origin)
   window.location.href = url.toString()
