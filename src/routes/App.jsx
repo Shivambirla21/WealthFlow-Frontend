@@ -25,6 +25,7 @@ import ReportsPage from '../pages/ReportsPage.jsx'
 import InsightsPage from '../pages/InsightsPage.jsx'
 import SettingsPage from '../pages/SettingsPage.jsx'
 import SectionPage from '../pages/SectionPage.jsx'
+import SnapshotSync from '../components/SnapshotSync.jsx'
 import GlobalSidebar from '../components/layout/GlobalSidebar.jsx'
 
 const DevUiPage = lazy(() => import('../pages/DevUiPage.jsx'))
@@ -72,6 +73,7 @@ export default function App() {
         <ToastProvider>
           <AuthProvider>
             <QueryClientProvider client={queryClient}>
+              <SnapshotSync />
               <BrowserRouter>
                 <Routes>
                   {import.meta.env.DEV && (
