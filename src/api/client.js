@@ -38,7 +38,19 @@ export function localClient(collection, schema, { defaults = {}, latency = 0 } =
 
   const writeAll = (items) => writeJson(key, items)
 
+  // Builds the entity create() would store, without writing — used for
+  // optimistic updates so the placeholder is schema-valid.
+  const prepare = (input = {}) =>
+    schema.parse({
+      ...defaults,
+      ...input,
+      id: newId(),
+      createdAt: now().toISOString(),
+    })
+
   return {
+    prepare,
+
     async list() {
       if (delay) await sleep(delay)
       return readAll()
@@ -51,12 +63,7 @@ export function localClient(collection, schema, { defaults = {}, latency = 0 } =
 
     async create(input = {}) {
       if (delay) await sleep(delay)
-      const entity = schema.parse({
-        ...defaults,
-        ...input,
-        id: newId(),
-        createdAt: now().toISOString(),
-      })
+      const entity = prepare(input)
       const items = readAll()
       items.push(entity)
       writeAll(items)
