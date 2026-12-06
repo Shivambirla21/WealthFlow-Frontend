@@ -1,7 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      ;(function () {
+        var stored = null
+        try {
+          stored = localStorage.getItem('wf-dashboard-theme')
+        } catch (e) {}
+        var theme = stored
+        if (theme === 'system') {
+          theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+        }
+        if (theme !== 'light' && theme !== 'dark') theme = 'dark'
+        document.documentElement.setAttribute('data-theme', theme)
+      })()
+    </script>
     <link rel="icon" type="image/png" href="/brand/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

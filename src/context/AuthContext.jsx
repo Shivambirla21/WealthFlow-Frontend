@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import {
   fetchCurrentUser,
   setAuthToken,
@@ -8,14 +8,7 @@ import {
   signUpWithEmail,
 } from '../api/auth.js'
 import { getConnectionErrorMessage } from '../utils/networkError.js'
-
-const AuthContext = createContext(null)
-const THEME_KEY = 'wf-dashboard-theme'
-
-function readStoredTheme() {
-  const stored = localStorage.getItem(THEME_KEY)
-  return stored === 'light' || stored === 'dark' ? stored : 'dark'
-}
+import { AuthContext } from './auth-context.js'
 
 function captureAuthTokenFromUrl() {
   const params = new URLSearchParams(window.location.search)
@@ -31,14 +24,9 @@ function captureAuthTokenFromUrl() {
   )
 }
 
-export function AuthProvider({ children }) {
+export default function AuthProvider({ children }) {
   const [ready, setReady] = useState(false)
   const [currentUser, setCurrentUser] = useState(null)
-  const [theme, setTheme] = useState(readStoredTheme)
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme)
-  }, [theme])
 
   useEffect(() => {
     captureAuthTokenFromUrl()
@@ -88,33 +76,16 @@ export function AuthProvider({ children }) {
       setCurrentUser(null)
     }
 
-    const toggleTheme = () => {
-      setTheme((current) => {
-        const next = current === 'dark' ? 'light' : 'dark'
-        localStorage.setItem(THEME_KEY, next)
-        return next
-      })
-    }
-
     return {
       ready,
       currentUser,
       userName,
-      theme,
-      toggleTheme,
       signIn,
       signUp,
       signInWithGoogle: () => signInWithProvider('google'),
       signOut,
     }
-  }, [ready, currentUser, theme])
+  }, [ready, currentUser])
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
-}
-
-// eslint-disable-next-line react-refresh/only-export-components -- useAuth moves to hooks/ in task 1.1
-export function useAuth() {
-  const context = useContext(AuthContext)
-  if (!context) throw new Error('useAuth must be used within AuthProvider')
-  return context
 }

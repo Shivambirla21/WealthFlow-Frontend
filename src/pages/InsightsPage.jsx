@@ -226,11 +226,6 @@ export default function InsightsPage() {
     setToast('')
   }
 
-  const handleThemeToggle = () => {
-    const html = document.documentElement
-    html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark'
-  }
-
   return (
     <main className="insights-page">
       <GlobalHeader
@@ -238,7 +233,6 @@ export default function InsightsPage() {
         subtitle="AI-powered analysis of your finances"
         showSearch={false}
         showAddButton={false}
-        onThemeToggle={handleThemeToggle}
       />
       <section className="insights-overview">
         <FinancialHealth />

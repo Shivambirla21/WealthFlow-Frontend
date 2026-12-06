@@ -11,11 +11,6 @@ import BudgetUtilization from '../components/budgets/BudgetUtilization'
 export default function BudgetsPage() {
   const [filter, setFilter] = useState('all')
 
-  const handleThemeToggle = () => {
-    const html = document.documentElement
-    html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark'
-  }
-
   const handleCreateBudget = () => {
     console.log('Create budget clicked')
   }
@@ -30,7 +25,6 @@ export default function BudgetsPage() {
           showAddButton={true}
           addButtonText="Create budget"
           onAddClick={handleCreateBudget}
-          onThemeToggle={handleThemeToggle}
         />
 
         <BudgetSummary />

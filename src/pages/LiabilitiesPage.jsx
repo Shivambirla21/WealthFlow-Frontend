@@ -83,11 +83,6 @@ export default function LiabilitiesPage() {
   const [toast, setToast] = useState('')
   const [deleted, setDeleted] = useState(null)
 
-  const handleThemeToggle = () => {
-    const html = document.documentElement
-    html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark'
-  }
-
   const handleAddLiability = () => {
     setEditIndex(null)
     setIsModalOpen(true)
@@ -140,7 +135,6 @@ export default function LiabilitiesPage() {
         showAddButton={true}
         addButtonText="Add liability"
         onAddClick={handleAddLiability}
-        onThemeToggle={handleThemeToggle}
       />
       <LiabilitiesSummary liabilities={liabilities} />
       <DebtComposition liabilities={liabilities} categories={categories} />

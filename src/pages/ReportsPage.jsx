@@ -143,11 +143,6 @@ export default function ReportsPage() {
 
   const openPreview = (index) => setPreviewIndex(index)
 
-  const handleThemeToggle = () => {
-    const html = document.documentElement
-    html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark'
-  }
-
   const handleNewReport = () => {
     generate(0)
   }
@@ -163,7 +158,6 @@ export default function ReportsPage() {
             showAddButton={true}
             addButtonText="New report"
             onAddClick={handleNewReport}
-            onThemeToggle={handleThemeToggle}
           />
           <section className="reports-grid" aria-label="Available reports">
             {reports.map((report, index) => (

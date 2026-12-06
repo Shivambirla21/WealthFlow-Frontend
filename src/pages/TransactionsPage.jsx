@@ -16,11 +16,6 @@ export default function TransactionsPage() {
     setShowModal(false)
   }
 
-  const handleThemeToggle = () => {
-    const html = document.documentElement
-    html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark'
-  }
-
   return (
     <>
       <main className="transactions-main">
@@ -31,7 +26,6 @@ export default function TransactionsPage() {
           showAddButton={true}
           addButtonText="Add transaction"
           onAddClick={handleAddTransaction}
-          onThemeToggle={handleThemeToggle}
         />
 
         <TransactionSummary />

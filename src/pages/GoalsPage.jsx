@@ -8,11 +8,6 @@ export default function GoalsPage() {
   const [selectedGoal, setSelectedGoal] = useState(null)
   const [showToast, setShowToast] = useState(false)
 
-  const handleThemeToggle = () => {
-    const html = document.documentElement
-    html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark'
-  }
-
   const handleCreateGoal = () => {
     console.log('Create goal clicked')
   }
@@ -37,7 +32,6 @@ export default function GoalsPage() {
         showAddButton={true}
         addButtonText="Create goal"
         onAddClick={handleCreateGoal}
-        onThemeToggle={handleThemeToggle}
       />
 
       <GoalsSummary />

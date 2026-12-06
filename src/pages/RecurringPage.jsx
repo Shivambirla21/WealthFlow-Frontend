@@ -94,11 +94,6 @@ export default function RecurringPage() {
     showToast(item.name + ' added')
   }
 
-  const handleThemeToggle = () => {
-    const html = document.documentElement
-    html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark'
-  }
-
   const handleAdd = () => {
     setIsModalOpen(true)
   }
@@ -112,7 +107,6 @@ export default function RecurringPage() {
         showAddButton={true}
         addButtonText="Add recurring"
         onAddClick={handleAdd}
-        onThemeToggle={handleThemeToggle}
       />
       <RecurringSummary items={items} categories={categories} />
       <PaymentCalendar items={items} />

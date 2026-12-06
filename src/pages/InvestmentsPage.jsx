@@ -9,11 +9,6 @@ import HoldingsTable from '../components/investments/HoldingsTable.jsx'
 export default function InvestmentsPage() {
   const [assetFilter, setAssetFilter] = useState('All')
 
-  const handleThemeToggle = () => {
-    const html = document.documentElement
-    html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark'
-  }
-
   const handleFilterChange = (filter) => {
     setAssetFilter(filter)
   }
@@ -26,7 +21,6 @@ export default function InvestmentsPage() {
         showSearch={true}
         showAddButton={true}
         addButtonText="Add investment"
-        onThemeToggle={handleThemeToggle}
       />
       <InvestmentsSummary />
       <div className="two-column">

@@ -34,11 +34,6 @@ export default function WealthChartPage() {
   const [refresh, setRefresh] = useState(0)
   const [error] = useState(null)
 
-  const handleThemeToggle = () => {
-    const html = document.documentElement
-    html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark'
-  }
-
   const baseCandles = useMemo(() => {
     try {
       console.log('Creating wealth series for:', timeframe, series)
@@ -97,7 +92,6 @@ export default function WealthChartPage() {
         subtitle="Your net worth as market candles. Spot the patterns in your money."
         showSearch={false}
         showAddButton={false}
-        onThemeToggle={handleThemeToggle}
         additionalActions={
           <button
             className={`wealth-control-button${paused ? ' is-active' : ''}`}

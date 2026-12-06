@@ -91,11 +91,6 @@ export default function AssetsPage() {
     },
   ])
 
-  const handleThemeToggle = () => {
-    const html = document.documentElement
-    html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark'
-  }
-
   const handleAddAsset = () => {
     setEditAssetIndex(null)
     setIsModalOpen(true)
@@ -154,7 +149,6 @@ export default function AssetsPage() {
         showAddButton={true}
         addButtonText="Add asset"
         onAddClick={handleAddAsset}
-        onThemeToggle={handleThemeToggle}
       />
       <AssetsSummary assets={assets} />
       <AssetAllocation assets={assets} categories={categories} />

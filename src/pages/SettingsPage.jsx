@@ -16,11 +16,6 @@ import SettingsDelete from '../components/settings/SettingsDelete.jsx'
 export default function SettingsPage() {
   const [activeSection, setActiveSection] = useState('profile')
 
-  const handleThemeToggle = () => {
-    const html = document.documentElement
-    html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark'
-  }
-
   const sectionComponents = {
     profile: SettingsProfile,
     appearance: SettingsAppearance,
@@ -44,7 +39,6 @@ export default function SettingsPage() {
         subtitle="Manage your account, preferences and data"
         showSearch={false}
         showAddButton={false}
-        onThemeToggle={handleThemeToggle}
       />
       <div className="settings-layout">
         <SettingsNavigation activeSection={activeSection} onSectionChange={setActiveSection} />

@@ -1,5 +1,7 @@
 import { useState } from 'react'
-import { Search, X } from 'lucide-react'
+import { Moon, Search, Sun, X } from 'lucide-react'
+import IconButton from '../ui/IconButton.jsx'
+import { useTheme } from '../../hooks/useTheme.js'
 
 export default function GlobalHeader({
   title,
@@ -9,10 +11,11 @@ export default function GlobalHeader({
   addButtonText = 'Add',
   onAddClick,
   additionalActions,
-  onThemeToggle,
 }) {
   const [searchQuery, setSearchQuery] = useState('')
   const [isSearchFocused, setIsSearchFocused] = useState(false)
+  const { resolvedTheme, toggleTheme } = useTheme()
+  const isDark = resolvedTheme === 'dark'
 
   const handleSearch = (e) => {
     setSearchQuery(e.target.value)
@@ -50,9 +53,13 @@ export default function GlobalHeader({
           </div>
         )}
         {additionalActions}
-        <button type="button" className="theme-btn" onClick={onThemeToggle || (() => {})}>
-          ◐ Theme
-        </button>
+        <IconButton
+          icon={isDark ? Sun : Moon}
+          label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+          pressed={isDark}
+          onClick={toggleTheme}
+          className="theme-btn"
+        />
         {showAddButton && (
           <button type="button" className="btn primary" onClick={onAddClick}>
             + {addButtonText}
@@ -171,6 +178,15 @@ export default function GlobalHeader({
           cursor: pointer;
           transition: background 0.15s ease, border-color 0.15s ease;
           white-space: nowrap;
+        }
+
+        .theme-btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 38px;
+          height: 38px;
+          padding: 0;
         }
 
         .theme-btn:hover,

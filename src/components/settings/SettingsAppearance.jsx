@@ -1,5 +1,6 @@
 /* eslint-disable jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events -- a11y triage deferred to Step 7; modals rebuilt with ui/ primitives in Step 6 */
 import { useState } from 'react'
+import { useTheme } from '../../hooks/useTheme.js'
 
 const OptionButtons = ({ options, selected, onSelect }) => (
   <div className="options">
@@ -17,7 +18,7 @@ const Toggle = ({ on, onChange }) => (
 )
 
 export default function SettingsAppearance() {
-  const [theme, setTheme] = useState('dark')
+  const { theme, setTheme } = useTheme()
   const [density, setDensity] = useState('comfortable')
   const [accentColor, setAccentColor] = useState('#635BFF')
   const [smoothCharts, setSmoothCharts] = useState(true)
@@ -26,16 +27,8 @@ export default function SettingsAppearance() {
 
   const colors = ['#635BFF', '#0EA5E9', '#14B8A6', '#F59E0B', '#EC4899']
 
-  const handleThemeChange = (mode) => {
-    setTheme(mode)
-    const html = document.documentElement
-    if (mode === 'system') {
-      html.dataset.theme = window.matchMedia('(prefers-color-scheme: light)').matches
-        ? 'light'
-        : 'dark'
-    } else {
-      html.dataset.theme = mode
-    }
+  const handleThemeChange = (index) => {
+    setTheme(['light', 'dark', 'system'][index])
   }
 
   const handleColorChange = (color) => {

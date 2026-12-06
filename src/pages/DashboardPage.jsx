@@ -8,15 +8,10 @@ import RecentTransactions from '../components/dashboard/RecentTransactions'
 import UpcomingPayments from '../components/dashboard/UpcomingPayments'
 import FinancialInsights from '../components/dashboard/FinancialInsights'
 import GoalsProgress from '../components/dashboard/GoalsProgress'
-import { useAuth } from '../context/AuthContext.jsx'
+import { useAuth } from '../hooks/useAuth.js'
 
 export default function DashboardPage({ currency = '₹' }) {
   const { userName } = useAuth()
-
-  const handleThemeToggle = () => {
-    const html = document.documentElement
-    html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark'
-  }
 
   return (
     <>
@@ -27,7 +22,6 @@ export default function DashboardPage({ currency = '₹' }) {
           showSearch={true}
           showAddButton={true}
           addButtonText="Add transaction"
-          onThemeToggle={handleThemeToggle}
         />
 
         <StatCards currency={currency} />

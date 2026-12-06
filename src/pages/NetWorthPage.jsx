@@ -6,11 +6,6 @@ import LiabilitiesList from '../components/net-worth/LiabilitiesList'
 import AssetsVsLiabilities from '../components/net-worth/AssetsVsLiabilities'
 
 export default function NetWorthPage() {
-  const handleThemeToggle = () => {
-    const html = document.documentElement
-    html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark'
-  }
-
   const handleAddAsset = () => {
     console.log('Add asset clicked')
   }
@@ -25,7 +20,6 @@ export default function NetWorthPage() {
           showAddButton={true}
           addButtonText="Add asset"
           onAddClick={handleAddAsset}
-          onThemeToggle={handleThemeToggle}
         />
 
         <NetWorthHero />

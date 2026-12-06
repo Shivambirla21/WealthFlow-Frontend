@@ -6,11 +6,6 @@ import CashFlowByCategory from '../components/cash-flow/CashFlowByCategory'
 import MonthlyComparison from '../components/cash-flow/MonthlyComparison'
 
 export default function CashFlowPage() {
-  const handleThemeToggle = () => {
-    const html = document.documentElement
-    html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark'
-  }
-
   const handleAdd = () => {
     console.log('Add clicked')
   }
@@ -25,7 +20,6 @@ export default function CashFlowPage() {
           showAddButton={true}
           addButtonText="Add"
           onAddClick={handleAdd}
-          onThemeToggle={handleThemeToggle}
         />
 
         <CashFlowSummary />
