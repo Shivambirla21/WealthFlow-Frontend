@@ -4,7 +4,7 @@
 >
 > **How to use this file:** work top to bottom. One task = one branch (or one commit group) = one pull request. Tick the box only after every "Done when" line is true and CI is green. Never skip ahead, because later steps depend on earlier ones.
 
-**NEXT TASK:** `1.4` (update this line after every merged task)
+**NEXT TASK:** `1.5` (update this line after every merged task)
 
 Legend: `[x]` done, `[ ]` to do, `[~]` partly done. IDs like `3.4` are used in branch names and commit messages (`feat(3.4): add transactions api`).
 
@@ -139,7 +139,7 @@ Each task is its own commit. Add a test where it is practical.
   - Replace `defaultProps` with default parameters.
   - Use `<label htmlFor>`, `<button type="button">` everywhere, a real close `<button aria-label="Close">`, tabs with `role="tablist"` and radios or `role="radio"` for categories.
   - **Done when:** typing values and saving passes exactly those values up; reopening shows an empty form.
-- [ ] **1.4 Audit all other modals and forms** (Recurring, Asset, Liability, Goal, Investment, Report, Settings, Login).
+- [x] **1.4 Audit all other modals and forms** (Recurring, Asset, Liability, Goal, Investment, Report, Settings, Login).
   - Same checklist as 1.3 for each. Record findings in the PR description.
   - These get replaced by the `Modal` and `Field` primitives in Step 2 and 6, so only fix blockers now (data discarded, demo defaults, `defaultProps`).
 - [ ] **1.5 Dates and greeting.**

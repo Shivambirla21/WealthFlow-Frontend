@@ -1,22 +1,23 @@
 /* eslint-disable jsx-a11y/no-static-element-interactions -- a11y triage deferred to Step 7; modals rebuilt with ui/ primitives in Step 6 */
 import { useEffect, useState } from 'react'
+import { now } from '../../utils/clock.js'
 
-const initialForm = {
+const initialForm = () => ({
   name: '',
   amount: '',
   categoryIndex: '0',
   billing: 'Monthly',
-  day: '1',
+  day: String(now().getDate()),
   account: '',
-  month: '10',
-}
+  month: String(now().getMonth() + 1),
+})
 
 export default function RecurringModal({ isOpen, onClose, onSave, categories }) {
   const [form, setForm] = useState(initialForm)
 
   /* eslint-disable react-hooks/set-state-in-effect -- reset form when modal opens */
   useEffect(() => {
-    if (isOpen) setForm(initialForm)
+    if (isOpen) setForm(initialForm())
   }, [isOpen])
   /* eslint-enable react-hooks/set-state-in-effect */
 
@@ -31,9 +32,11 @@ export default function RecurringModal({ isOpen, onClose, onSave, categories }) 
 
     const month = Number(form.month)
     const day = Number(form.day)
-    let year = 2026
+    const today = now()
+    const todayDate = new Date(today.getFullYear(), today.getMonth(), today.getDate())
+    let year = todayDate.getFullYear()
     let dueDate = new Date(year, month - 1, day)
-    if (dueDate < new Date(2026, 9, 3)) {
+    if (dueDate < todayDate) {
       year += 1
       dueDate = new Date(year, month - 1, day)
     }
@@ -49,7 +52,7 @@ export default function RecurringModal({ isOpen, onClose, onSave, categories }) 
       account: form.account.trim() || 'Not specified',
       status: 'Upcoming',
       variable: false,
-      daysUntil: Math.round((dueDate - new Date(2026, 9, 3)) / 86400000),
+      daysUntil: Math.round((dueDate - todayDate) / 86400000),
     })
   }
 
@@ -127,7 +130,7 @@ export default function RecurringModal({ isOpen, onClose, onSave, categories }) 
             <select value={form.month} onChange={(event) => update('month', event.target.value)}>
               {Array.from({ length: 12 }, (_, index) => (
                 <option key={index + 1} value={index + 1}>
-                  {new Date(2026, index, 1).toLocaleString('en-IN', { month: 'long' })}
+                  {new Date(2000, index, 1).toLocaleString('en-IN', { month: 'long' })}
                 </option>
               ))}
             </select>

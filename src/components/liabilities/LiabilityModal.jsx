@@ -16,7 +16,7 @@ export default function LiabilityModal({ isOpen, onClose, onSave, categories, ed
   const [minPayment, setMinPayment] = useState(
     editLiability ? editLiability.minPayment.toLocaleString('en-IN') : '',
   )
-  const [dueDay, setDueDay] = useState(editLiability ? editLiability.dueDay.toString() : '15')
+  const [dueDay, setDueDay] = useState(editLiability ? editLiability.dueDay.toString() : '')
 
   const parseNumber = (value) => parseInt(String(value).replace(/[^0-9]/g, ''), 10) || 0
   const parseDecimal = (value) => parseFloat(String(value).replace(/[^0-9.]/g, '')) || 0

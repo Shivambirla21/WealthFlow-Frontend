@@ -1,15 +1,52 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useAuth } from '../../hooks/useAuth.js'
+import { fetchProfile, saveProfile } from '../../api/profile.js'
+
+const EMPTY_FIELDS = {
+  fullName: '',
+  email: '',
+  currency: 'INR',
+  timezone: 'IST',
+  financialYear: 'apr-mar',
+  financialGoal: 'savings',
+}
 
 export default function SettingsProfile() {
-  const [fullName, setFullName] = useState('Shivam Birla')
-  const [email, setEmail] = useState('shivam@example.com')
-  const [currency, setCurrency] = useState('INR')
-  const [timezone, setTimezone] = useState('IST')
-  const [financialYear, setFinancialYear] = useState('apr-mar')
-  const [financialGoal, setFinancialGoal] = useState('savings')
+  const { currentUser, userInitials } = useAuth()
+  const [fields, setFields] = useState(EMPTY_FIELDS)
+
+  useEffect(() => {
+    let cancelled = false
+    fetchProfile().then((saved) => {
+      if (cancelled) return
+      setFields({
+        ...EMPTY_FIELDS,
+        ...saved,
+        fullName: saved.fullName || currentUser?.name?.trim() || '',
+        email: saved.email || currentUser?.email || '',
+      })
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [currentUser])
+
+  const update = (key) => (event) =>
+    setFields((current) => ({ ...current, [key]: event.target.value }))
 
   const handleSave = () => {
-    console.log('Profile saved')
+    saveProfile(fields)
+  }
+
+  const handleCancel = () => {
+    fetchProfile().then((saved) => {
+      setFields({
+        ...EMPTY_FIELDS,
+        ...saved,
+        fullName: saved.fullName || currentUser?.name?.trim() || '',
+        email: saved.email || currentUser?.email || '',
+      })
+    })
   }
 
   return (
@@ -19,7 +56,7 @@ export default function SettingsProfile() {
 
       <div className="row">
         <div style={{ display: 'flex', gap: 18, alignItems: 'center' }}>
-          <div className="avatar">SB</div>
+          <div className="avatar">{userInitials}</div>
           <div>
             <b>Profile photo</b>
             <span className="subtitle">JPG or PNG, up to 2 MB</span>
@@ -43,8 +80,8 @@ export default function SettingsProfile() {
         <input
           type="text"
           className="input"
-          value={fullName}
-          onChange={(e) => setFullName(e.target.value)}
+          value={fields.fullName}
+          onChange={update('fullName')}
         />
       </div>
 
@@ -53,12 +90,7 @@ export default function SettingsProfile() {
           <b>Email</b>
           <span className="subtitle">Used to sign in and for alerts</span>
         </div>
-        <input
-          type="email"
-          className="input"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
+        <input type="email" className="input" value={fields.email} onChange={update('email')} />
       </div>
 
       <div className="row">
@@ -66,7 +98,7 @@ export default function SettingsProfile() {
           <b>Currency</b>
           <span className="subtitle">Default currency for amounts</span>
         </div>
-        <select className="select" value={currency} onChange={(e) => setCurrency(e.target.value)}>
+        <select className="select" value={fields.currency} onChange={update('currency')}>
           <option value="INR">₹ Indian Rupee (INR)</option>
           <option value="USD">$ US Dollar (USD)</option>
           <option value="EUR">€ Euro (EUR)</option>
@@ -79,7 +111,7 @@ export default function SettingsProfile() {
           <b>Timezone</b>
           <span className="subtitle">Used for due dates and reports</span>
         </div>
-        <select className="select" value={timezone} onChange={(e) => setTimezone(e.target.value)}>
+        <select className="select" value={fields.timezone} onChange={update('timezone')}>
           <option value="IST">(GMT+5:30) India Standard Time</option>
           <option value="GMT">(GMT+0:00) London</option>
           <option value="EST">(GMT−5:00) New York</option>
@@ -91,11 +123,7 @@ export default function SettingsProfile() {
           <b>Financial year</b>
           <span className="subtitle">Used for tax reports</span>
         </div>
-        <select
-          className="select"
-          value={financialYear}
-          onChange={(e) => setFinancialYear(e.target.value)}
-        >
+        <select className="select" value={fields.financialYear} onChange={update('financialYear')}>
           <option value="apr-mar">April – March</option>
           <option value="jan-dec">January – December</option>
         </select>
@@ -106,11 +134,7 @@ export default function SettingsProfile() {
           <b>Primary financial goal</b>
           <span className="subtitle">Helps tailor your insights</span>
         </div>
-        <select
-          className="select"
-          value={financialGoal}
-          onChange={(e) => setFinancialGoal(e.target.value)}
-        >
+        <select className="select" value={fields.financialGoal} onChange={update('financialGoal')}>
           <option value="savings">Build savings</option>
           <option value="debt">Manage debt</option>
           <option value="investments">Grow investments</option>
@@ -119,7 +143,7 @@ export default function SettingsProfile() {
       </div>
 
       <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10, marginTop: 10 }}>
-        <button type="button" className="btn">
+        <button type="button" className="btn" onClick={handleCancel}>
           Cancel
         </button>
         <button type="button" className="btn primary" onClick={handleSave}>
