@@ -4,7 +4,7 @@
 >
 > **How to use this file:** work top to bottom. One task = one branch (or one commit group) = one pull request. Tick the box only after every "Done when" line is true and CI is green. Never skip ahead, because later steps depend on earlier ones.
 
-**NEXT TASK:** `4.10` (update this line after every merged task)
+**NEXT TASK:** `4.11` (update this line after every merged task)
 
 Legend: `[x]` done, `[ ]` to do, `[~]` partly done. IDs like `3.4` are used in branch names and commit messages (`feat(3.4): add transactions api`).
 
@@ -250,7 +250,7 @@ Pure functions in `src/domain/`, no React, no storage. Write tests first. Target
 - [x] **4.7 `recurring.js`:** monthly equivalent (yearly ÷ 12, weekly × 52 ÷ 12), next due date, status (`upcoming`, `paid`, `overdue`), due within N days, calendar mapping.
 - [x] **4.8 `velocity.js`:** wealth speed per minute, hour, day, month and year = income − expenses − loan interest + estimated asset growth. Asset growth comes from valuation history (last 90 days, annualised) and is marked `estimate`. Also the freedom clock (months to a chosen target).
 - [x] **4.9 `insights.js`:** a rules engine returning `{ id, section, severity, title, explanation, metric, why, action: { label, to } }`. Rules: category up vs last month, budget over, budget near, subscription total, idle cash, goal ahead or behind, payment due soon, overdue payment, best cash-flow month, investment concentration. Each rule is a small function with tests.
-- [ ] **4.10 `health.js`:** score 0 to 100 from six weighted dimensions (savings, spending, debt, emergency fund, investments, goals). Document the weights in the file header.
+- [x] **4.10 `health.js`:** score 0 to 100 from six weighted dimensions (savings, spending, debt, emergency fund, investments, goals). Document the weights in the file header.
 - [ ] **4.11 `notifications.js`:** derive the feed (budget warnings, due payments, goal milestones, large transactions above a settings threshold, unusual spending, system) with stable ids so read state can be saved.
 
 **Done when:** coverage of `src/domain` is 90% or more and all tests pass.
