@@ -1,8 +1,6 @@
 import clsx from 'clsx'
 import useElementWidth from '../../../hooks/useElementWidth.js'
-
-const UP = '#10b981'
-const DOWN = '#f26b5b'
+import useChartColors from '../../../hooks/useChartColors.js'
 
 /*
  * CandleChart — SVG candlestick chart (OHLC) for the Wealth Chart page.
@@ -12,6 +10,7 @@ const DOWN = '#f26b5b'
  */
 export default function CandleChart({ candles = [], height = 320, className }) {
   const [containerRef, width] = useElementWidth()
+  const colors = useChartColors()
 
   if (!candles.length || width === 0) {
     return <div ref={containerRef} className={clsx('w-full', className)} style={{ height }} />
@@ -69,7 +68,7 @@ export default function CandleChart({ candles = [], height = 320, className }) {
 
         {candles.map((c, i) => {
           const up = c.close >= c.open
-          const color = up ? UP : DOWN
+          const color = up ? colors['--color-success'] : colors['--color-danger']
           const cx = x(i)
           const bodyTop = y(Math.max(c.open, c.close))
           const bodyBottom = y(Math.min(c.open, c.close))
