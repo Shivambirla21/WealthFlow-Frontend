@@ -55,10 +55,10 @@ function AppLayout() {
 export default function App() {
   return (
     <ThemeProvider>
-      <SettingsProvider>
-        <ToastProvider>
-          <AuthProvider>
-            <QueryClientProvider client={queryClient}>
+      <ToastProvider>
+        <AuthProvider>
+          <QueryClientProvider client={queryClient}>
+            <SettingsProvider>
               <SnapshotSync />
               <BrowserRouter>
                 <Routes>
@@ -92,6 +92,7 @@ export default function App() {
                       <Route path="/assets" element={<AssetsPage />} />
                       <Route path="/liabilities" element={<LiabilitiesPage />} />
                       <Route path="/recurring" element={<RecurringPage />} />
+                      <Route path="/accounts" element={<SectionPage title="Accounts" />} />
                       <Route path="/reports" element={<ReportsPage />} />
                       <Route path="/insights" element={<InsightsPage />} />
                       <Route path="/help" element={<SectionPage title="Help" />} />
@@ -102,10 +103,10 @@ export default function App() {
                   <Route path="*" element={<Navigate to="/" replace />} />
                 </Routes>
               </BrowserRouter>
-            </QueryClientProvider>
-          </AuthProvider>
-        </ToastProvider>
-      </SettingsProvider>
+            </SettingsProvider>
+          </QueryClientProvider>
+        </AuthProvider>
+      </ToastProvider>
     </ThemeProvider>
   )
 }

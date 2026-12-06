@@ -1,40 +1,79 @@
-import { useState } from 'react'
-import { flushSync } from 'react-dom'
 import { NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth.js'
+import { useSettings } from '../../hooks/useSettings.js'
 import Logo from '../../components/Logo.jsx'
 import { NavigationIcons, UserIcons } from '../iconSets.js'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 
-const navItems = [
-  { to: '/speedometer', label: 'Speedometer', icon: NavigationIcons.Speedometer },
-  { to: '/wealth-chart', label: 'Wealth Chart', icon: NavigationIcons.WealthChart },
-  { to: '/dashboard', label: 'Overview', icon: NavigationIcons.Overview },
-  { to: '/transactions', label: 'Transactions', icon: NavigationIcons.Transactions },
-  { to: '/budgets', label: 'Budgets', icon: NavigationIcons.Budgets },
-  { to: '/cash-flow', label: 'Cash Flow', icon: NavigationIcons.CashFlow },
-  { to: '/goals', label: 'Goals', icon: NavigationIcons.Goals },
-  { to: '/net-worth', label: 'Net Worth', icon: NavigationIcons.NetWorth },
-  { to: '/investments', label: 'Investments', icon: NavigationIcons.Investments },
-  { to: '/assets', label: 'Assets', icon: NavigationIcons.Assets },
-  { to: '/liabilities', label: 'Liabilities', icon: NavigationIcons.Liabilities },
-  { to: '/recurring', label: 'Recurring', icon: NavigationIcons.Recurring },
-  { to: '/reports', label: 'Reports', icon: NavigationIcons.Reports },
-  { to: '/insights', label: 'Insights', icon: NavigationIcons.Insights },
+/*
+ * GlobalSidebar — grouped primary navigation (plan 5.2).
+ * Collapsed state persists via settings.sidebarCollapsed. The toggle
+ * exposes aria-expanded; nav items keep title tooltips when collapsed.
+ */
+const navGroups = [
+  {
+    label: 'Overview',
+    items: [
+      { to: '/speedometer', label: 'Speedometer', icon: NavigationIcons.Speedometer },
+      { to: '/wealth-chart', label: 'Wealth Chart', icon: NavigationIcons.WealthChart },
+      { to: '/dashboard', label: 'Overview', icon: NavigationIcons.Overview },
+    ],
+  },
+  {
+    label: 'Money',
+    items: [
+      { to: '/transactions', label: 'Transactions', icon: NavigationIcons.Transactions },
+      { to: '/budgets', label: 'Budgets', icon: NavigationIcons.Budgets },
+      { to: '/cash-flow', label: 'Cash Flow', icon: NavigationIcons.CashFlow },
+      { to: '/recurring', label: 'Recurring', icon: NavigationIcons.Recurring },
+      { to: '/accounts', label: 'Accounts', icon: NavigationIcons.Accounts },
+    ],
+  },
+  {
+    label: 'Wealth',
+    items: [
+      { to: '/net-worth', label: 'Net Worth', icon: NavigationIcons.NetWorth },
+      { to: '/assets', label: 'Assets', icon: NavigationIcons.Assets },
+      { to: '/liabilities', label: 'Liabilities', icon: NavigationIcons.Liabilities },
+      { to: '/investments', label: 'Investments', icon: NavigationIcons.Investments },
+      { to: '/goals', label: 'Goals', icon: NavigationIcons.Goals },
+    ],
+  },
+  {
+    label: 'Insights',
+    items: [
+      { to: '/insights', label: 'Insights', icon: NavigationIcons.Insights },
+      { to: '/reports', label: 'Reports', icon: NavigationIcons.Reports },
+    ],
+  },
 ]
 
+function NavItem({ item, isCollapsed }) {
+  const IconComponent = item.icon
+  return (
+    <NavLink
+      to={item.to}
+      className={({ isActive }) => `nav-item${isActive ? ' active' : ''}`}
+      title={isCollapsed ? item.label : undefined}
+    >
+      <IconComponent size={20} className="nav-icon" />
+      {!isCollapsed && <span className="nav-label">{item.label}</span>}
+    </NavLink>
+  )
+}
+
 export default function GlobalSidebar() {
-  const [isCollapsed, setIsCollapsed] = useState(false)
+  const { sidebarCollapsed: isCollapsed, updateSettings } = useSettings()
   const { userName, userInitials, signOut } = useAuth()
   const navigate = useNavigate()
 
   const handleSignOut = () => {
-    flushSync(() => signOut())
+    signOut()
     navigate('/', { replace: true })
   }
 
   const toggleSidebar = () => {
-    setIsCollapsed(!isCollapsed)
+    updateSettings({ sidebarCollapsed: !isCollapsed })
   }
 
   return (
@@ -51,6 +90,8 @@ export default function GlobalSidebar() {
           type="button"
           className="toggle-btn"
           onClick={toggleSidebar}
+          aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          aria-expanded={!isCollapsed}
           title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
         >
           {isCollapsed ? <ChevronRight size={20} /> : <ChevronLeft size={20} />}
@@ -58,44 +99,34 @@ export default function GlobalSidebar() {
       </div>
 
       <nav className="sidebar-nav" aria-label="Main">
-        {navItems.map((item) => {
-          const IconComponent = item.icon
-          return (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              className={({ isActive }) => `nav-item${isActive ? ' active' : ''}`}
-              title={isCollapsed ? item.label : ''}
-            >
-              <IconComponent size={20} className="nav-icon" />
-              {!isCollapsed && <span className="nav-label">{item.label}</span>}
-            </NavLink>
-          )
-        })}
+        {navGroups.map((group) => (
+          <div className="nav-group" key={group.label}>
+            {!isCollapsed ? (
+              <div className="nav-group-label">{group.label}</div>
+            ) : (
+              <div className="nav-group-divider" aria-hidden="true" />
+            )}
+            {group.items.map((item) => (
+              <NavItem key={item.to} item={item} isCollapsed={isCollapsed} />
+            ))}
+          </div>
+        ))}
       </nav>
 
       <div className="sidebar-footer">
-        <NavLink
-          to="/help"
-          className={({ isActive }) => `nav-item${isActive ? ' active' : ''}`}
-          title={isCollapsed ? 'Help' : ''}
-        >
-          <NavigationIcons.Help size={20} className="nav-icon" />
-          {!isCollapsed && <span className="nav-label">Help</span>}
-        </NavLink>
-        <NavLink
-          to="/settings"
-          className={({ isActive }) => `nav-item${isActive ? ' active' : ''}`}
-          title={isCollapsed ? 'Settings' : ''}
-        >
-          <NavigationIcons.Settings size={20} className="nav-icon" />
-          {!isCollapsed && <span className="nav-label">Settings</span>}
-        </NavLink>
+        <NavItem
+          item={{ to: '/help', label: 'Help', icon: NavigationIcons.Help }}
+          isCollapsed={isCollapsed}
+        />
+        <NavItem
+          item={{ to: '/settings', label: 'Settings', icon: NavigationIcons.Settings }}
+          isCollapsed={isCollapsed}
+        />
         <button
           type="button"
           className="nav-item sign-out"
           onClick={handleSignOut}
-          title={isCollapsed ? 'Sign out' : ''}
+          title={isCollapsed ? 'Sign out' : undefined}
         >
           <UserIcons.LogOut size={20} className="nav-icon" />
           {!isCollapsed && <span className="nav-label">Sign out</span>}
@@ -188,6 +219,32 @@ export default function GlobalSidebar() {
           flex-direction: column;
           gap: 2px;
           flex: 1;
+          overflow-y: auto;
+        }
+
+        .nav-group {
+          display: flex;
+          flex-direction: column;
+          gap: 2px;
+        }
+
+        .nav-group + .nav-group {
+          margin-top: 14px;
+        }
+
+        .nav-group-label {
+          padding: 6px 12px 4px;
+          font-size: 11px;
+          font-weight: 600;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          color: var(--text-muted);
+        }
+
+        .nav-group-divider {
+          height: 1px;
+          background: var(--border);
+          margin: 8px 8px;
         }
 
         .nav-item {
@@ -234,7 +291,7 @@ export default function GlobalSidebar() {
 
         .nav-item.active {
           background: var(--primary-soft);
-          color: #8B85FF;
+          color: var(--primary-text);
         }
 
         .global-sidebar.collapsed .nav-item {
@@ -250,6 +307,9 @@ export default function GlobalSidebar() {
           display: flex;
           flex-direction: column;
           gap: 2px;
+          margin-top: 12px;
+          padding-top: 12px;
+          border-top: 1px solid var(--border);
         }
 
         .user-profile {
