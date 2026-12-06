@@ -4,7 +4,7 @@
 >
 > **How to use this file:** work top to bottom. One task = one branch (or one commit group) = one pull request. Tick the box only after every "Done when" line is true and CI is green. Never skip ahead, because later steps depend on earlier ones.
 
-**NEXT TASK:** `2.5` (update this line after every merged task)
+**NEXT TASK:** `2.6` (update this line after every merged task)
 
 Legend: `[x]` done, `[ ]` to do, `[~]` partly done. IDs like `3.4` are used in branch names and commit messages (`feat(3.4): add transactions api`).
 
@@ -191,7 +191,7 @@ Each task is its own commit. Add a test where it is practical.
   - `Button` (variants: primary, secondary, ghost, danger; sizes; loading), `IconButton` (requires `aria-label`), `Card`, `Badge`, `Chip`, `Tabs` (roving tabindex, arrow keys), `Switch` (`role="switch"`, `aria-checked`), `Field` (label, hint, error, `htmlFor`), `Input`, `MoneyInput` (rupees in, paise out), `Select`, `DateInput`, `Textarea`, `Checkbox`, `RadioGroup`.
   - `Modal` (portal, `role="dialog"`, `aria-modal`, `aria-labelledby`, focus trap, Esc, outside click, return focus), `Drawer`, `ConfirmDialog` (typed confirmation option), `Popover`/`Menu` (keyboard navigable), `Tooltip`.
   - `ProgressBar` (with `role="progressbar"` and value text), `Table` (sortable headers with `aria-sort`), `Pagination`, `EmptyState`, `ErrorState` (retry), `Skeleton`, `Spinner`, `StatCard`, `MoneyText` (colour plus ▲/▼ and sign), `Kbd`.
-- [ ] **2.5 Chart primitives** in `src/components/ui/charts/`.
+- [x] **2.5 Chart primitives** in `src/components/ui/charts/`.
   - `ChartCard` (title, description, range tabs slot, loading, empty, error, "view as table" toggle).
   - `useChartColors()` reading CSS variables so charts follow the theme.
   - `ChartTooltip`, `Legend`, `Gauge` (SVG with `role="img"` and summary label), `Sparkline`, `DonutChart`, `CandleChart` (for the Wealth Chart).
