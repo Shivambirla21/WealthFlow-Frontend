@@ -4,7 +4,7 @@
 >
 > **How to use this file:** work top to bottom. One task = one branch (or one commit group) = one pull request. Tick the box only after every "Done when" line is true and CI is green. Never skip ahead, because later steps depend on earlier ones.
 
-**NEXT TASK:** `1.8` (update this line after every merged task)
+**NEXT TASK:** `2.0` (update this line after every merged task)
 
 Legend: `[x]` done, `[ ]` to do, `[~]` partly done. IDs like `3.4` are used in branch names and commit messages (`feat(3.4): add transactions api`).
 
@@ -157,7 +157,7 @@ Each task is its own commit. Add a test where it is practical.
 - [x] **1.7 Meta and titles.**
   - `index.html`: `<title>WealthFlow</title>`, meta description, `theme-color` for both schemes.
   - Add `src/hooks/useDocumentTitle.js`; every page calls `useDocumentTitle('Budgets')` giving "Budgets · WealthFlow".
-- [ ] **1.8 Error model.**
+- [x] **1.8 Error model.**
   - Add `ApiError` (`status`, `code`, `message`, `details`) in `src/api/errors.js`.
   - `request()` in `auth.js` keeps status codes; separate "network", "unauthorized", "validation" and "server" cases.
   - Stop showing every failure as "Unable to reach the server".

@@ -1,4 +1,5 @@
 import { API_BASE_URL } from '../config/env.js'
+import { httpApiError, invalidResponseApiError, networkApiError } from './errors.js'
 
 const AUTH_TOKEN_KEY = 'wealthflow:auth_token'
 const API_BASE = API_BASE_URL
@@ -19,14 +20,19 @@ function clearAuthToken() {
 }
 
 async function request(path, body, method = 'POST', token) {
-  const response = await fetch(`${API_BASE}${path}`, {
-    method,
-    headers: {
-      'Content-Type': 'application/json',
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    },
-    body: body ? JSON.stringify(body) : undefined,
-  })
+  let response
+  try {
+    response = await fetch(`${API_BASE}${path}`, {
+      method,
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+      body: body ? JSON.stringify(body) : undefined,
+    })
+  } catch {
+    throw networkApiError()
+  }
 
   const text = await response.text()
   let data = null
@@ -34,17 +40,12 @@ async function request(path, body, method = 'POST', token) {
     try {
       data = JSON.parse(text)
     } catch {
-      throw new Error(
-        'Unable to reach the server. Please check your connection or try again later.',
-      )
+      throw invalidResponseApiError()
     }
   }
 
   if (!response.ok) {
-    throw new Error(
-      data?.message ||
-        'Unable to reach the server. Please check your connection or try again later.',
-    )
+    throw httpApiError(response.status, data)
   }
   return data
 }
