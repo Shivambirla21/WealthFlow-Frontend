@@ -1,6 +1,8 @@
 import { useState } from 'react'
+import { useSettings } from '../../hooks/useSettings.js'
 
-export default function NetWorthHero({ currency = '₹' }) {
+export default function NetWorthHero() {
+  const { currencySymbol: currency } = useSettings()
   const [range, setRange] = useState('1Y')
   const [scope, setScope] = useState('n')
 

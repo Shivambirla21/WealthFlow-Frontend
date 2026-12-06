@@ -1,6 +1,7 @@
-const money = (value) => '₹' + Math.round(value).toLocaleString('en-IN')
+import { useSettings } from '../../hooks/useSettings.js'
 
 export default function UpcomingPayments({ items, categories }) {
+  const { format: money } = useSettings()
   const upcoming = items
     .filter((item) => item.status !== 'Paid' && item.daysUntil <= 30)
     .sort((a, b) => a.daysUntil - b.daysUntil)

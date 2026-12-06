@@ -1,4 +1,6 @@
-export default function BudgetSummary({ currency = '₹' }) {
+import { useSettings } from '../../hooks/useSettings.js'
+export default function BudgetSummary() {
+  const { currencySymbol: currency } = useSettings()
   const budgetData = {
     monthlyBudget: 60000,
     usedPercentage: 70.6,

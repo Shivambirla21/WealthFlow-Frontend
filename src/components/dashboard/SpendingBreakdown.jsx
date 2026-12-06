@@ -1,4 +1,5 @@
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts'
+import { useSettings } from '../../hooks/useSettings.js'
 
 const spendingData = [
   {
@@ -59,7 +60,8 @@ const spendingData = [
   },
 ]
 
-export default function SpendingBreakdown({ currency = '₹', month = 'Sep 2026' }) {
+export default function SpendingBreakdown({ month = 'Sep 2026' }) {
+  const { currencySymbol: currency } = useSettings()
   const total = spendingData.reduce((sum, item) => sum + item.value, 0)
 
   return (

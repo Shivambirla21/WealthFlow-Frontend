@@ -1,6 +1,7 @@
 /* eslint-disable jsx-a11y/no-static-element-interactions -- a11y triage deferred to Step 7; modals rebuilt with ui/ primitives in Step 6 */
 import { useEffect, useState } from 'react'
 import { now } from '../../utils/clock.js'
+import { useSettings } from '../../hooks/useSettings.js'
 
 const initialForm = () => ({
   name: '',
@@ -13,6 +14,7 @@ const initialForm = () => ({
 })
 
 export default function RecurringModal({ isOpen, onClose, onSave, categories }) {
+  const { currencySymbol } = useSettings()
   const [form, setForm] = useState(initialForm)
 
   /* eslint-disable react-hooks/set-state-in-effect -- reset form when modal opens */
@@ -81,7 +83,7 @@ export default function RecurringModal({ isOpen, onClose, onSave, categories }) 
         </label>
         <div className="recurring-modal-grid">
           <label>
-            Amount (₹)
+            Amount ({currencySymbol})
             <input
               required
               type="number"

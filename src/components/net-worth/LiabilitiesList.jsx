@@ -1,3 +1,4 @@
+import { useSettings } from '../../hooks/useSettings.js'
 const liabilities = [
   {
     name: 'Credit cards',
@@ -28,7 +29,8 @@ const liabilities = [
   },
 ]
 
-export default function LiabilitiesList({ currency = '₹', total = 21200 }) {
+export default function LiabilitiesList({ total = 21200 }) {
+  const { currencySymbol: currency } = useSettings()
   const formatCurrency = (value) => `${currency}${value.toLocaleString('en-IN')}`
 
   return (

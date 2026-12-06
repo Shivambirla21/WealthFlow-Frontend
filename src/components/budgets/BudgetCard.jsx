@@ -1,6 +1,8 @@
 import { sampleBudgets } from '../../data/sample/budgets.js'
+import { useSettings } from '../../hooks/useSettings.js'
 
-export default function BudgetCard({ currency = '₹', filter = 'all', budgets = sampleBudgets }) {
+export default function BudgetCard({ filter = 'all', budgets = sampleBudgets }) {
+  const { currencySymbol: currency } = useSettings()
   const getBudgetStatus = (budget, spent) => {
     const percentage = (spent / budget) * 100
     if (percentage > 100) return { status: 'over', label: '▲ Over', color: 'var(--danger)' }

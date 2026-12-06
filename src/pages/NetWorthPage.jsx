@@ -6,9 +6,11 @@ import AssetsList from '../components/net-worth/AssetsList'
 import LiabilitiesList from '../components/net-worth/LiabilitiesList'
 import AssetsVsLiabilities from '../components/net-worth/AssetsVsLiabilities'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle.js'
+import { useSettings } from '../hooks/useSettings.js'
 
 export default function NetWorthPage() {
   useDocumentTitle('Net Worth')
+  const { currencySymbol } = useSettings()
   const navigate = useNavigate()
 
   const handleAddAsset = () => {
@@ -36,14 +38,14 @@ export default function NetWorthPage() {
         <div className="two-column">
           <div className="card">
             <h3>
-              Assets <span style={{ color: 'var(--success)' }}>₹1,05,820</span>
+              Assets <span style={{ color: 'var(--success)' }}>{currencySymbol}1,05,820</span>
             </h3>
             <div className="subtitle">Everything you own</div>
             <AssetsList />
           </div>
           <div className="card">
             <h3>
-              Liabilities <span style={{ color: 'var(--danger)' }}>₹21,200</span>
+              Liabilities <span style={{ color: 'var(--danger)' }}>{currencySymbol}21,200</span>
             </h3>
             <div className="subtitle">Everything you owe</div>
             <LiabilitiesList />

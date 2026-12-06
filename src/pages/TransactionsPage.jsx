@@ -38,7 +38,7 @@ export default function TransactionsPage() {
             onSearch={() => {}}
           />
 
-          <TransactionTable activeTab={activeTab} currency="₹" />
+          <TransactionTable activeTab={activeTab} />
         </div>
       </main>
 

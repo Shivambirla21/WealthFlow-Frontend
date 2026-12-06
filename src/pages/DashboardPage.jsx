@@ -15,7 +15,7 @@ import GoalsProgress from '../components/dashboard/GoalsProgress'
 import { useAuth } from '../hooks/useAuth.js'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle.js'
 
-export default function DashboardPage({ currency = '₹' }) {
+export default function DashboardPage() {
   useDocumentTitle('Dashboard')
   const { userName } = useAuth()
   const [showModal, setShowModal] = useState(false)
@@ -32,26 +32,26 @@ export default function DashboardPage({ currency = '₹' }) {
           onAddClick={() => setShowModal(true)}
         />
 
-        <StatCards currency={currency} />
+        <StatCards />
 
         <div className="dashboard-row" style={{ gridTemplateColumns: '2fr 1fr' }}>
-          <NetWorthChart currency={currency} />
-          <CashFlowChart currency={currency} />
+          <NetWorthChart />
+          <CashFlowChart />
         </div>
 
         <div className="dashboard-row" style={{ gridTemplateColumns: '1.2fr 1fr' }}>
-          <SpendingBreakdown currency={currency} />
-          <BudgetHealth currency={currency} />
+          <SpendingBreakdown />
+          <BudgetHealth />
         </div>
 
         <div className="dashboard-row" style={{ gridTemplateColumns: '1.6fr 1fr' }}>
-          <RecentTransactions currency={currency} />
-          <UpcomingPayments currency={currency} />
+          <RecentTransactions />
+          <UpcomingPayments />
         </div>
 
         <div className="dashboard-row" style={{ gridTemplateColumns: '1fr 1fr' }}>
           <FinancialInsights />
-          <GoalsProgress currency={currency} />
+          <GoalsProgress />
         </div>
       </main>
 

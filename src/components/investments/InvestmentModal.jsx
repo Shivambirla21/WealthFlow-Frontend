@@ -1,10 +1,12 @@
 /* eslint-disable jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events -- overlay click-to-close and missing focus trap/Esc handling are deferred to the Modal primitive in Step 6 */
 import { useEffect, useState } from 'react'
 import { investmentTypes } from '../../data/sample/investments.js'
+import { useSettings } from '../../hooks/useSettings.js'
 
 const initialForm = () => ({ name: '', type: '', qty: '', avgPrice: '', currPrice: '' })
 
 export default function InvestmentModal({ isOpen = false, onClose = () => {}, onSave = () => {} }) {
+  const { currencySymbol } = useSettings()
   const [form, setForm] = useState(initialForm)
   const [errors, setErrors] = useState({})
 
@@ -124,7 +126,7 @@ export default function InvestmentModal({ isOpen = false, onClose = () => {}, on
             )}
           </div>
           <div>
-            <label htmlFor="inv-avg">Avg buy price (₹)</label>
+            <label htmlFor="inv-avg">Avg buy price ({currencySymbol})</label>
             <input
               id="inv-avg"
               type="number"
@@ -147,7 +149,7 @@ export default function InvestmentModal({ isOpen = false, onClose = () => {}, on
         </div>
 
         <div>
-          <label htmlFor="inv-curr">Current price (₹)</label>
+          <label htmlFor="inv-curr">Current price ({currencySymbol})</label>
           <input
             id="inv-curr"
             type="number"

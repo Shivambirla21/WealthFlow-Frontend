@@ -22,8 +22,8 @@ const seededRandom = (seed) => {
 
 const movement = (random) => (random() + random() + random() + random() - 2) * 1.7
 
-export const formatINR = (value, digits = 0) =>
-  Math.abs(value).toLocaleString('en-IN', {
+export const formatINR = (value, digits = 0, locale = 'en-IN') =>
+  Math.abs(value).toLocaleString(locale, {
     minimumFractionDigits: digits,
     maximumFractionDigits: digits,
   })

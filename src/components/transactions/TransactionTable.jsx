@@ -1,5 +1,6 @@
 /* eslint-disable jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events -- a11y triage deferred to Step 7; modals rebuilt with ui/ primitives in Step 6 */
 import { useState } from 'react'
+import { useSettings } from '../../hooks/useSettings.js'
 
 const transactions = [
   {
@@ -148,7 +149,8 @@ const transactions = [
   },
 ]
 
-export default function TransactionTable({ currency = '₹', activeTab }) {
+export default function TransactionTable({ activeTab }) {
+  const { currencySymbol: currency } = useSettings()
   const [menuOpen, setMenuOpen] = useState(null)
 
   const filteredTransactions = transactions.filter((tx) => {

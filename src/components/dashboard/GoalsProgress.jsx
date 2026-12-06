@@ -1,10 +1,12 @@
+import { useSettings } from '../../hooks/useSettings.js'
 const goals = [
   { name: 'Emergency Fund', current: 145000, target: 200000, color: 'var(--color-secondary)' },
   { name: 'New Laptop', current: 60000, target: 120000, color: 'var(--color-primary)' },
   { name: 'Vacation', current: 30000, target: 150000, color: 'var(--color-warning)' },
 ]
 
-export default function GoalsProgress({ currency = '₹' }) {
+export default function GoalsProgress() {
+  const { currencySymbol: currency } = useSettings()
   return (
     <div className="chart-card">
       <div className="chart-header">

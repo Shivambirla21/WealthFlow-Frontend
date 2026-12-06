@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { now } from '../../utils/clock.js'
+import { useSettings } from '../../hooks/useSettings.js'
 
 const monthNames = [
   'Jan',
@@ -23,13 +24,14 @@ export default function LiabilitiesList({
   onEdit,
   onDelete,
 }) {
+  const { currencySymbol, numberLocale } = useSettings()
   const [filter, setFilter] = useState(filterCategory || -1)
 
   const current = now()
   const today = current.getDate()
   const currentMonth = monthNames[current.getMonth()]
 
-  const formatValue = (v) => '₹' + Math.round(Math.abs(v)).toLocaleString('en-IN')
+  const formatValue = (v) => currencySymbol + Math.round(Math.abs(v)).toLocaleString(numberLocale)
 
   const handleFilterClick = (catIndex) => {
     setFilter(catIndex)

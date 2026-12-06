@@ -1,3 +1,4 @@
+import { useSettings } from '../../hooks/useSettings.js'
 const budgetData = [
   { category: 'Housing', spent: 1200, budget: 1500, color: 'var(--color-primary)' },
   { category: 'Food', spent: 620, budget: 800, color: 'var(--color-warning)' },
@@ -11,7 +12,8 @@ const budgetData = [
   },
 ]
 
-export default function BudgetHealth({ currency = '₹', totalBudget = 6000 }) {
+export default function BudgetHealth({ totalBudget = 6000 }) {
+  const { currencySymbol: currency } = useSettings()
   const totalSpent = budgetData.reduce((sum, item) => sum + item.spent, 0)
   const remaining = totalBudget - totalSpent
   const overallPercent = (totalSpent / totalBudget) * 100

@@ -1,4 +1,5 @@
 import { now } from '../../utils/clock.js'
+import { useSettings } from '../../hooks/useSettings.js'
 
 const monthNames = [
   'Jan',
@@ -16,6 +17,7 @@ const monthNames = [
 ]
 
 export default function LiabilitiesSummary({ liabilities }) {
+  const { currencySymbol, numberLocale } = useSettings()
   const totalOutstanding = liabilities.reduce((sum, l) => sum + l.outstanding, 0)
   const monthlyPayments = liabilities.reduce((sum, l) => sum + l.minPayment, 0)
   const weightedRate =
@@ -35,14 +37,14 @@ export default function LiabilitiesSummary({ liabilities }) {
 
   const daysUntilDue = nextPayment ? (nextPayment.dueDay - today + 31) % 31 : 0
 
-  const formatValue = (v) => '₹' + Math.round(Math.abs(v)).toLocaleString('en-IN')
+  const formatValue = (v) => currencySymbol + Math.round(Math.abs(v)).toLocaleString(numberLocale)
 
   return (
     <div className="liabilities-summary">
       <div className="summary-card large">
         <div className="label">Total outstanding</div>
         <div className="value">{formatValue(totalOutstanding)}</div>
-        <span className="change down">▼ −₹26,000 this month</span>
+        <span className="change down">▼ −{currencySymbol}26,000 this month</span>
       </div>
       <div className="summary-card">
         <div className="label">Monthly minimum payments</div>

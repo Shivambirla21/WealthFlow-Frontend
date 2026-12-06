@@ -1,4 +1,6 @@
-export default function CashFlowSummary({ currency = '₹' }) {
+import { useSettings } from '../../hooks/useSettings.js'
+export default function CashFlowSummary() {
+  const { currencySymbol: currency } = useSettings()
   const summary = [
     {
       label: 'Income',

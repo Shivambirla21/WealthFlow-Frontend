@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { now } from '../../utils/clock.js'
+import { useSettings } from '../../hooks/useSettings.js'
 
 export default function DebtPayoffProjection({ liabilities }) {
+  const { currencySymbol, numberLocale } = useSettings()
   const [extraPayment, setExtraPayment] = useState(0)
 
   const monthNames = [
@@ -75,7 +77,7 @@ export default function DebtPayoffProjection({ liabilities }) {
     return `${monthNames[d.getMonth()]} ${d.getFullYear()}`
   }
 
-  const formatValue = (v) => '₹' + Math.round(Math.abs(v)).toLocaleString('en-IN')
+  const formatValue = (v) => currencySymbol + Math.round(Math.abs(v)).toLocaleString(numberLocale)
 
   const current = simulatePayoff(extraPayment)
 

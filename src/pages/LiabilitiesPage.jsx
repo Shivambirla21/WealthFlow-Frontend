@@ -7,9 +7,11 @@ import DebtAnalytics from '../components/liabilities/DebtAnalytics.jsx'
 import DebtPayoffProjection from '../components/liabilities/DebtPayoffProjection.jsx'
 import LiabilityModal from '../components/liabilities/LiabilityModal.jsx'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle.js'
+import { useSettings } from '../hooks/useSettings.js'
 
 export default function LiabilitiesPage() {
   useDocumentTitle('Liabilities')
+  const { currencySymbol } = useSettings()
   const categories = [
     { name: 'Credit cards', icon: '💳', color: '#F26B5B' },
     { name: 'Personal loans', icon: '🏦', color: '#F59E0B' },
@@ -27,7 +29,7 @@ export default function LiabilitiesPage() {
       rate: 42,
       minPayment: 1920,
       dueDay: 15,
-      status: 'Credit limit ₹2,00,000',
+      status: `Credit limit ${currencySymbol}2,00,000`,
     },
     {
       name: 'ICICI Amazon Pay Card',
@@ -37,7 +39,7 @@ export default function LiabilitiesPage() {
       rate: 40.8,
       minPayment: 615,
       dueDay: 20,
-      status: 'Credit limit ₹1,00,000',
+      status: `Credit limit ${currencySymbol}1,00,000`,
     },
     {
       name: 'SBI Personal Loan',

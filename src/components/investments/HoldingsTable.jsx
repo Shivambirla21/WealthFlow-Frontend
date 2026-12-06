@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { sampleHoldings } from '../../data/sample/investments.js'
+import { useSettings } from '../../hooks/useSettings.js'
 
 export default function HoldingsTable({ holdings = sampleHoldings }) {
+  const { currencySymbol, numberLocale } = useSettings()
   const [searchQuery, setSearchQuery] = useState('')
   const [filterClass, setFilterClass] = useState('All')
   const [sortKey, setSortKey] = useState('v')
@@ -54,8 +56,9 @@ export default function HoldingsTable({ holdings = sampleHoldings }) {
     setFilterClass(filterClass === cls ? 'All' : cls)
   }
 
-  const formatValue = (v) => '₹' + Math.round(v).toLocaleString('en-IN')
-  const formatPrice = (v) => '₹' + v.toLocaleString('en-IN', { maximumFractionDigits: 2 })
+  const formatValue = (v) => currencySymbol + Math.round(v).toLocaleString(numberLocale)
+  const formatPrice = (v) =>
+    currencySymbol + v.toLocaleString(numberLocale, { maximumFractionDigits: 2 })
   const formatPct = (v) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(1) + '%'
 
   const columns = [
@@ -123,7 +126,7 @@ export default function HoldingsTable({ holdings = sampleHoldings }) {
                   <b>{h.name}</b>
                   <span className="tag">{h.type}</span>
                 </td>
-                <td>{h.qty.toLocaleString('en-IN', { maximumFractionDigits: 3 })}</td>
+                <td>{h.qty.toLocaleString(numberLocale, { maximumFractionDigits: 3 })}</td>
                 <td>{formatPrice(h.avgPrice)}</td>
                 <td>{formatPrice(h.currPrice)}</td>
                 <td>

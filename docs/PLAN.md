@@ -4,7 +4,7 @@
 >
 > **How to use this file:** work top to bottom. One task = one branch (or one commit group) = one pull request. Tick the box only after every "Done when" line is true and CI is green. Never skip ahead, because later steps depend on earlier ones.
 
-**NEXT TASK:** `2.2` (update this line after every merged task)
+**NEXT TASK:** `2.3` (update this line after every merged task)
 
 Legend: `[x]` done, `[ ]` to do, `[~]` partly done. IDs like `3.4` are used in branch names and commit messages (`feat(3.4): add transactions api`).
 
@@ -178,7 +178,7 @@ Each task is its own commit. Add a test where it is practical.
   - `percent.js`: `formatPercent`, `safeDivide`, `clamp`.
   - `date.js`: ISO helpers (`toISODate`, `parseISODate`, `addDays`, `addMonths`, `startOfMonth`, `endOfMonth`, `daysBetween`, `isSameMonth`, `formatDate`).
   - `id.js`: `newId()` using `crypto.randomUUID()`.
-- [ ] **2.2 Providers** in `src/context/` with hooks in `src/hooks/`.
+- [x] **2.2 Providers** in `src/context/` with hooks in `src/hooks/`.
   - `ToastProvider` and `useToast()`: `toast({ message, type, action: { label, onClick }, duration })`; stack, auto-dismiss, pause on hover, `aria-live="polite"`, Undo support.
   - `SettingsProvider` and `useSettings()`: currency (`INR` default), number grouping (`indian` or `international`), week start, financial year start; persists through the data layer (Step 3).
   - Remove the `currency` prop from pages and components; use `useSettings()` and `formatMoney`.

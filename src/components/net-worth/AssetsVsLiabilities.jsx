@@ -1,8 +1,6 @@
-export default function AssetsVsLiabilities({
-  currency = '₹',
-  assets = 105820,
-  liabilities = 21200,
-}) {
+import { useSettings } from '../../hooks/useSettings.js'
+export default function AssetsVsLiabilities({ assets = 105820, liabilities = 21200 }) {
+  const { currencySymbol: currency } = useSettings()
   const assetsPercentage = (assets / (assets + liabilities)) * 100
   const liabilitiesPercentage = (liabilities / (assets + liabilities)) * 100
   const ratio = assets / liabilities
@@ -10,7 +8,10 @@ export default function AssetsVsLiabilities({
   return (
     <div className="assets-vs-liabilities">
       <h3>Assets vs Liabilities</h3>
-      <div className="subtitle">You own ₹{Math.round(ratio).toFixed(0)} for every ₹1 you owe.</div>
+      <div className="subtitle">
+        You own {currency}
+        {Math.round(ratio).toFixed(0)} for every {currency}1 you owe.
+      </div>
 
       <div className="vs-bar">
         <div style={{ width: `${assetsPercentage}%`, background: 'var(--success)' }}>

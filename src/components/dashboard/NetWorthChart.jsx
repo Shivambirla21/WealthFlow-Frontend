@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts'
+import { useSettings } from '../../hooks/useSettings.js'
 
 const timeRanges = [
   { id: '1M', label: '1M' },
@@ -27,7 +28,8 @@ const generateNetWorthData = () => {
   return data
 }
 
-export default function NetWorthChart({ currency = '₹' }) {
+export default function NetWorthChart() {
+  const { currencySymbol: currency } = useSettings()
   const [selectedRange, setSelectedRange] = useState('1Y')
   const data = generateNetWorthData()
 

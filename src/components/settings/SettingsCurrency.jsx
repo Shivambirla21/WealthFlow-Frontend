@@ -1,5 +1,5 @@
 /* eslint-disable jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events -- a11y triage deferred to Step 7; modals rebuilt with ui/ primitives in Step 6 */
-import { useState } from 'react'
+import { useSettings } from '../../hooks/useSettings.js'
 
 const OptionButtons = ({ options, selected, onSelect }) => (
   <div className="options">
@@ -12,16 +12,18 @@ const OptionButtons = ({ options, selected, onSelect }) => (
   </div>
 )
 
-export default function SettingsCurrency() {
-  const [selectedCurrency, setSelectedCurrency] = useState(0)
-  const [numberFormat, setNumberFormat] = useState('indian')
+const CURRENCIES = [
+  { symbol: '₹', code: 'INR' },
+  { symbol: '$', code: 'USD' },
+  { symbol: '€', code: 'EUR' },
+  { symbol: '£', code: 'GBP' },
+]
 
-  const currencies = [
-    { symbol: '₹', code: 'INR' },
-    { symbol: '$', code: 'USD' },
-    { symbol: '€', code: 'EUR' },
-    { symbol: '£', code: 'GBP' },
-  ]
+export default function SettingsCurrency() {
+  const { currency, grouping, currencySymbol, numberLocale, updateSettings } = useSettings()
+  const numberFormat = grouping === 'indian' ? 'indian' : 'international'
+
+  const selectCurrency = (code) => updateSettings({ currency: code })
 
   return (
     <div className="settings-card">
@@ -29,11 +31,11 @@ export default function SettingsCurrency() {
       <div className="subtitle">Choose how amounts are shown across WealthFlow.</div>
 
       <div className="currency-grid">
-        {currencies.map((c, i) => (
+        {CURRENCIES.map((c) => (
           <div
-            key={i}
-            className={selectedCurrency === i ? 'on' : ''}
-            onClick={() => setSelectedCurrency(i)}
+            key={c.code}
+            className={currency === c.code ? 'on' : ''}
+            onClick={() => selectCurrency(c.code)}
           >
             <b>{c.symbol}</b>
             <span>{c.code}</span>
@@ -52,7 +54,7 @@ export default function SettingsCurrency() {
             ['International', '1,284,000'],
           ]}
           selected={numberFormat === 'indian' ? 0 : 1}
-          onSelect={(i) => setNumberFormat(i === 0 ? 'indian' : 'international')}
+          onSelect={(i) => updateSettings({ grouping: i === 0 ? 'indian' : 'international' })}
         />
       </div>
 
@@ -60,8 +62,8 @@ export default function SettingsCurrency() {
         <div>
           <div className="subtitle">Example</div>
           <b>
-            {currencies[selectedCurrency].symbol}
-            {numberFormat === 'indian' ? '12,84,000' : '1,284,000'}
+            {currencySymbol}
+            {(1284000).toLocaleString(numberLocale)}
           </b>
         </div>
         <span className="subtitle">Portfolio value</span>

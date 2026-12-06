@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import { now } from '../../utils/clock.js'
 import { goalColors, goalIcons } from '../../data/sample/goals.js'
+import { useSettings } from '../../hooks/useSettings.js'
 
 const initialForm = () => ({
   name: '',
@@ -17,6 +18,7 @@ function formatTargetDate(months) {
 }
 
 export default function GoalModal({ isOpen = false, onClose = () => {}, onSave = () => {} }) {
+  const { currencySymbol } = useSettings()
   const [form, setForm] = useState(initialForm)
   const [errors, setErrors] = useState({})
 
@@ -110,7 +112,7 @@ export default function GoalModal({ isOpen = false, onClose = () => {}, onSave =
 
         <div className="form-grid">
           <div>
-            <label htmlFor="goal-target">Target amount (₹)</label>
+            <label htmlFor="goal-target">Target amount ({currencySymbol})</label>
             <input
               id="goal-target"
               type="number"
@@ -131,7 +133,7 @@ export default function GoalModal({ isOpen = false, onClose = () => {}, onSave =
             )}
           </div>
           <div>
-            <label htmlFor="goal-monthly">Monthly contribution (₹)</label>
+            <label htmlFor="goal-monthly">Monthly contribution ({currencySymbol})</label>
             <input
               id="goal-monthly"
               type="number"

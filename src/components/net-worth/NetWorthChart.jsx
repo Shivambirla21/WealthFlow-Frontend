@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { now } from '../../utils/clock.js'
+import { useSettings } from '../../hooks/useSettings.js'
 
 const monthNames = [
   'Jan',
@@ -16,7 +17,8 @@ const monthNames = [
   'Dec',
 ]
 
-export default function NetWorthChart({ currency = '₹' }) {
+export default function NetWorthChart() {
+  const { currencySymbol: currency } = useSettings()
   const [range] = useState('1Y')
   const [scope] = useState('n')
   const [hoverPoint, setHoverPoint] = useState(null)

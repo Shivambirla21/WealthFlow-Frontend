@@ -1,4 +1,5 @@
 import { now } from '../../utils/clock.js'
+import { useSettings } from '../../hooks/useSettings.js'
 
 const monthNames = [
   'Jan',
@@ -16,6 +17,7 @@ const monthNames = [
 ]
 
 export default function DebtAnalytics() {
+  const { currencySymbol, numberLocale } = useSettings()
   const current = now()
   const months = Array.from({ length: 6 }, (_, i) => {
     const d = new Date(current.getFullYear(), current.getMonth() - 5 + i, 1)
@@ -25,7 +27,7 @@ export default function DebtAnalytics() {
   const interest = [17400, 17200, 17000, 16900, 16800, 16600]
   const principal = payments.map((p, i) => p - interest[i])
 
-  const formatK = (v) => '₹' + (v / 1000).toFixed(1) + 'k'
+  const formatK = (v) => currencySymbol + (v / 1000).toFixed(1) + 'k'
 
   // Debt balance over time chart
   const N = 13
@@ -42,7 +44,7 @@ export default function DebtAnalytics() {
   const mn1 = 2000000
   const X1 = (i) => 20 + (i * (W1 - 40)) / (N - 1)
   const Y1 = (a) => H1 - 30 - ((H1 - 50) * (a - mn1)) / (mx1 - mn1)
-  const formatValue = (v) => '₹' + Math.round(v).toLocaleString('en-IN')
+  const formatValue = (v) => currencySymbol + Math.round(v).toLocaleString(numberLocale)
 
   const balancePath = balanceData.map((a, i) => `${i === 0 ? 'M' : 'L'}${X1(i)} ${Y1(a)}`).join(' ')
 

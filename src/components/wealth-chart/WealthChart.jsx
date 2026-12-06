@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { formatCandleDate, formatFullDate, formatINR, getMovingAverage } from './chartData.js'
+import { useSettings } from '../../hooks/useSettings.js'
 
 const CHART = {
   width: 900,
@@ -13,6 +14,7 @@ const CHART = {
 }
 
 export default function WealthChart({ candles, timeframe, chartType, showAverage, showEvents }) {
+  const { currencySymbol, numberLocale } = useSettings()
   const [activeIndex, setActiveIndex] = useState(null)
   const { min, max, x, y, candleWidth, averagePath, linePath, areaPath } = useMemo(() => {
     const high = Math.max(...candles.map((item) => item.high))
@@ -93,7 +95,8 @@ export default function WealthChart({ candles, timeframe, chartType, showAverage
                 fill="var(--text-muted)"
                 fontSize="11"
               >
-                ₹{formatINR(value)}
+                {currencySymbol}
+                {formatINR(value, 0, numberLocale)}
               </text>
             </g>
           )
@@ -162,7 +165,11 @@ export default function WealthChart({ candles, timeframe, chartType, showAverage
                 : day === 5
                   ? { symbol: '◆', label: 'Rent & EMI paid', color: 'var(--primary-muted)' }
                   : index === candles.length - 14
-                    ? { symbol: '●', label: 'Large purchase ₹10,400', color: 'var(--danger)' }
+                    ? {
+                        symbol: '●',
+                        label: 'Large purchase ' + currencySymbol + '10,400',
+                        color: 'var(--danger)',
+                      }
                     : null
             return event ? (
               <g key={event.label + index}>
@@ -206,7 +213,8 @@ export default function WealthChart({ candles, timeframe, chartType, showAverage
           fontSize="11"
           fontWeight="700"
         >
-          ₹{formatINR(last.close)}
+          {currencySymbol}
+          {formatINR(last.close, 0, numberLocale)}
         </text>
 
         {candles.map((candle, index) => (
@@ -269,19 +277,31 @@ export default function WealthChart({ candles, timeframe, chartType, showAverage
           <span>{formatFullDate(active.date, timeframe)}</span>
           <div>
             <span>Open</span>
-            <b>₹{formatINR(active.open)}</b>
+            <b>
+              {currencySymbol}
+              {formatINR(active.open, 0, numberLocale)}
+            </b>
           </div>
           <div>
             <span>High</span>
-            <b>₹{formatINR(active.high)}</b>
+            <b>
+              {currencySymbol}
+              {formatINR(active.high, 0, numberLocale)}
+            </b>
           </div>
           <div>
             <span>Low</span>
-            <b>₹{formatINR(active.low)}</b>
+            <b>
+              {currencySymbol}
+              {formatINR(active.low, 0, numberLocale)}
+            </b>
           </div>
           <div>
             <span>Close</span>
-            <b>₹{formatINR(active.close)}</b>
+            <b>
+              {currencySymbol}
+              {formatINR(active.close, 0, numberLocale)}
+            </b>
           </div>
           <div>
             <span>Change</span>

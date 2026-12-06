@@ -6,9 +6,11 @@ import GoalsDetail from '../components/goals/GoalsDetail'
 import GoalModal from '../components/goals/GoalModal.jsx'
 import { sampleGoals } from '../data/sample/goals.js'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle.js'
+import { useSettings } from '../hooks/useSettings.js'
 
 export default function GoalsPage() {
   useDocumentTitle('Goals')
+  const { format } = useSettings()
   const [goals, setGoals] = useState(sampleGoals)
   const [selectedGoal, setSelectedGoal] = useState(null)
   const [showToast, setShowToast] = useState(false)
@@ -55,7 +57,7 @@ export default function GoalsPage() {
 
       {showToast && (
         <div className="toast show">
-          ✓ ₹{(selectedGoal?.monthly || 0).toLocaleString()} added to {selectedGoal?.name}
+          ✓ {format(selectedGoal?.monthly || 0)} added to {selectedGoal?.name}
         </div>
       )}
 

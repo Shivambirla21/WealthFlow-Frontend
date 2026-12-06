@@ -1,6 +1,7 @@
-const money = (value) => '₹' + Math.round(value).toLocaleString('en-IN')
+import { useSettings } from '../../hooks/useSettings.js'
 
 export default function CategoryBreakdown({ items, categories }) {
+  const { format: money } = useSettings()
   const totals = categories.map((category, index) =>
     items
       .filter((item) => item.categoryIndex === index)

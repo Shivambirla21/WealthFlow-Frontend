@@ -2,8 +2,10 @@
 import { useState } from 'react'
 
 import { sampleGoals } from '../../data/sample/goals.js'
+import { useSettings } from '../../hooks/useSettings.js'
 
-export default function GoalsGrid({ currency = '₹', onSelectGoal, goals = sampleGoals }) {
+export default function GoalsGrid({ onSelectGoal, goals = sampleGoals }) {
+  const { currencySymbol: currency } = useSettings()
   const [selectedId, setSelectedId] = useState(null)
 
   const getGoalStatus = (current, target) => {

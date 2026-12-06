@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSettings } from '../../hooks/useSettings.js'
 
 const data = {
   m: {
@@ -18,7 +19,8 @@ const data = {
   },
 }
 
-export default function IncomeVsExpenses({ currency = '₹' }) {
+export default function IncomeVsExpenses() {
+  const { currencySymbol: currency } = useSettings()
   const [period, setPeriod] = useState('m')
 
   const currentData = data[period]

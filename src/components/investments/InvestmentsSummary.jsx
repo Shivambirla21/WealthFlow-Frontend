@@ -1,20 +1,23 @@
+import { useSettings } from '../../hooks/useSettings.js'
+
 export default function InvestmentsSummary() {
+  const { currencySymbol } = useSettings()
   return (
     <div className="investments-summary">
       <div className="summary-card large">
         <div className="label">Portfolio value</div>
-        <div className="value">₹12,84,000</div>
+        <div className="value">{currencySymbol}12,84,000</div>
         <span className="change up">↑ +16.7% all time</span>
       </div>
       <div className="summary-card">
         <div className="label">Today's change</div>
-        <div className="value positive">+₹8,240</div>
+        <div className="value positive">+{currencySymbol}8,240</div>
         <span className="change up">↑ +0.65%</span>
       </div>
       <div className="summary-card">
         <div className="label">Total return</div>
-        <div className="value positive">+₹1,84,000</div>
-        <span className="label">on ₹11,00,000 invested</span>
+        <div className="value positive">+{currencySymbol}1,84,000</div>
+        <span className="label">on {currencySymbol}11,00,000 invested</span>
       </div>
       <div className="summary-card">
         <div className="label">Return %</div>

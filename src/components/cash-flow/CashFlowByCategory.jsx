@@ -1,3 +1,4 @@
+import { useSettings } from '../../hooks/useSettings.js'
 const categories = [
   { name: 'Housing', amount: 18000, color: '#635BFF' },
   { name: 'Food', amount: 9400, color: '#14B8A6' },
@@ -9,7 +10,8 @@ const categories = [
   { name: 'Health', amount: 3100, color: '#34D399' },
 ]
 
-export default function CashFlowByCategory({ currency = '₹', totalExpenses = 58580 }) {
+export default function CashFlowByCategory({ totalExpenses = 58580 }) {
+  const { currencySymbol: currency } = useSettings()
   const maxAmount = Math.max(...categories.map((c) => c.amount))
 
   const formatCurrency = (value) => {

@@ -1,7 +1,9 @@
 /* eslint-disable jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events, jsx-a11y/label-has-associated-control -- a11y triage deferred to Step 7; modals rebuilt with ui/ primitives in Step 6 */
 import { useState, useEffect } from 'react'
+import { useSettings } from '../../hooks/useSettings.js'
 
 export default function AssetModal({ isOpen, onClose, onSave, categories, editAsset }) {
+  const { currencySymbol } = useSettings()
   const [name, setName] = useState('')
   const [categoryIndex, setCategoryIndex] = useState(0)
   const [value, setValue] = useState('')
@@ -74,7 +76,7 @@ export default function AssetModal({ isOpen, onClose, onSave, categories, editAs
         </div>
         <div className="form-row">
           <div>
-            <label>Current value (₹)</label>
+            <label>Current value ({currencySymbol})</label>
             <input
               type="text"
               className="input"
@@ -85,7 +87,7 @@ export default function AssetModal({ isOpen, onClose, onSave, categories, editAs
             />
           </div>
           <div>
-            <label>Purchase value (₹)</label>
+            <label>Purchase value ({currencySymbol})</label>
             <input
               type="text"
               className="input"

@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { now } from '../../utils/clock.js'
+import { useSettings } from '../../hooks/useSettings.js'
 
 export default function PortfolioPerformance() {
+  const { currencySymbol, numberLocale } = useSettings()
   const [range, setRange] = useState('1Y')
   const [hoverIndex, setHoverIndex] = useState(null)
 
@@ -69,7 +71,7 @@ export default function PortfolioPerformance() {
   const X = (i) => (i * W) / (n - 1)
   const Y = (v) => H - pb - ((H - pb - pt) * (v - mn)) / (mx - mn)
 
-  const formatValue = (v) => '₹' + Math.round(v).toLocaleString('en-IN')
+  const formatValue = (v) => currencySymbol + Math.round(v).toLocaleString(numberLocale)
 
   const handleMouseMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect()

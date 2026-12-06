@@ -1,4 +1,6 @@
-export default function StatCards({ currency = '₹' }) {
+import { useSettings } from '../../hooks/useSettings.js'
+export default function StatCards() {
+  const { currencySymbol: currency } = useSettings()
   const stats = [
     {
       label: 'Net Worth',

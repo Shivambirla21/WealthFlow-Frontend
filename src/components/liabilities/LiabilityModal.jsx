@@ -1,11 +1,13 @@
 /* eslint-disable jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events, jsx-a11y/label-has-associated-control -- a11y triage deferred to Step 7; modals rebuilt with ui/ primitives in Step 6 */
 import { useState } from 'react'
+import { useSettings } from '../../hooks/useSettings.js'
 
 export default function LiabilityModal({ isOpen, onClose, onSave, categories, editLiability }) {
+  const { currencySymbol, numberLocale } = useSettings()
   const [name, setName] = useState(editLiability?.name || '')
   const [categoryIndex, setCategoryIndex] = useState(editLiability?.categoryIndex ?? 0)
   const [outstanding, setOutstanding] = useState(
-    editLiability ? editLiability.outstanding.toLocaleString('en-IN') : '',
+    editLiability ? editLiability.outstanding.toLocaleString(numberLocale) : '',
   )
   const [originalAmount, setOriginalAmount] = useState(
     editLiability
@@ -14,7 +16,7 @@ export default function LiabilityModal({ isOpen, onClose, onSave, categories, ed
   )
   const [rate, setRate] = useState(editLiability ? editLiability.rate.toString() : '')
   const [minPayment, setMinPayment] = useState(
-    editLiability ? editLiability.minPayment.toLocaleString('en-IN') : '',
+    editLiability ? editLiability.minPayment.toLocaleString(numberLocale) : '',
   )
   const [dueDay, setDueDay] = useState(editLiability ? editLiability.dueDay.toString() : '')
 
@@ -36,7 +38,7 @@ export default function LiabilityModal({ isOpen, onClose, onSave, categories, ed
       dueDay: Math.min(31, Math.max(1, parseNumber(dueDay) || 1)),
       status:
         categoryIndex === 0
-          ? `Credit limit ₹${limitOrOriginal.toLocaleString('en-IN')}`
+          ? `Credit limit ${currencySymbol}${limitOrOriginal.toLocaleString(numberLocale)}`
           : 'Manual liability',
     })
     onClose()
@@ -75,7 +77,7 @@ export default function LiabilityModal({ isOpen, onClose, onSave, categories, ed
         </div>
         <div className="form-row">
           <div>
-            <label>Outstanding (₹)</label>
+            <label>Outstanding ({currencySymbol})</label>
             <input
               className="field"
               inputMode="numeric"
@@ -85,7 +87,11 @@ export default function LiabilityModal({ isOpen, onClose, onSave, categories, ed
             />
           </div>
           <div>
-            <label>{categoryIndex === 0 ? 'Credit limit (₹)' : 'Original amount (₹)'}</label>
+            <label>
+              {categoryIndex === 0
+                ? `Credit limit (${currencySymbol})`
+                : `Original amount (${currencySymbol})`}
+            </label>
             <input
               className="field"
               inputMode="numeric"
@@ -107,7 +113,7 @@ export default function LiabilityModal({ isOpen, onClose, onSave, categories, ed
             />
           </div>
           <div>
-            <label>Minimum payment (₹)</label>
+            <label>Minimum payment ({currencySymbol})</label>
             <input
               className="field"
               inputMode="numeric"

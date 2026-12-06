@@ -1,10 +1,12 @@
 /* eslint-disable jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events -- overlay click-to-close and missing focus trap/Esc handling are deferred to the Modal primitive in Step 6 */
 import { useEffect, useState } from 'react'
 import { budgetCategories } from '../../data/sample/budgets.js'
+import { useSettings } from '../../hooks/useSettings.js'
 
 const initialForm = () => ({ categoryId: '', amount: '' })
 
 export default function BudgetModal({ isOpen = false, onClose = () => {}, onSave = () => {} }) {
+  const { currencySymbol } = useSettings()
   const [form, setForm] = useState(initialForm)
   const [errors, setErrors] = useState({})
 
@@ -82,7 +84,7 @@ export default function BudgetModal({ isOpen = false, onClose = () => {}, onSave
         </div>
 
         <div>
-          <label htmlFor="budget-amount">Monthly budget (₹)</label>
+          <label htmlFor="budget-amount">Monthly budget ({currencySymbol})</label>
           <input
             id="budget-amount"
             type="number"

@@ -1,6 +1,8 @@
 import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom'
 import AuthProvider from '../context/AuthContext.jsx'
+import SettingsProvider from '../context/SettingsContext.jsx'
 import ThemeProvider from '../context/ThemeContext.jsx'
+import ToastProvider from '../context/ToastContext.jsx'
 import { useAuth } from '../hooks/useAuth.js'
 import LandingPage from '../pages/LandingPage.jsx'
 import LoginPage from '../pages/LoginPage.jsx'
@@ -61,40 +63,44 @@ function AppLayout() {
 export default function App() {
   return (
     <ThemeProvider>
-      <AuthProvider>
-        <BrowserRouter>
-          <Routes>
-            <Route element={<GuestOnly />}>
-              <Route path="/" element={<LandingPage />} />
-              <Route path="/login" element={<LoginPage mode="login" />} />
-              <Route path="/signup" element={<LoginPage mode="signup" />} />
-            </Route>
+      <SettingsProvider>
+        <ToastProvider>
+          <AuthProvider>
+            <BrowserRouter>
+              <Routes>
+                <Route element={<GuestOnly />}>
+                  <Route path="/" element={<LandingPage />} />
+                  <Route path="/login" element={<LoginPage mode="login" />} />
+                  <Route path="/signup" element={<LoginPage mode="signup" />} />
+                </Route>
 
-            <Route element={<RequireAuth />}>
-              <Route element={<AppLayout />}>
-                <Route path="/dashboard" element={<DashboardPage />} />
-                <Route path="/speedometer" element={<SpeedometerPage />} />
-                <Route path="/wealth-chart" element={<WealthChartPage />} />
-                <Route path="/transactions" element={<TransactionsPage />} />
-                <Route path="/budgets" element={<BudgetsPage />} />
-                <Route path="/cash-flow" element={<CashFlowPage />} />
-                <Route path="/goals" element={<GoalsPage />} />
-                <Route path="/net-worth" element={<NetWorthPage />} />
-                <Route path="/investments" element={<InvestmentsPage />} />
-                <Route path="/assets" element={<AssetsPage />} />
-                <Route path="/liabilities" element={<LiabilitiesPage />} />
-                <Route path="/recurring" element={<RecurringPage />} />
-                <Route path="/reports" element={<ReportsPage />} />
-                <Route path="/insights" element={<InsightsPage />} />
-                <Route path="/help" element={<SectionPage title="Help" />} />
-                <Route path="/settings" element={<SettingsPage />} />
-              </Route>
-            </Route>
+                <Route element={<RequireAuth />}>
+                  <Route element={<AppLayout />}>
+                    <Route path="/dashboard" element={<DashboardPage />} />
+                    <Route path="/speedometer" element={<SpeedometerPage />} />
+                    <Route path="/wealth-chart" element={<WealthChartPage />} />
+                    <Route path="/transactions" element={<TransactionsPage />} />
+                    <Route path="/budgets" element={<BudgetsPage />} />
+                    <Route path="/cash-flow" element={<CashFlowPage />} />
+                    <Route path="/goals" element={<GoalsPage />} />
+                    <Route path="/net-worth" element={<NetWorthPage />} />
+                    <Route path="/investments" element={<InvestmentsPage />} />
+                    <Route path="/assets" element={<AssetsPage />} />
+                    <Route path="/liabilities" element={<LiabilitiesPage />} />
+                    <Route path="/recurring" element={<RecurringPage />} />
+                    <Route path="/reports" element={<ReportsPage />} />
+                    <Route path="/insights" element={<InsightsPage />} />
+                    <Route path="/help" element={<SectionPage title="Help" />} />
+                    <Route path="/settings" element={<SettingsPage />} />
+                  </Route>
+                </Route>
 
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </BrowserRouter>
-      </AuthProvider>
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Routes>
+            </BrowserRouter>
+          </AuthProvider>
+        </ToastProvider>
+      </SettingsProvider>
     </ThemeProvider>
   )
 }

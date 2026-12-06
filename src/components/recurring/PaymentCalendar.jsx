@@ -1,6 +1,8 @@
 import { now } from '../../utils/clock.js'
+import { useSettings } from '../../hooks/useSettings.js'
 
 export default function PaymentCalendar({ items, month, year }) {
+  const { currencySymbol } = useSettings()
   const current = now()
   const calMonth = month ?? current.getMonth() + 1
   const calYear = year ?? current.getFullYear()
@@ -27,7 +29,7 @@ export default function PaymentCalendar({ items, month, year }) {
             <div
               key={day}
               className={`calendar-day ${isToday(day) ? 'today' : ''} ${due.length ? 'has-payment' : ''}`}
-              title={due.map((item) => item.name + ' ₹' + item.amount).join(', ')}
+              title={due.map((item) => item.name + ' ' + currencySymbol + item.amount).join(', ')}
             >
               {day}
               <div>
