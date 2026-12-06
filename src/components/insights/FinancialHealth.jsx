@@ -5,31 +5,41 @@ const metrics = [
   { label: 'Emergency fund', value: 72, color: '#60A5FA' },
   { label: 'Investments', value: 88, color: '#A78BFA' },
   { label: 'Goals', value: 74, color: '#34D399' },
-];
+]
 
 export default function FinancialHealth() {
   return (
     <section className="insights-panel health-panel">
-      <div className="insights-panel-heading"><h2>Financial health</h2><span>Updated today</span></div>
+      <div className="insights-panel-heading">
+        <h2>Financial health</h2>
+        <span>Updated today</span>
+      </div>
       <div className="health-content">
         <div className="health-ring" role="img" aria-label="Financial health score 78 out of 100">
           <svg viewBox="0 0 120 120" aria-hidden="true">
             <circle cx="60" cy="60" r="48" className="ring-track" />
             <circle cx="60" cy="60" r="48" className="ring-progress" />
           </svg>
-          <div><strong>78</strong><span>out of 100</span></div>
+          <div>
+            <strong>78</strong>
+            <span>out of 100</span>
+          </div>
         </div>
         <div className="health-metrics">
           {metrics.map((metric) => (
             <div className="health-metric" key={metric.label}>
               <span>{metric.label}</span>
-              <div className="health-track"><i style={{ width: metric.value + '%', background: metric.color }} /></div>
+              <div className="health-track">
+                <i style={{ width: metric.value + '%', background: metric.color }} />
+              </div>
               <b>{metric.value}</b>
             </div>
           ))}
         </div>
       </div>
-      <div className="health-note">Your savings rate is strong, but your emergency fund is below your target.</div>
+      <div className="health-note">
+        Your savings rate is strong, but your emergency fund is below your target.
+      </div>
       <style>{`
         .health-content{display:flex;align-items:center;gap:28px;margin-top:16px}
         .health-ring{width:148px;height:148px;position:relative;flex:none;display:grid;place-items:center}
@@ -50,5 +60,5 @@ export default function FinancialHealth() {
         @media(max-width:560px){.health-content{gap:16px}.health-ring{width:112px;height:112px}.health-ring strong{font-size:30px}.health-metric>span{width:82px}}
       `}</style>
     </section>
-  );
+  )
 }

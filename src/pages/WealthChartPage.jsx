@@ -1,82 +1,89 @@
-import { useEffect, useMemo, useState } from 'react';
-import { useAuth } from '../context/AuthContext.jsx';
-import GlobalHeader from '../components/layout/GlobalHeader.jsx';
-import WealthChart from '../components/wealth-chart/WealthChart.jsx';
-import { WealthCandleStats, WealthMarketSnapshot, WealthPatterns } from '../components/wealth-chart/WealthChartInsights.jsx';
-import { createWealthSeries, formatINR, getTimeframeLabel } from '../components/wealth-chart/chartData.js';
+import { useEffect, useMemo, useState } from 'react'
+import GlobalHeader from '../components/layout/GlobalHeader.jsx'
+import WealthChart from '../components/wealth-chart/WealthChart.jsx'
+import {
+  WealthCandleStats,
+  WealthMarketSnapshot,
+  WealthPatterns,
+} from '../components/wealth-chart/WealthChartInsights.jsx'
+import {
+  createWealthSeries,
+  formatINR,
+  getTimeframeLabel,
+} from '../components/wealth-chart/chartData.js'
 
-const TIMEFRAMES = ['1m', '5m', '1H', '1D', '1M', '1Y'];
+const TIMEFRAMES = ['1m', '5m', '1H', '1D', '1M', '1Y']
 const SERIES = [
   { id: 'n', label: 'Net worth' },
   { id: 'a', label: 'Assets' },
   { id: 'l', label: 'Liabilities' },
-];
+]
 const CHART_TYPES = [
   { id: 'candles', label: '▮ Candles' },
   { id: 'line', label: '∿ Line' },
   { id: 'area', label: '◢ Area' },
-];
+]
 
 export default function WealthChartPage() {
-  const { toggleTheme } = useAuth();
-  const [timeframe, setTimeframe] = useState('1D');
-  const [series, setSeries] = useState('n');
-  const [chartType, setChartType] = useState('candles');
-  const [showAverage, setShowAverage] = useState(false);
-  const [showEvents, setShowEvents] = useState(true);
-  const [paused, setPaused] = useState(false);
-  const [refresh, setRefresh] = useState(0);
-  const [error, setError] = useState(null);
-
-  const handleThemeToggle = () => {
-    const html = document.documentElement;
-    html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
-  };
+  const [timeframe, setTimeframe] = useState('1D')
+  const [series, setSeries] = useState('n')
+  const [chartType, setChartType] = useState('candles')
+  const [showAverage, setShowAverage] = useState(false)
+  const [showEvents, setShowEvents] = useState(true)
+  const [paused, setPaused] = useState(false)
+  const [refresh, setRefresh] = useState(0)
+  const [error] = useState(null)
 
   const baseCandles = useMemo(() => {
     try {
-      console.log('Creating wealth series for:', timeframe, series);
-      const result = createWealthSeries(timeframe, series);
-      console.log('Wealth series created:', result.length, 'candles');
-      return result;
+      console.log('Creating wealth series for:', timeframe, series)
+      const result = createWealthSeries(timeframe, series)
+      console.log('Wealth series created:', result.length, 'candles')
+      return result
     } catch (e) {
-      console.error('Error creating wealth series:', e);
-      setError(e.message);
-      return [];
+      console.error('Error creating wealth series:', e)
+      return []
     }
-  }, [timeframe, series]);
+  }, [timeframe, series])
   const candles = useMemo(() => {
-    if (!baseCandles || baseCandles.length === 0) return [];
+    if (!baseCandles || baseCandles.length === 0) return []
     try {
-      const nextCandles = baseCandles.map((candle) => ({ ...candle }));
-      const latest = nextCandles[nextCandles.length - 1];
-      const baseClose = latest.close;
-      latest.close = baseClose * (1 + refresh * 0.000005);
-      latest.high = Math.max(latest.high, latest.close);
-      latest.low = Math.min(latest.low, latest.close);
-      return nextCandles;
+      const nextCandles = baseCandles.map((candle) => ({ ...candle }))
+      const latest = nextCandles[nextCandles.length - 1]
+      const baseClose = latest.close
+      latest.close = baseClose * (1 + refresh * 0.000005)
+      latest.high = Math.max(latest.high, latest.close)
+      latest.low = Math.min(latest.low, latest.close)
+      return nextCandles
     } catch (e) {
-      console.error('Error processing candles:', e);
-      setError(e.message);
-      return [];
+      console.error('Error processing candles:', e)
+      return []
     }
-  }, [baseCandles, refresh]);
-  const current = candles[candles.length - 1];
-  const first = candles[0];
-  const rangeChange = current && first ? ((current.close - first.open) / first.open) * 100 : 0;
-  const amountChange = current && first ? current.close - first.open : 0;
-  const seriesLabel = SERIES.find((item) => item.id === series)?.label || 'Net worth';
+  }, [baseCandles, refresh])
+  const current = candles[candles.length - 1]
+  const first = candles[0]
+  const rangeChange = current && first ? ((current.close - first.open) / first.open) * 100 : 0
+  const amountChange = current && first ? current.close - first.open : 0
+  const seriesLabel = SERIES.find((item) => item.id === series)?.label || 'Net worth'
 
   useEffect(() => {
-    if (paused) return undefined;
-    const timer = window.setInterval(() => setRefresh((value) => value + 1), 1000);
-    return () => window.clearInterval(timer);
-  }, [paused, timeframe, series]);
+    if (paused) return undefined
+    const timer = window.setInterval(() => setRefresh((value) => value + 1), 1000)
+    return () => window.clearInterval(timer)
+  }, [paused, timeframe, series])
 
   return (
     <main className="wealth-chart-page">
       {error && (
-        <div style={{ padding: '20px', background: 'var(--danger)', color: 'white', borderRadius: '10px', marginBottom: '20px' }}>
+        <div
+          style={{
+            padding: '20px',
+            background: 'var(--danger)',
+            color: 'white',
+            borderRadius: '10px',
+            marginBottom: '20px',
+          }}
+        >
           Error: {error}
         </div>
       )}
@@ -85,9 +92,12 @@ export default function WealthChartPage() {
         subtitle="Your net worth as market candles. Spot the patterns in your money."
         showSearch={false}
         showAddButton={false}
-        onThemeToggle={handleThemeToggle}
         additionalActions={
-          <button className={`wealth-control-button${paused ? ' is-active' : ''}`} type="button" onClick={() => setPaused((value) => !value)}>
+          <button
+            className={`wealth-control-button${paused ? ' is-active' : ''}`}
+            type="button"
+            onClick={() => setPaused((value) => !value)}
+          >
             {paused ? '▶ Resume live' : '❚❚ Pause live'}
           </button>
         }
@@ -106,9 +116,15 @@ export default function WealthChartPage() {
                   <span>·</span>
                   <span>{getTimeframeLabel(timeframe)} candles</span>
                 </div>
-                <div className="wealth-current-value">₹{current ? formatINR(current.close, 2) : 'Loading...'}</div>
-                <div className={`wealth-range-change ${rangeChange >= 0 ? 'is-positive' : 'is-negative'}`}>
-                  {current ? `${rangeChange >= 0 ? '▲ +' : '▼ −'}₹{formatINR(amountChange)} (${Math.abs(rangeChange).toFixed(2)}%)` : 'Loading...'}
+                <div className="wealth-current-value">
+                  ₹{current ? formatINR(current.close, 2) : 'Loading...'}
+                </div>
+                <div
+                  className={`wealth-range-change ${rangeChange >= 0 ? 'is-positive' : 'is-negative'}`}
+                >
+                  {current
+                    ? `${rangeChange >= 0 ? '▲ +' : '▼ −'}₹${formatINR(amountChange)} (${Math.abs(rangeChange).toFixed(2)}%)`
+                    : 'Loading...'}
                   <span> this range</span>
                 </div>
               </div>
@@ -116,12 +132,26 @@ export default function WealthChartPage() {
               <div className="wealth-chart-selectors">
                 <div className="wealth-segmented-control" aria-label="Chart timeframe">
                   {TIMEFRAMES.map((item) => (
-                    <button key={item} type="button" className={timeframe === item ? 'is-selected' : ''} onClick={() => setTimeframe(item)}>{item}</button>
+                    <button
+                      key={item}
+                      type="button"
+                      className={timeframe === item ? 'is-selected' : ''}
+                      onClick={() => setTimeframe(item)}
+                    >
+                      {item}
+                    </button>
                   ))}
                 </div>
                 <div className="wealth-segmented-control" aria-label="Wealth series">
                   {SERIES.map((item) => (
-                    <button key={item.id} type="button" className={series === item.id ? 'is-selected' : ''} onClick={() => setSeries(item.id)}>{item.label}</button>
+                    <button
+                      key={item.id}
+                      type="button"
+                      className={series === item.id ? 'is-selected' : ''}
+                      onClick={() => setSeries(item.id)}
+                    >
+                      {item.label}
+                    </button>
                   ))}
                 </div>
               </div>
@@ -130,11 +160,30 @@ export default function WealthChartPage() {
             <div className="wealth-chart-toolbar">
               <div className="wealth-segmented-control" aria-label="Chart style">
                 {CHART_TYPES.map((item) => (
-                  <button key={item.id} type="button" className={chartType === item.id ? 'is-selected' : ''} onClick={() => setChartType(item.id)}>{item.label}</button>
+                  <button
+                    key={item.id}
+                    type="button"
+                    className={chartType === item.id ? 'is-selected' : ''}
+                    onClick={() => setChartType(item.id)}
+                  >
+                    {item.label}
+                  </button>
                 ))}
               </div>
-              <button type="button" className={`wealth-control-button${showAverage ? ' is-active' : ''}`} onClick={() => setShowAverage((value) => !value)}>MA 7</button>
-              <button type="button" className={`wealth-control-button${showEvents ? ' is-active' : ''}`} onClick={() => setShowEvents((value) => !value)}>▲ Events</button>
+              <button
+                type="button"
+                className={`wealth-control-button${showAverage ? ' is-active' : ''}`}
+                onClick={() => setShowAverage((value) => !value)}
+              >
+                MA 7
+              </button>
+              <button
+                type="button"
+                className={`wealth-control-button${showEvents ? ' is-active' : ''}`}
+                onClick={() => setShowEvents((value) => !value)}
+              >
+                ▲ Events
+              </button>
               <span className="wealth-hover-values" aria-live="polite" />
             </div>
 
@@ -147,10 +196,27 @@ export default function WealthChartPage() {
             />
 
             <div className="wealth-chart-legend">
-              <span><i className="legend-up" />Up candle (grew)</span>
-              <span><i className="legend-down" />Down candle (fell)</span>
-              {showAverage && <span><i className="legend-average" />7-candle average</span>}
-              {showEvents && timeframe === '1D' && <><span className="legend-salary">▲ Salary</span><span className="legend-rent">◆ Rent &amp; EMI</span><span className="legend-purchase">● Large purchase</span></>}
+              <span>
+                <i className="legend-up" />
+                Up candle (grew)
+              </span>
+              <span>
+                <i className="legend-down" />
+                Down candle (fell)
+              </span>
+              {showAverage && (
+                <span>
+                  <i className="legend-average" />
+                  7-candle average
+                </span>
+              )}
+              {showEvents && timeframe === '1D' && (
+                <>
+                  <span className="legend-salary">▲ Salary</span>
+                  <span className="legend-rent">◆ Rent &amp; EMI</span>
+                  <span className="legend-purchase">● Large purchase</span>
+                </>
+              )}
               {['1M', '1Y'].includes(timeframe) && <span>Hollow = includes estimates</span>}
             </div>
           </div>
@@ -165,7 +231,8 @@ export default function WealthChartPage() {
 
       <p className="wealth-chart-disclaimer">
         Each candle shows where your net worth opened, peaked, dipped and closed in that period.
-        Illustrative data only. Hollow dashed candles include estimated values for property and vehicles.
+        Illustrative data only. Hollow dashed candles include estimated values for property and
+        vehicles.
       </p>
 
       <style>{`
@@ -584,5 +651,5 @@ export default function WealthChartPage() {
         }
       `}</style>
     </main>
-  );
+  )
 }

@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react'
 import {
   fetchCurrentUser,
   setAuthToken,
@@ -6,110 +6,99 @@ import {
   signInWithProvider,
   signOutUser,
   signUpWithEmail,
-} from '../api/auth.js';
-import { getConnectionErrorMessage } from '../utils/networkError.js';
-
-const AuthContext = createContext(null);
-const THEME_KEY = 'wf-dashboard-theme';
-
-function readStoredTheme() {
-  const stored = localStorage.getItem(THEME_KEY);
-  return stored === 'light' || stored === 'dark' ? stored : 'dark';
-}
+} from '../api/auth.js'
+import { getConnectionErrorMessage } from '../utils/networkError.js'
+import { getDemoUser } from '../data/sample/demoUsers.js'
+import { AuthContext } from './auth-context.js'
 
 function captureAuthTokenFromUrl() {
-  const params = new URLSearchParams(window.location.search);
-  const authToken = params.get('auth_token');
-  if (!authToken) return;
-  setAuthToken(authToken);
-  params.delete('auth_token');
-  const query = params.toString();
-  window.history.replaceState(null, '', `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`);
+  const params = new URLSearchParams(window.location.search)
+  const authToken = params.get('auth_token')
+  if (!authToken) return
+  setAuthToken(authToken)
+  params.delete('auth_token')
+  const query = params.toString()
+  window.history.replaceState(
+    null,
+    '',
+    `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`,
+  )
 }
 
-export function AuthProvider({ children }) {
-  const [ready, setReady] = useState(false);
-  const [currentUser, setCurrentUser] = useState(null);
-  const [theme, setTheme] = useState(readStoredTheme);
+export default function AuthProvider({ children }) {
+  const [ready, setReady] = useState(false)
+  const [currentUser, setCurrentUser] = useState(null)
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-  }, [theme]);
-
-  useEffect(() => {
-    captureAuthTokenFromUrl();
-    let cancelled = false;
+    captureAuthTokenFromUrl()
+    let cancelled = false
 
     fetchCurrentUser()
       .then((user) => {
-        if (!cancelled) setCurrentUser(user);
+        if (!cancelled) setCurrentUser(user)
       })
       .catch(() => {
-        if (!cancelled) setCurrentUser(null);
+        if (!cancelled) setCurrentUser(null)
       })
       .finally(() => {
-        if (!cancelled) setReady(true);
-      });
+        if (!cancelled) setReady(true)
+      })
 
     return () => {
-      cancelled = true;
-    };
-  }, []);
+      cancelled = true
+    }
+  }, [])
 
   const value = useMemo(() => {
-    const userName = currentUser?.name || currentUser?.email?.split('@')[0] || 'Shivam Birla';
+    const demoName = currentUser ? getDemoUser(currentUser.id)?.name : null
+    const profileName = currentUser?.name?.trim() || ''
+    const displayName = demoName || profileName
+    const userName = displayName || 'there'
+    const userInitials = displayName
+      ? displayName
+          .split(' ')
+          .map((word) => word[0])
+          .join('')
+          .toUpperCase()
+          .slice(0, 2)
+      : '?'
 
     const signIn = async (email, password) => {
       try {
-        const user = await signInWithEmail(email, password);
-        setCurrentUser(user);
-        return user;
+        const user = await signInWithEmail(email, password)
+        setCurrentUser(user)
+        return user
       } catch (error) {
-        throw new Error(getConnectionErrorMessage(error));
+        throw new Error(getConnectionErrorMessage(error))
       }
-    };
+    }
 
     const signUp = async (email, password, name) => {
       try {
-        const user = await signUpWithEmail(email, password, name);
-        setCurrentUser(user);
-        return user;
+        const user = await signUpWithEmail(email, password, name)
+        setCurrentUser(user)
+        return user
       } catch (error) {
-        throw new Error(getConnectionErrorMessage(error));
+        throw new Error(getConnectionErrorMessage(error))
       }
-    };
+    }
 
     const signOut = () => {
-      signOutUser();
-      setCurrentUser(null);
-    };
-
-    const toggleTheme = () => {
-      setTheme((current) => {
-        const next = current === 'dark' ? 'light' : 'dark';
-        localStorage.setItem(THEME_KEY, next);
-        return next;
-      });
-    };
+      signOutUser()
+      setCurrentUser(null)
+    }
 
     return {
       ready,
       currentUser,
       userName,
-      theme,
-      toggleTheme,
+      userInitials,
       signIn,
       signUp,
       signInWithGoogle: () => signInWithProvider('google'),
       signOut,
-    };
-  }, [ready, currentUser, theme]);
+    }
+  }, [ready, currentUser])
 
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
-}
-
-export function useAuth() {
-  const context = useContext(AuthContext);
-  if (!context) throw new Error('useAuth must be used within AuthProvider');
-  return context;
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }

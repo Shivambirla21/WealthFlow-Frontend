@@ -1,11 +1,35 @@
 const liabilities = [
-  { name: 'Credit cards', icon: '💳', value: 6450, change: -12.5, description: 'HDFC, ICICI', color: '#F26B5B', isMonthly: true },
-  { name: 'Loans', icon: '🏦', value: 12000, change: -3.2, description: 'Personal loan, EMI ₹2,000/mo', color: '#F59E0B', isMonthly: true },
-  { name: 'Other debt', icon: '🧾', value: 2750, change: -8.0, description: 'Friends & family', color: '#9CA3AF', isMonthly: false }
-];
+  {
+    name: 'Credit cards',
+    icon: '💳',
+    value: 6450,
+    change: -12.5,
+    description: 'HDFC, ICICI',
+    color: '#F26B5B',
+    isMonthly: true,
+  },
+  {
+    name: 'Loans',
+    icon: '🏦',
+    value: 12000,
+    change: -3.2,
+    description: 'Personal loan, EMI ₹2,000/mo',
+    color: '#F59E0B',
+    isMonthly: true,
+  },
+  {
+    name: 'Other debt',
+    icon: '🧾',
+    value: 2750,
+    change: -8.0,
+    description: 'Friends & family',
+    color: '#9CA3AF',
+    isMonthly: false,
+  },
+]
 
 export default function LiabilitiesList({ currency = '₹', total = 21200 }) {
-  const formatCurrency = (value) => `${currency}${value.toLocaleString('en-IN')}`;
+  const formatCurrency = (value) => `${currency}${value.toLocaleString('en-IN')}`
 
   return (
     <div className="liabilities-list">
@@ -16,13 +40,19 @@ export default function LiabilitiesList({ currency = '₹', total = 21200 }) {
             <b>{liability.name}</b>
             <span className="label">{liability.description}</span>
             <div className="bar">
-              <i style={{ width: `${(liability.value / total) * 100}%`, background: liability.color }}></i>
+              <i
+                style={{
+                  width: `${(liability.value / total) * 100}%`,
+                  background: liability.color,
+                }}
+              ></i>
             </div>
           </div>
           <div className="right">
             <b>{formatCurrency(liability.value)}</b>
             <span className={liability.change >= 0 ? 'up' : 'dn'} style={{ fontSize: 12 }}>
-              {liability.change >= 0 ? '↑ +' : '↓ −'}{Math.abs(liability.change)}%
+              {liability.change >= 0 ? '↑ +' : '↓ −'}
+              {Math.abs(liability.change)}%
             </span>
           </div>
         </div>
@@ -95,5 +125,5 @@ export default function LiabilitiesList({ currency = '₹', total = 21200 }) {
         }
       `}</style>
     </div>
-  );
+  )
 }

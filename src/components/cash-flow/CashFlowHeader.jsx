@@ -8,8 +8,12 @@ export default function CashFlowHeader({ onThemeToggle, onAdd }) {
 
       <div className="header-actions">
         <div className="period-selector">This month ▾</div>
-        <button className="action-btn" onClick={onThemeToggle}>◐ Theme</button>
-        <button className="action-btn primary" onClick={onAdd}>+ Add</button>
+        <button className="action-btn" onClick={onThemeToggle}>
+          ◐ Theme
+        </button>
+        <button className="action-btn primary" onClick={onAdd}>
+          + Add
+        </button>
       </div>
 
       <style>{`
@@ -82,5 +86,5 @@ export default function CashFlowHeader({ onThemeToggle, onAdd }) {
         }
       `}</style>
     </div>
-  );
+  )
 }

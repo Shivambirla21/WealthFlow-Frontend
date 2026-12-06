@@ -1,10 +1,10 @@
-import { useState } from 'react';
-import { flushSync } from 'react-dom';
-import { NavLink, useNavigate } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext.jsx';
-import Logo from '../../components/Logo.jsx';
-import { NavigationIcons, UserIcons, ActionIcons } from '../Icon.jsx';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { useState } from 'react'
+import { flushSync } from 'react-dom'
+import { NavLink, useNavigate } from 'react-router-dom'
+import { useAuth } from '../../hooks/useAuth.js'
+import Logo from '../../components/Logo.jsx'
+import { NavigationIcons, UserIcons } from '../iconSets.js'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 
 const navItems = [
   { to: '/speedometer', label: 'Speedometer', icon: NavigationIcons.Speedometer },
@@ -21,22 +21,21 @@ const navItems = [
   { to: '/recurring', label: 'Recurring', icon: NavigationIcons.Recurring },
   { to: '/reports', label: 'Reports', icon: NavigationIcons.Reports },
   { to: '/insights', label: 'Insights', icon: NavigationIcons.Insights },
-];
+]
 
 export default function GlobalSidebar() {
-  const [isCollapsed, setIsCollapsed] = useState(false);
-  const { userName, signOut } = useAuth();
-  const navigate = useNavigate();
-  const initials = userName.split(' ').map((word) => word[0]).join('').toUpperCase().slice(0, 2);
+  const [isCollapsed, setIsCollapsed] = useState(false)
+  const { userName, userInitials, signOut } = useAuth()
+  const navigate = useNavigate()
 
   const handleSignOut = () => {
-    flushSync(() => signOut());
-    navigate('/', { replace: true });
-  };
+    flushSync(() => signOut())
+    navigate('/', { replace: true })
+  }
 
   const toggleSidebar = () => {
-    setIsCollapsed(!isCollapsed);
-  };
+    setIsCollapsed(!isCollapsed)
+  }
 
   return (
     <aside className={`global-sidebar ${isCollapsed ? 'collapsed' : ''}`}>
@@ -57,7 +56,7 @@ export default function GlobalSidebar() {
 
       <nav className="sidebar-nav">
         {navItems.map((item) => {
-          const IconComponent = item.icon;
+          const IconComponent = item.icon
           return (
             <NavLink
               key={item.to}
@@ -68,16 +67,24 @@ export default function GlobalSidebar() {
               <IconComponent size={20} className="nav-icon" />
               {!isCollapsed && <span className="nav-label">{item.label}</span>}
             </NavLink>
-          );
+          )
         })}
       </nav>
 
       <div className="sidebar-footer">
-        <NavLink to="/help" className={({ isActive }) => `nav-item${isActive ? ' active' : ''}`} title={isCollapsed ? 'Help' : ''}>
+        <NavLink
+          to="/help"
+          className={({ isActive }) => `nav-item${isActive ? ' active' : ''}`}
+          title={isCollapsed ? 'Help' : ''}
+        >
           <NavigationIcons.Help size={20} className="nav-icon" />
           {!isCollapsed && <span className="nav-label">Help</span>}
         </NavLink>
-        <NavLink to="/settings" className={({ isActive }) => `nav-item${isActive ? ' active' : ''}`} title={isCollapsed ? 'Settings' : ''}>
+        <NavLink
+          to="/settings"
+          className={({ isActive }) => `nav-item${isActive ? ' active' : ''}`}
+          title={isCollapsed ? 'Settings' : ''}
+        >
           <NavigationIcons.Settings size={20} className="nav-icon" />
           {!isCollapsed && <span className="nav-label">Settings</span>}
         </NavLink>
@@ -92,13 +99,15 @@ export default function GlobalSidebar() {
         </button>
         {!isCollapsed && (
           <div className="user-profile">
-            <div className="user-avatar">{initials}</div>
+            <div className="user-avatar">{userInitials}</div>
             <span className="user-name">{userName}</span>
           </div>
         )}
         {isCollapsed && (
           <div className="user-profile collapsed">
-            <div className="user-avatar" title={userName}>{initials}</div>
+            <div className="user-avatar" title={userName}>
+              {userInitials}
+            </div>
           </div>
         )}
       </div>
@@ -290,5 +299,5 @@ export default function GlobalSidebar() {
         }
       `}</style>
     </aside>
-  );
+  )
 }

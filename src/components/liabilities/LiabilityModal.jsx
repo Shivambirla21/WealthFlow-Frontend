@@ -1,50 +1,74 @@
-import { useState } from 'react';
+/* eslint-disable jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events, jsx-a11y/label-has-associated-control -- a11y triage deferred to Step 7; modals rebuilt with ui/ primitives in Step 6 */
+import { useState } from 'react'
 
 export default function LiabilityModal({ isOpen, onClose, onSave, categories, editLiability }) {
-  const [name, setName] = useState(editLiability?.name || '');
-  const [categoryIndex, setCategoryIndex] = useState(editLiability?.categoryIndex ?? 0);
-  const [outstanding, setOutstanding] = useState(editLiability ? editLiability.outstanding.toLocaleString('en-IN') : '');
-  const [originalAmount, setOriginalAmount] = useState(editLiability ? (editLiability.creditLimit || editLiability.originalAmount || '').toString() : '');
-  const [rate, setRate] = useState(editLiability ? editLiability.rate.toString() : '');
-  const [minPayment, setMinPayment] = useState(editLiability ? editLiability.minPayment.toLocaleString('en-IN') : '');
-  const [dueDay, setDueDay] = useState(editLiability ? editLiability.dueDay.toString() : '15');
+  const [name, setName] = useState(editLiability?.name || '')
+  const [categoryIndex, setCategoryIndex] = useState(editLiability?.categoryIndex ?? 0)
+  const [outstanding, setOutstanding] = useState(
+    editLiability ? editLiability.outstanding.toLocaleString('en-IN') : '',
+  )
+  const [originalAmount, setOriginalAmount] = useState(
+    editLiability
+      ? (editLiability.creditLimit || editLiability.originalAmount || '').toString()
+      : '',
+  )
+  const [rate, setRate] = useState(editLiability ? editLiability.rate.toString() : '')
+  const [minPayment, setMinPayment] = useState(
+    editLiability ? editLiability.minPayment.toLocaleString('en-IN') : '',
+  )
+  const [dueDay, setDueDay] = useState(editLiability ? editLiability.dueDay.toString() : '15')
 
-  const parseNumber = (value) => parseInt(String(value).replace(/[^0-9]/g, ''), 10) || 0;
-  const parseDecimal = (value) => parseFloat(String(value).replace(/[^0-9.]/g, '')) || 0;
+  const parseNumber = (value) => parseInt(String(value).replace(/[^0-9]/g, ''), 10) || 0
+  const parseDecimal = (value) => parseFloat(String(value).replace(/[^0-9.]/g, '')) || 0
 
   const handleSave = () => {
-    const amount = parseNumber(outstanding);
-    const limitOrOriginal = parseNumber(originalAmount) || amount;
+    const amount = parseNumber(outstanding)
+    const limitOrOriginal = parseNumber(originalAmount) || amount
     onSave({
       name: name.trim() || 'New liability',
       categoryIndex,
       outstanding: amount,
-      ...(categoryIndex === 0 ? { creditLimit: limitOrOriginal } : { originalAmount: limitOrOriginal }),
+      ...(categoryIndex === 0
+        ? { creditLimit: limitOrOriginal }
+        : { originalAmount: limitOrOriginal }),
       rate: parseDecimal(rate),
       minPayment: parseNumber(minPayment),
       dueDay: Math.min(31, Math.max(1, parseNumber(dueDay) || 1)),
-      status: categoryIndex === 0
-        ? `Credit limit ₹${limitOrOriginal.toLocaleString('en-IN')}`
-        : 'Manual liability'
-    });
-    onClose();
-  };
+      status:
+        categoryIndex === 0
+          ? `Credit limit ₹${limitOrOriginal.toLocaleString('en-IN')}`
+          : 'Manual liability',
+    })
+    onClose()
+  }
 
-  if (!isOpen) return null;
+  if (!isOpen) return null
 
   return (
     <div className="liability-modal-overlay" onClick={onClose}>
       <div className="liability-modal" onClick={(event) => event.stopPropagation()}>
         <h2>
           <span>{editLiability ? 'Edit liability' : 'Add liability'}</span>
-          <button type="button" className="close" onClick={onClose}>✕</button>
+          <button type="button" className="close" onClick={onClose}>
+            ✕
+          </button>
         </h2>
         <label>Liability name</label>
-        <input className="field" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. HDFC Credit Card" />
+        <input
+          className="field"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="e.g. HDFC Credit Card"
+        />
         <label>Category</label>
         <div className="category-chips">
           {categories.map((category, index) => (
-            <button type="button" key={category.name} className={categoryIndex === index ? 'on' : ''} onClick={() => setCategoryIndex(index)}>
+            <button
+              type="button"
+              key={category.name}
+              className={categoryIndex === index ? 'on' : ''}
+              onClick={() => setCategoryIndex(index)}
+            >
               {category.icon} {category.name}
             </button>
           ))}
@@ -52,28 +76,63 @@ export default function LiabilityModal({ isOpen, onClose, onSave, categories, ed
         <div className="form-row">
           <div>
             <label>Outstanding (₹)</label>
-            <input className="field" inputMode="numeric" value={outstanding} onChange={(e) => setOutstanding(e.target.value)} placeholder="38,400" />
+            <input
+              className="field"
+              inputMode="numeric"
+              value={outstanding}
+              onChange={(e) => setOutstanding(e.target.value)}
+              placeholder="38,400"
+            />
           </div>
           <div>
             <label>{categoryIndex === 0 ? 'Credit limit (₹)' : 'Original amount (₹)'}</label>
-            <input className="field" inputMode="numeric" value={originalAmount} onChange={(e) => setOriginalAmount(e.target.value)} placeholder="2,00,000" />
+            <input
+              className="field"
+              inputMode="numeric"
+              value={originalAmount}
+              onChange={(e) => setOriginalAmount(e.target.value)}
+              placeholder="2,00,000"
+            />
           </div>
         </div>
         <div className="form-row">
           <div>
             <label>Interest rate (%)</label>
-            <input className="field" inputMode="decimal" value={rate} onChange={(e) => setRate(e.target.value)} placeholder="8.75" />
+            <input
+              className="field"
+              inputMode="decimal"
+              value={rate}
+              onChange={(e) => setRate(e.target.value)}
+              placeholder="8.75"
+            />
           </div>
           <div>
             <label>Minimum payment (₹)</label>
-            <input className="field" inputMode="numeric" value={minPayment} onChange={(e) => setMinPayment(e.target.value)} placeholder="5,000" />
+            <input
+              className="field"
+              inputMode="numeric"
+              value={minPayment}
+              onChange={(e) => setMinPayment(e.target.value)}
+              placeholder="5,000"
+            />
           </div>
         </div>
         <label>Due day</label>
-        <input className="field" type="number" min="1" max="31" value={dueDay} onChange={(e) => setDueDay(e.target.value)} />
+        <input
+          className="field"
+          type="number"
+          min="1"
+          max="31"
+          value={dueDay}
+          onChange={(e) => setDueDay(e.target.value)}
+        />
         <div className="modal-actions">
-          <button type="button" className="cancel" onClick={onClose}>Cancel</button>
-          <button type="button" className="save" onClick={handleSave}>Save liability</button>
+          <button type="button" className="cancel" onClick={onClose}>
+            Cancel
+          </button>
+          <button type="button" className="save" onClick={handleSave}>
+            Save liability
+          </button>
         </div>
       </div>
       <style>{`
@@ -178,5 +237,5 @@ export default function LiabilityModal({ isOpen, onClose, onSave, categories, ed
         }
       `}</style>
     </div>
-  );
+  )
 }

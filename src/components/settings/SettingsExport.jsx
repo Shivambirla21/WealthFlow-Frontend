@@ -1,9 +1,21 @@
 export default function SettingsExport() {
   const exports = [
-    { icon: '📄', name: 'Transactions (CSV)', desc: 'All transactions with categories and accounts' },
-    { icon: '🗂', name: 'Full data export (JSON)', desc: 'Accounts, budgets, goals, assets and liabilities' },
-    { icon: '📊', name: 'Annual summary (PDF)', desc: 'A printable summary of your financial year' },
-  ];
+    {
+      icon: '📄',
+      name: 'Transactions (CSV)',
+      desc: 'All transactions with categories and accounts',
+    },
+    {
+      icon: '🗂',
+      name: 'Full data export (JSON)',
+      desc: 'Accounts, budgets, goals, assets and liabilities',
+    },
+    {
+      icon: '📊',
+      name: 'Annual summary (PDF)',
+      desc: 'A printable summary of your financial year',
+    },
+  ]
 
   return (
     <div className="settings-card">
@@ -18,7 +30,9 @@ export default function SettingsExport() {
               <span className="subtitle">{exp.desc}</span>
             </span>
           </div>
-          <button type="button" className="btn">Export</button>
+          <button type="button" className="btn">
+            Export
+          </button>
         </div>
       ))}
       <style>{`
@@ -34,5 +48,5 @@ export default function SettingsExport() {
         .btn { padding: 10px 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); font: 600 14px inherit; cursor: pointer; }
       `}</style>
     </div>
-  );
+  )
 }

@@ -8,7 +8,7 @@ export default function SettingsCategories() {
     { icon: '💡', name: 'Utilities', color: '#60A5FA' },
     { icon: '❤️', name: 'Health', color: '#34D399' },
     { icon: '➕', name: 'Other', color: '#9CA3AF' },
-  ];
+  ]
 
   return (
     <div className="settings-card">
@@ -17,7 +17,9 @@ export default function SettingsCategories() {
       <div className="category-grid">
         {categories.map((cat, i) => (
           <div key={i} className="category-card">
-            <span className="icon" style={{ background: `${cat.color}33` }}>{cat.icon}</span>
+            <span className="icon" style={{ background: `${cat.color}33` }}>
+              {cat.icon}
+            </span>
             <span>{cat.name}</span>
             <i style={{ width: 10, height: 10, borderRadius: '50%', background: cat.color }}></i>
             <small>✎</small>
@@ -25,7 +27,9 @@ export default function SettingsCategories() {
         ))}
       </div>
       <div style={{ marginTop: 16 }}>
-        <button type="button" className="btn primary">+ New category</button>
+        <button type="button" className="btn primary">
+          + New category
+        </button>
       </div>
       <style>{`
         .settings-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 26px; max-width: 820px; }
@@ -41,5 +45,5 @@ export default function SettingsCategories() {
         .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
       `}</style>
     </div>
-  );
+  )
 }

@@ -1,39 +1,171 @@
-import { useState } from 'react';
+/* eslint-disable jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events -- a11y triage deferred to Step 7; modals rebuilt with ui/ primitives in Step 6 */
+import { useState } from 'react'
 
 const transactions = [
-  { id: 1, merchant: 'Salary', icon: '💼', category: 'Income', account: 'HDFC Savings', date: 'Sep 27', amount: 75000, status: 'ok', type: 'inc', recurring: false },
-  { id: 2, merchant: 'Apple', icon: '🍎', category: 'Technology', account: 'HDFC Card', date: 'Sep 28', amount: -1299, status: 'ok', type: 'exp', recurring: false },
-  { id: 3, merchant: 'Swiggy', icon: '🍔', category: 'Food', account: 'ICICI Card', date: 'Sep 26', amount: -620, status: 'ok', type: 'exp', recurring: false },
-  { id: 4, merchant: 'Zomato', icon: '🍕', category: 'Food', account: 'ICICI Card', date: 'Sep 25', amount: -480, status: 'ok', type: 'exp', recurring: false },
-  { id: 5, merchant: 'Electricity', icon: '💡', category: 'Utilities', account: 'SBI Bank', date: 'Sep 24', amount: -2150, status: 'ok', type: 'exp', recurring: false },
-  { id: 6, merchant: 'Netflix', icon: '🎬', category: 'Entertainment', account: 'HDFC Card', date: 'Sep 23', amount: -649, status: 'ok', type: 'exp', recurring: true },
-  { id: 7, merchant: 'Transfer to Savings', icon: '⇄', category: 'Transfer', account: 'Axis → HDFC', date: 'Sep 22', amount: 10000, status: 'ok', type: 'tr', recurring: false },
-  { id: 8, merchant: 'Rent', icon: '🏠', category: 'Housing', account: 'SBI Bank', date: 'Oct 5', amount: -18000, status: 'pe', type: 'exp', recurring: true },
-  { id: 9, merchant: 'SIP — Nifty 50', icon: '📈', category: 'Investments', account: 'Axis Bank', date: 'Sep 20', amount: -5000, status: 'ok', type: 'exp', recurring: true },
-  { id: 10, merchant: 'Amazon', icon: '🛍', category: 'Shopping', account: 'ICICI Card', date: 'Sep 19', amount: -3400, status: 'ok', type: 'exp', recurring: false },
-  { id: 11, merchant: 'Freelance', icon: '💼', category: 'Income', account: 'HDFC Savings', date: 'Sep 18', amount: 12000, status: 'ok', type: 'inc', recurring: false },
-  { id: 12, merchant: 'Uber', icon: '🚗', category: 'Transport', account: 'Credit Card', date: 'Sep 17', amount: -340, status: 'ok', type: 'exp', recurring: false }
-];
+  {
+    id: 1,
+    merchant: 'Salary',
+    icon: '💼',
+    category: 'Income',
+    account: 'HDFC Savings',
+    date: 'Sep 27',
+    amount: 75000,
+    status: 'ok',
+    type: 'inc',
+    recurring: false,
+  },
+  {
+    id: 2,
+    merchant: 'Apple',
+    icon: '🍎',
+    category: 'Technology',
+    account: 'HDFC Card',
+    date: 'Sep 28',
+    amount: -1299,
+    status: 'ok',
+    type: 'exp',
+    recurring: false,
+  },
+  {
+    id: 3,
+    merchant: 'Swiggy',
+    icon: '🍔',
+    category: 'Food',
+    account: 'ICICI Card',
+    date: 'Sep 26',
+    amount: -620,
+    status: 'ok',
+    type: 'exp',
+    recurring: false,
+  },
+  {
+    id: 4,
+    merchant: 'Zomato',
+    icon: '🍕',
+    category: 'Food',
+    account: 'ICICI Card',
+    date: 'Sep 25',
+    amount: -480,
+    status: 'ok',
+    type: 'exp',
+    recurring: false,
+  },
+  {
+    id: 5,
+    merchant: 'Electricity',
+    icon: '💡',
+    category: 'Utilities',
+    account: 'SBI Bank',
+    date: 'Sep 24',
+    amount: -2150,
+    status: 'ok',
+    type: 'exp',
+    recurring: false,
+  },
+  {
+    id: 6,
+    merchant: 'Netflix',
+    icon: '🎬',
+    category: 'Entertainment',
+    account: 'HDFC Card',
+    date: 'Sep 23',
+    amount: -649,
+    status: 'ok',
+    type: 'exp',
+    recurring: true,
+  },
+  {
+    id: 7,
+    merchant: 'Transfer to Savings',
+    icon: '⇄',
+    category: 'Transfer',
+    account: 'Axis → HDFC',
+    date: 'Sep 22',
+    amount: 10000,
+    status: 'ok',
+    type: 'tr',
+    recurring: false,
+  },
+  {
+    id: 8,
+    merchant: 'Rent',
+    icon: '🏠',
+    category: 'Housing',
+    account: 'SBI Bank',
+    date: 'Oct 5',
+    amount: -18000,
+    status: 'pe',
+    type: 'exp',
+    recurring: true,
+  },
+  {
+    id: 9,
+    merchant: 'SIP — Nifty 50',
+    icon: '📈',
+    category: 'Investments',
+    account: 'Axis Bank',
+    date: 'Sep 20',
+    amount: -5000,
+    status: 'ok',
+    type: 'exp',
+    recurring: true,
+  },
+  {
+    id: 10,
+    merchant: 'Amazon',
+    icon: '🛍',
+    category: 'Shopping',
+    account: 'ICICI Card',
+    date: 'Sep 19',
+    amount: -3400,
+    status: 'ok',
+    type: 'exp',
+    recurring: false,
+  },
+  {
+    id: 11,
+    merchant: 'Freelance',
+    icon: '💼',
+    category: 'Income',
+    account: 'HDFC Savings',
+    date: 'Sep 18',
+    amount: 12000,
+    status: 'ok',
+    type: 'inc',
+    recurring: false,
+  },
+  {
+    id: 12,
+    merchant: 'Uber',
+    icon: '🚗',
+    category: 'Transport',
+    account: 'Credit Card',
+    date: 'Sep 17',
+    amount: -340,
+    status: 'ok',
+    type: 'exp',
+    recurring: false,
+  },
+]
 
 export default function TransactionTable({ currency = '₹', activeTab }) {
-  const [menuOpen, setMenuOpen] = useState(null);
-  const [currentPage, setCurrentPage] = useState(1);
+  const [menuOpen, setMenuOpen] = useState(null)
 
-  const filteredTransactions = transactions.filter(tx => {
-    if (activeTab === 'all') return true;
-    return tx.type === activeTab;
-  });
+  const filteredTransactions = transactions.filter((tx) => {
+    if (activeTab === 'all') return true
+    return tx.type === activeTab
+  })
 
   const formatAmount = (amount, type) => {
-    if (type === 'tr') return `${currency}${Math.abs(amount).toLocaleString('en-IN')}`;
-    const sign = amount < 0 ? '−' : '+';
-    return `${sign}${currency}${Math.abs(amount).toLocaleString('en-IN')}`;
-  };
+    if (type === 'tr') return `${currency}${Math.abs(amount).toLocaleString('en-IN')}`
+    const sign = amount < 0 ? '−' : '+'
+    return `${sign}${currency}${Math.abs(amount).toLocaleString('en-IN')}`
+  }
 
   const toggleMenu = (id, e) => {
-    e.stopPropagation();
-    setMenuOpen(menuOpen === id ? null : id);
-  };
+    e.stopPropagation()
+    setMenuOpen(menuOpen === id ? null : id)
+  }
 
   return (
     <div className="transaction-table-container">
@@ -272,5 +404,5 @@ export default function TransactionTable({ currency = '₹', activeTab }) {
         }
       `}</style>
     </div>
-  );
+  )
 }

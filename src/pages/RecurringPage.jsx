@@ -1,12 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
-import { useAuth } from '../context/AuthContext.jsx';
-import GlobalHeader from '../components/layout/GlobalHeader.jsx';
-import RecurringSummary from '../components/recurring/RecurringSummary.jsx';
-import PaymentCalendar from '../components/recurring/PaymentCalendar.jsx';
-import UpcomingPayments from '../components/recurring/UpcomingPayments.jsx';
-import CategoryBreakdown from '../components/recurring/CategoryBreakdown.jsx';
-import RecurringList from '../components/recurring/RecurringList.jsx';
-import RecurringModal from '../components/recurring/RecurringModal.jsx';
+import { useEffect, useRef, useState } from 'react'
+
+import GlobalHeader from '../components/layout/GlobalHeader.jsx'
+import RecurringSummary from '../components/recurring/RecurringSummary.jsx'
+import PaymentCalendar from '../components/recurring/PaymentCalendar.jsx'
+import UpcomingPayments from '../components/recurring/UpcomingPayments.jsx'
+import CategoryBreakdown from '../components/recurring/CategoryBreakdown.jsx'
+import RecurringList from '../components/recurring/RecurringList.jsx'
+import RecurringModal from '../components/recurring/RecurringModal.jsx'
 
 const categories = [
   { name: 'Subscriptions', icon: '🔁', color: '#635BFF', variable: true },
@@ -14,10 +14,10 @@ const categories = [
   { name: 'Insurance', icon: '🛡', color: '#60A5FA', variable: true },
   { name: 'Memberships', icon: '🏋', color: '#F59E0B', variable: true },
   { name: 'Rent', icon: '🏠', color: '#A78BFA', variable: false },
-  { name: 'Loans', icon: '🏦', color: '#F26B5B', variable: false }
-];
+  { name: 'Loans', icon: '🏦', color: '#F26B5B', variable: false },
+]
 
-const referenceDate = new Date(2026, 9, 3);
+const referenceDate = new Date(2026, 9, 3)
 const seed = [
   ['Netflix', 0, 649, 'Monthly', 10, 4, 'HDFC Card', 'Upcoming'],
   ['Spotify', 0, 119, 'Monthly', 10, 1, 'HDFC Card', 'Paid'],
@@ -37,11 +37,11 @@ const seed = [
   ['Rent', 4, 18000, 'Monthly', 10, 5, 'SBI Bank', 'Upcoming'],
   ['SBI Personal Loan EMI', 5, 9800, 'Monthly', 10, 5, 'SBI Bank', 'Upcoming'],
   ['HDFC Home Loan EMI', 5, 22100, 'Monthly', 10, 7, 'HDFC Bank', 'Upcoming'],
-  ['Activa Loan EMI', 5, 3200, 'Monthly', 10, 10, 'HDFC Bank', 'Upcoming']
-];
+  ['Activa Loan EMI', 5, 3200, 'Monthly', 10, 10, 'HDFC Bank', 'Upcoming'],
+]
 
 const initialItems = seed.map((row, index) => {
-  const dueDate = new Date(2026, row[4] - 1, row[5]);
+  const dueDate = new Date(2026, row[4] - 1, row[5])
   return {
     id: index + 1,
     name: row[0],
@@ -55,54 +55,48 @@ const initialItems = seed.map((row, index) => {
     status: row[7],
     variable: Boolean(row[8]),
     color: categories[row[1]].color,
-    daysUntil: Math.round((dueDate - referenceDate) / 86400000)
-  };
-});
+    daysUntil: Math.round((dueDate - referenceDate) / 86400000),
+  }
+})
 
 export default function RecurringPage() {
-  const { toggleTheme } = useAuth();
-  const [items, setItems] = useState(initialItems);
-  const [activeTab, setActiveTab] = useState('All');
-  const [activeCategory, setActiveCategory] = useState(-1);
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [toast, setToast] = useState('');
-  const toastTimer = useRef(null);
+  const [items, setItems] = useState(initialItems)
+  const [activeTab, setActiveTab] = useState('All')
+  const [activeCategory, setActiveCategory] = useState(-1)
+  const [isModalOpen, setIsModalOpen] = useState(false)
+  const [toast, setToast] = useState('')
+  const toastTimer = useRef(null)
 
-  useEffect(() => () => window.clearTimeout(toastTimer.current), []);
+  useEffect(() => () => window.clearTimeout(toastTimer.current), [])
 
   const showToast = (message) => {
-    setToast(message);
-    window.clearTimeout(toastTimer.current);
-    toastTimer.current = window.setTimeout(() => setToast(''), 2500);
-  };
+    setToast(message)
+    window.clearTimeout(toastTimer.current)
+    toastTimer.current = window.setTimeout(() => setToast(''), 2500)
+  }
 
   const markPaid = (id) => {
-    const item = items.find((entry) => entry.id === id);
-    setItems((current) => current.map((entry) => (
-      entry.id === id ? { ...entry, status: 'Paid' } : entry
-    )));
-    showToast((item?.name || 'Payment') + ' marked as paid');
-  };
+    const item = items.find((entry) => entry.id === id)
+    setItems((current) =>
+      current.map((entry) => (entry.id === id ? { ...entry, status: 'Paid' } : entry)),
+    )
+    showToast((item?.name || 'Payment') + ' marked as paid')
+  }
 
   const addRecurring = (data) => {
     const item = {
       ...data,
       id: Math.max(0, ...items.map((entry) => entry.id)) + 1,
-      color: categories[data.categoryIndex].color
-    };
-    setItems((current) => [...current, item]);
-    setIsModalOpen(false);
-    showToast(item.name + ' added');
-  };
-
-  const handleThemeToggle = () => {
-    const html = document.documentElement;
-    html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
-  };
+      color: categories[data.categoryIndex].color,
+    }
+    setItems((current) => [...current, item])
+    setIsModalOpen(false)
+    showToast(item.name + ' added')
+  }
 
   const handleAdd = () => {
-    setIsModalOpen(true);
-  };
+    setIsModalOpen(true)
+  }
 
   return (
     <main className="recurring-page">
@@ -113,7 +107,6 @@ export default function RecurringPage() {
         showAddButton={true}
         addButtonText="Add recurring"
         onAddClick={handleAdd}
-        onThemeToggle={handleThemeToggle}
       />
       <RecurringSummary items={items} categories={categories} />
       <PaymentCalendar items={items} />
@@ -130,8 +123,17 @@ export default function RecurringPage() {
         onCategoryChange={setActiveCategory}
         onMarkPaid={markPaid}
       />
-      <RecurringModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} onSave={addRecurring} categories={categories} />
-      {toast && <div className="recurring-toast" role="status">✓ {toast}</div>}
+      <RecurringModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        onSave={addRecurring}
+        categories={categories}
+      />
+      {toast && (
+        <div className="recurring-toast" role="status">
+          ✓ {toast}
+        </div>
+      )}
       <style>{`
         .recurring-page{flex:1;min-width:0;padding:28px 40px 56px;display:flex;flex-direction:column;gap:20px}
         .recurring-panel{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;color:var(--text)}
@@ -143,5 +145,5 @@ export default function RecurringPage() {
         @media(max-width:768px){.recurring-page{padding:16px;gap:16px}.recurring-panel{padding:16px}}
       `}</style>
     </main>
-  );
+  )
 }

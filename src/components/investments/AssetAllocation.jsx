@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useState } from 'react'
 
 export default function AssetAllocation({ onFilterChange }) {
-  const [selectedClass, setSelectedClass] = useState('All');
+  const [selectedClass, setSelectedClass] = useState('All')
 
   const assets = [
     { name: 'Equity', color: '#635BFF', value: 440000, gain: 72000 },
@@ -10,22 +10,22 @@ export default function AssetAllocation({ onFilterChange }) {
     { name: 'Gold', color: '#F59E0B', value: 100000, gain: 14500 },
     { name: 'Real Estate', color: '#14B8A6', value: 90000, gain: 12000 },
     { name: 'Crypto', color: '#F26B5B', value: 60000, gain: 17500 },
-    { name: 'Cash', color: '#9CA3AF', value: 49000, gain: 1000 }
-  ];
+    { name: 'Cash', color: '#9CA3AF', value: 49000, gain: 1000 },
+  ]
 
-  const total = 1284000;
+  const total = 1284000
 
   const handleClassClick = (assetClass) => {
-    const newSelection = selectedClass === assetClass ? 'All' : assetClass;
-    setSelectedClass(newSelection);
-    if (onFilterChange) onFilterChange(newSelection);
-  };
+    const newSelection = selectedClass === assetClass ? 'All' : assetClass
+    setSelectedClass(newSelection)
+    if (onFilterChange) onFilterChange(newSelection)
+  }
 
-  const formatValue = (v) => '₹' + Math.round(v).toLocaleString('en-IN');
+  const formatValue = (v) => '₹' + Math.round(v).toLocaleString('en-IN')
 
-  let offset = 0;
-  const donutSlices = assets.map((a, i) => {
-    const pct = a.value / total * 100;
+  let offset = 0
+  const donutSlices = assets.map((a) => {
+    const pct = (a.value / total) * 100
     const slice = (
       <circle
         key={a.name}
@@ -41,12 +41,14 @@ export default function AssetAllocation({ onFilterChange }) {
         style={{ cursor: 'pointer' }}
         onClick={() => handleClassClick(a.name)}
       >
-        <title>{a.name} {pct.toFixed(1)}%</title>
+        <title>
+          {a.name} {pct.toFixed(1)}%
+        </title>
       </circle>
-    );
-    offset += pct;
-    return slice;
-  });
+    )
+    offset += pct
+    return slice
+  })
 
   return (
     <div className="asset-allocation">
@@ -58,8 +60,19 @@ export default function AssetAllocation({ onFilterChange }) {
         <div className="donut-container">
           <svg width="260" height="260" viewBox="0 0 42 42">
             {donutSlices}
-            <text x="21" y="19.5" textAnchor="middle" fontSize="2.8" fill="#9CA3AF">Total value</text>
-            <text x="21" y="24.5" textAnchor="middle" fontSize="4.6" fontWeight="700" fill="var(--text)">₹12.84L</text>
+            <text x="21" y="19.5" textAnchor="middle" fontSize="2.8" fill="#9CA3AF">
+              Total value
+            </text>
+            <text
+              x="21"
+              y="24.5"
+              textAnchor="middle"
+              fontSize="4.6"
+              fontWeight="700"
+              fill="var(--text)"
+            >
+              ₹12.84L
+            </text>
           </svg>
         </div>
         <table className="allocation-table">
@@ -72,8 +85,8 @@ export default function AssetAllocation({ onFilterChange }) {
             </tr>
           </thead>
           <tbody>
-            {assets.map(a => {
-              const pct = a.value / total * 100;
+            {assets.map((a) => {
+              const pct = (a.value / total) * 100
               return (
                 <tr
                   key={a.name}
@@ -88,7 +101,7 @@ export default function AssetAllocation({ onFilterChange }) {
                   <td>{pct.toFixed(1)}%</td>
                   <td className="up">▲ +{formatValue(a.gain).slice(1).replace(/^/, '₹')}</td>
                 </tr>
-              );
+              )
             })}
           </tbody>
         </table>
@@ -184,5 +197,5 @@ export default function AssetAllocation({ onFilterChange }) {
         }
       `}</style>
     </div>
-  );
+  )
 }

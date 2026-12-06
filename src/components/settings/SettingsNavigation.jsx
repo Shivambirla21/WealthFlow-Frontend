@@ -1,3 +1,4 @@
+/* eslint-disable jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events -- a11y triage deferred to Step 7; modals rebuilt with ui/ primitives in Step 6 */
 export default function SettingsNavigation({ activeSection, onSectionChange }) {
   const sections = [
     { id: 'profile', label: 'Profile', icon: '👤' },
@@ -11,12 +12,12 @@ export default function SettingsNavigation({ activeSection, onSectionChange }) {
     { id: 'privacy', label: 'Data & Privacy', icon: '🛡' },
     { id: 'export', label: 'Export data', icon: '⬇' },
     { id: 'delete', label: 'Delete account', icon: '⚠' },
-  ];
+  ]
 
   return (
     <div className="settings-nav">
       {sections.map((section, i) => {
-        if (i === 9) return <hr key="divider" />;
+        if (i === 9) return <hr key="divider" />
         return (
           <div
             key={section.id}
@@ -26,7 +27,7 @@ export default function SettingsNavigation({ activeSection, onSectionChange }) {
             <span>{section.icon}</span>
             {section.label}
           </div>
-        );
+        )
       })}
       <style>{`
         .settings-nav {
@@ -67,5 +68,5 @@ export default function SettingsNavigation({ activeSection, onSectionChange }) {
         }
       `}</style>
     </div>
-  );
+  )
 }

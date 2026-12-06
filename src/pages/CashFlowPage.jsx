@@ -1,22 +1,14 @@
-import GlobalHeader from '../components/layout/GlobalHeader.jsx';
-import CashFlowSummary from '../components/cashflow/CashFlowSummary';
-import IncomeVsExpenses from '../components/cashflow/IncomeVsExpenses';
-import CashFlowTrend from '../components/cashflow/CashFlowTrend';
-import CashFlowByCategory from '../components/cashflow/CashFlowByCategory';
-import MonthlyComparison from '../components/cashflow/MonthlyComparison';
-import { useAuth } from '../context/AuthContext.jsx';
+import GlobalHeader from '../components/layout/GlobalHeader.jsx'
+import CashFlowSummary from '../components/cash-flow/CashFlowSummary'
+import IncomeVsExpenses from '../components/cash-flow/IncomeVsExpenses'
+import CashFlowTrend from '../components/cash-flow/CashFlowTrend'
+import CashFlowByCategory from '../components/cash-flow/CashFlowByCategory'
+import MonthlyComparison from '../components/cash-flow/MonthlyComparison'
 
 export default function CashFlowPage() {
-  const { toggleTheme } = useAuth();
-
-  const handleThemeToggle = () => {
-    const html = document.documentElement;
-    html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
-  };
-
   const handleAdd = () => {
-    console.log('Add clicked');
-  };
+    console.log('Add clicked')
+  }
 
   return (
     <>
@@ -28,7 +20,6 @@ export default function CashFlowPage() {
           showAddButton={true}
           addButtonText="Add"
           onAddClick={handleAdd}
-          onThemeToggle={handleThemeToggle}
         />
 
         <CashFlowSummary />
@@ -79,5 +70,5 @@ export default function CashFlowPage() {
         }
       `}</style>
     </>
-  );
+  )
 }

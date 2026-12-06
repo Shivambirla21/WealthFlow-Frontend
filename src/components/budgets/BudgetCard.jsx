@@ -6,39 +6,39 @@ const categories = [
   { id: 5, name: 'Entertainment', icon: '🎬', budget: 3000, spent: 3550 },
   { id: 6, name: 'Utilities', icon: '💡', budget: 5000, spent: 2830 },
   { id: 7, name: 'Health', icon: '❤️', budget: 4000, spent: 1650 },
-  { id: 8, name: 'Other', icon: '➕', budget: 8000, spent: 1000 }
-];
+  { id: 8, name: 'Other', icon: '➕', budget: 8000, spent: 1000 },
+]
 
 export default function BudgetCard({ currency = '₹', filter = 'all' }) {
   const getBudgetStatus = (budget, spent) => {
-    const percentage = (spent / budget) * 100;
-    if (percentage > 100) return { status: 'over', label: '▲ Over', color: 'var(--danger)' };
-    if (percentage >= 80) return { status: 'near', label: '● Near limit', color: 'var(--warning)' };
-    return { status: 'ok', label: '✓ On track', color: 'var(--success)' };
-  };
+    const percentage = (spent / budget) * 100
+    if (percentage > 100) return { status: 'over', label: '▲ Over', color: 'var(--danger)' }
+    if (percentage >= 80) return { status: 'near', label: '● Near limit', color: 'var(--warning)' }
+    return { status: 'ok', label: '✓ On track', color: 'var(--success)' }
+  }
 
   const getBarColor = (budget, spent) => {
-    const percentage = (spent / budget) * 100;
-    if (percentage > 100) return 'var(--danger)';
-    if (percentage >= 80) return 'var(--warning)';
-    return 'var(--primary)';
-  };
+    const percentage = (spent / budget) * 100
+    if (percentage > 100) return 'var(--danger)'
+    if (percentage >= 80) return 'var(--warning)'
+    return 'var(--primary)'
+  }
 
-  const filteredCategories = categories.filter(cat => {
-    const status = getBudgetStatus(cat.budget, cat.spent).status;
-    if (filter === 'all') return true;
-    if (filter === 'over') return status === 'over';
-    if (filter === 'on-track') return status === 'ok';
-    return true;
-  });
+  const filteredCategories = categories.filter((cat) => {
+    const status = getBudgetStatus(cat.budget, cat.spent).status
+    if (filter === 'all') return true
+    if (filter === 'over') return status === 'over'
+    if (filter === 'on-track') return status === 'ok'
+    return true
+  })
 
   return (
     <div className="budget-cards-grid">
       {filteredCategories.map((cat) => {
-        const status = getBudgetStatus(cat.budget, cat.spent);
-        const percentage = (cat.spent / cat.budget) * 100;
-        const remaining = cat.budget - cat.spent;
-        const isOver = cat.spent > cat.budget;
+        const status = getBudgetStatus(cat.budget, cat.spent)
+        const percentage = (cat.spent / cat.budget) * 100
+        const remaining = cat.budget - cat.spent
+        const isOver = cat.spent > cat.budget
 
         return (
           <div key={cat.id} className={`budget-card ${isOver ? 'over-budget' : ''}`}>
@@ -50,10 +50,17 @@ export default function BudgetCard({ currency = '₹', filter = 'all' }) {
               <span className={`status-badge ${status.status}`}>{status.label}</span>
             </div>
 
-            <div className="label">Budget {currency}{cat.budget.toLocaleString()}</div>
+            <div className="label">
+              Budget {currency}
+              {cat.budget.toLocaleString()}
+            </div>
 
             <div className="spent-amount">
-              {currency}{cat.spent.toLocaleString()} <span className="label" style={{ fontWeight: 500 }}>spent</span>
+              {currency}
+              {cat.spent.toLocaleString()}{' '}
+              <span className="label" style={{ fontWeight: 500 }}>
+                spent
+              </span>
             </div>
 
             <div className="percentage-row">
@@ -63,14 +70,18 @@ export default function BudgetCard({ currency = '₹', filter = 'all' }) {
             <div className="progress-bar">
               <div
                 className="progress-fill"
-                style={{ width: `${Math.min(percentage, 100)}%`, background: getBarColor(cat.budget, cat.spent) }}
+                style={{
+                  width: `${Math.min(percentage, 100)}%`,
+                  background: getBarColor(cat.budget, cat.spent),
+                }}
               ></div>
             </div>
 
             <div className="remaining-row">
               <span>{isOver ? 'Over by' : 'Remaining'}</span>
               <span style={{ color: isOver ? 'var(--danger)' : 'var(--text)', fontWeight: 600 }}>
-                {currency}{Math.abs(remaining).toLocaleString()}
+                {currency}
+                {Math.abs(remaining).toLocaleString()}
               </span>
             </div>
 
@@ -181,7 +192,7 @@ export default function BudgetCard({ currency = '₹', filter = 'all' }) {
               }
             `}</style>
           </div>
-        );
+        )
       })}
 
       <style>{`
@@ -204,5 +215,5 @@ export default function BudgetCard({ currency = '₹', filter = 'all' }) {
         }
       `}</style>
     </div>
-  );
+  )
 }

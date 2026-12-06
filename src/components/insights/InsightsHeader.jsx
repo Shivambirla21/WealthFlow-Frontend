@@ -6,13 +6,19 @@ export default function InsightsHeader({ period, onPeriodChange, onThemeToggle }
         <p>What changed, why it matters, and what to do next.</p>
       </div>
       <div className="insights-header-actions">
-        <select value={period} onChange={(event) => onPeriodChange(event.target.value)} aria-label="Insight period">
+        <select
+          value={period}
+          onChange={(event) => onPeriodChange(event.target.value)}
+          aria-label="Insight period"
+        >
           <option>September 2026</option>
           <option>August 2026</option>
           <option>July 2026</option>
           <option>Last 6 months</option>
         </select>
-        <button type="button" onClick={onThemeToggle}>◐ Theme</button>
+        <button type="button" onClick={onThemeToggle}>
+          ◐ Theme
+        </button>
       </div>
       <style>{`
         .insights-header{display:flex;justify-content:space-between;align-items:center;gap:16px}
@@ -24,5 +30,5 @@ export default function InsightsHeader({ period, onPeriodChange, onThemeToggle }
         @media(max-width:700px){.insights-header{align-items:flex-start;flex-direction:column}.insights-header-actions{width:100%}.insights-header-actions>*{flex:1}}
       `}</style>
     </header>
-  );
+  )
 }

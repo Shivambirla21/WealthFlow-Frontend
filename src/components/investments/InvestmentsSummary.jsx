@@ -69,5 +69,5 @@ export default function InvestmentsSummary() {
         }
       `}</style>
     </div>
-  );
+  )
 }

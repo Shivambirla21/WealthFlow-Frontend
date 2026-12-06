@@ -1,4 +1,5 @@
-import { useState } from 'react';
+/* eslint-disable jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events, jsx-a11y/label-has-associated-control -- a11y triage deferred to Step 7; modals rebuilt with ui/ primitives in Step 6 */
+import { useState } from 'react'
 
 const categories = [
   { id: 'food', icon: '🍔', label: 'Food' },
@@ -8,38 +9,40 @@ const categories = [
   { id: 'fun', icon: '🎬', label: 'Fun' },
   { id: 'utilities', icon: '💡', label: 'Utilities' },
   { id: 'health', icon: '❤️', label: 'Health' },
-  { id: 'other', icon: '➕', label: 'Other' }
-];
+  { id: 'other', icon: '➕', label: 'Other' },
+]
 
 const typeTabs = [
   { id: 'expense', label: 'Expense' },
   { id: 'income', label: 'Income' },
-  { id: 'transfer', label: 'Transfer' }
-];
+  { id: 'transfer', label: 'Transfer' },
+]
 
 export default function TransactionModal({ isOpen, onClose, onSave }) {
-  const [amount, setAmount] = useState('1250.00');
-  const [selectedCategory, setSelectedCategory] = useState('food');
-  const [selectedType, setSelectedType] = useState('expense');
-  const [merchant, setMerchant] = useState('Swiggy');
-  const [date, setDate] = useState('Oct 2, 2026');
-  const [account, setAccount] = useState('HDFC Card');
-  const [notes, setNotes] = useState('');
-  const [isRecurring, setIsRecurring] = useState(false);
+  const [amount, setAmount] = useState('1250.00')
+  const [selectedCategory, setSelectedCategory] = useState('food')
+  const [selectedType, setSelectedType] = useState('expense')
+  const [merchant, setMerchant] = useState('Swiggy')
+  const [date, setDate] = useState('Oct 2, 2026')
+  const [account, setAccount] = useState('HDFC Card')
+  const [notes, setNotes] = useState('')
+  const [isRecurring, setIsRecurring] = useState(false)
 
-  if (!isOpen) return null;
+  if (!isOpen) return null
 
   const formatAmount = (val) => {
-    const num = parseFloat(val) || 0;
-    return `₹${num.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-  };
+    const num = parseFloat(val) || 0
+    return `₹${num.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+  }
 
   return (
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-content" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
           <h2>Add transaction</h2>
-          <span className="close-btn" onClick={onClose}>✕</span>
+          <span className="close-btn" onClick={onClose}>
+            ✕
+          </span>
         </div>
 
         <div className="type-tabs">
@@ -89,11 +92,7 @@ export default function TransactionModal({ isOpen, onClose, onSave }) {
           </div>
           <div>
             <label>Date</label>
-            <input
-              className="form-input"
-              value={date}
-              onChange={(e) => setDate(e.target.value)}
-            />
+            <input className="form-input" value={date} onChange={(e) => setDate(e.target.value)} />
           </div>
         </div>
 
@@ -117,14 +116,27 @@ export default function TransactionModal({ isOpen, onClose, onSave }) {
 
         <div className="recurring-toggle">
           <span>Recurring payment</span>
-          <div className={`toggle ${isRecurring ? 'active' : ''}`} onClick={() => setIsRecurring(!isRecurring)}>
+          <div
+            className={`toggle ${isRecurring ? 'active' : ''}`}
+            onClick={() => setIsRecurring(!isRecurring)}
+          >
             <span className="toggle-circle"></span>
           </div>
         </div>
 
         <div className="modal-actions">
-          <button className="btn-secondary" onClick={onClose}>Cancel</button>
-          <button className="btn-primary" onClick={() => { onSave(); onClose(); }}>Save transaction</button>
+          <button className="btn-secondary" onClick={onClose}>
+            Cancel
+          </button>
+          <button
+            className="btn-primary"
+            onClick={() => {
+              onSave()
+              onClose()
+            }}
+          >
+            Save transaction
+          </button>
         </div>
 
         <style>{`
@@ -372,11 +384,11 @@ export default function TransactionModal({ isOpen, onClose, onSave }) {
         `}</style>
       </div>
     </div>
-  );
+  )
 }
 
 TransactionModal.defaultProps = {
   isOpen: false,
   onClose: () => {},
-  onSave: () => {}
-};
+  onSave: () => {},
+}

@@ -5,7 +5,7 @@ export default function SettingsAccounts() {
     { icon: '💳', name: 'ICICI · Amazon Pay card', status: 'Synced 2 days ago', type: 'wa' },
     { icon: '📈', name: 'Zerodha · Demat', status: 'Synced 1 hour ago', type: 'ok' },
     { icon: '💵', name: 'Cash wallet', status: 'Manual account', type: 'ok' },
-  ];
+  ]
 
   return (
     <div className="settings-card">
@@ -21,15 +21,25 @@ export default function SettingsAccounts() {
             </span>
           </div>
           <div className="actions">
-            <span className={`status ${acc.type}`}>{acc.type === 'ok' ? '✓ Connected' : '▲ Needs sync'}</span>
-            <button type="button" className="btn">Sync</button>
-            <button type="button" className="btn">Edit</button>
-            <button type="button" className="btn danger">Disconnect</button>
+            <span className={`status ${acc.type}`}>
+              {acc.type === 'ok' ? '✓ Connected' : '▲ Needs sync'}
+            </span>
+            <button type="button" className="btn">
+              Sync
+            </button>
+            <button type="button" className="btn">
+              Edit
+            </button>
+            <button type="button" className="btn danger">
+              Disconnect
+            </button>
           </div>
         </div>
       ))}
       <div style={{ marginTop: 16 }}>
-        <button type="button" className="btn primary">+ Connect account</button>
+        <button type="button" className="btn primary">
+          + Connect account
+        </button>
       </div>
       <style>{`
         .settings-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 26px; max-width: 820px; }
@@ -51,5 +61,5 @@ export default function SettingsAccounts() {
         .btn.danger { border-color: var(--danger); color: var(--danger); }
       `}</style>
     </div>
-  );
+  )
 }

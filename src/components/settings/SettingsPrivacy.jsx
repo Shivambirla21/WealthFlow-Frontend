@@ -1,13 +1,14 @@
-import { useState } from 'react';
+/* eslint-disable jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events -- a11y triage deferred to Step 7; modals rebuilt with ui/ primitives in Step 6 */
+import { useState } from 'react'
+
+const Toggle = ({ on, onChange }) => (
+  <div className={`toggle ${on ? 'on' : ''}`} onClick={() => onChange(!on)}></div>
+)
 
 export default function SettingsPrivacy() {
-  const [hideBalances, setHideBalances] = useState(false);
-  const [personalizedInsights, setPersonalizedInsights] = useState(true);
-  const [anonymousData, setAnonymousData] = useState(false);
-
-  const Toggle = ({ on, onChange }) => (
-    <div className={`toggle ${on ? 'on' : ''}`} onClick={() => onChange(!on)}></div>
-  );
+  const [hideBalances, setHideBalances] = useState(false)
+  const [personalizedInsights, setPersonalizedInsights] = useState(true)
+  const [anonymousData, setAnonymousData] = useState(false)
 
   return (
     <div className="settings-card">
@@ -33,7 +34,9 @@ export default function SettingsPrivacy() {
       <div className="row">
         <div>
           <b>Share anonymous usage data</b>
-          <span className="subtitle">Helps improve WealthFlow. Never includes your transactions</span>
+          <span className="subtitle">
+            Helps improve WealthFlow. Never includes your transactions
+          </span>
         </div>
         <Toggle on={anonymousData} onChange={setAnonymousData} />
       </div>
@@ -49,7 +52,9 @@ export default function SettingsPrivacy() {
       <div className="row">
         <div>
           <b>Your data is never sold</b>
-          <span className="subtitle">We don't sell or share your financial data with advertisers</span>
+          <span className="subtitle">
+            We don't sell or share your financial data with advertisers
+          </span>
         </div>
         <span className="status ok">✓ Guaranteed</span>
       </div>
@@ -70,5 +75,5 @@ export default function SettingsPrivacy() {
         .status.ok { background: rgba(16, 185, 129, 0.14); color: var(--success); }
       `}</style>
     </div>
-  );
+  )
 }

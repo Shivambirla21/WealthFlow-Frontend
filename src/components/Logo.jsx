@@ -1,5 +1,5 @@
 export default function Logo({ variant = 'lockup', height = 50 }) {
-  const style = { '--wf-logo-height': `${height}px` };
+  const style = { '--wf-logo-height': `${height}px` }
 
   if (variant === 'mark') {
     return (
@@ -10,7 +10,7 @@ export default function Logo({ variant = 'lockup', height = 50 }) {
         style={style}
         draggable="false"
       />
-    );
+    )
   }
 
   return (
@@ -30,5 +30,5 @@ export default function Logo({ variant = 'lockup', height = 50 }) {
         draggable="false"
       />
     </span>
-  );
+  )
 }

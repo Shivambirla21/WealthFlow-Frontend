@@ -1,30 +1,41 @@
-import { useEffect, useState } from 'react';
+/* eslint-disable jsx-a11y/no-static-element-interactions -- a11y triage deferred to Step 7; modals rebuilt with ui/ primitives in Step 6 */
+import { useEffect, useState } from 'react'
 
-const initialForm = { name: '', amount: '', categoryIndex: '0', billing: 'Monthly', day: '1', account: '', month: '10' };
+const initialForm = {
+  name: '',
+  amount: '',
+  categoryIndex: '0',
+  billing: 'Monthly',
+  day: '1',
+  account: '',
+  month: '10',
+}
 
 export default function RecurringModal({ isOpen, onClose, onSave, categories }) {
-  const [form, setForm] = useState(initialForm);
+  const [form, setForm] = useState(initialForm)
 
+  /* eslint-disable react-hooks/set-state-in-effect -- reset form when modal opens */
   useEffect(() => {
-    if (isOpen) setForm(initialForm);
-  }, [isOpen]);
+    if (isOpen) setForm(initialForm)
+  }, [isOpen])
+  /* eslint-enable react-hooks/set-state-in-effect */
 
-  if (!isOpen) return null;
+  if (!isOpen) return null
 
-  const update = (key, value) => setForm((current) => ({ ...current, [key]: value }));
+  const update = (key, value) => setForm((current) => ({ ...current, [key]: value }))
 
   const submit = (event) => {
-    event.preventDefault();
-    const amount = Number(form.amount);
-    if (!form.name.trim() || !Number.isFinite(amount) || amount <= 0) return;
+    event.preventDefault()
+    const amount = Number(form.amount)
+    if (!form.name.trim() || !Number.isFinite(amount) || amount <= 0) return
 
-    const month = Number(form.month);
-    const day = Number(form.day);
-    let year = 2026;
-    let dueDate = new Date(year, month - 1, day);
+    const month = Number(form.month)
+    const day = Number(form.day)
+    let year = 2026
+    let dueDate = new Date(year, month - 1, day)
     if (dueDate < new Date(2026, 9, 3)) {
-      year += 1;
-      dueDate = new Date(year, month - 1, day);
+      year += 1
+      dueDate = new Date(year, month - 1, day)
     }
 
     onSave({
@@ -38,24 +49,104 @@ export default function RecurringModal({ isOpen, onClose, onSave, categories }) 
       account: form.account.trim() || 'Not specified',
       status: 'Upcoming',
       variable: false,
-      daysUntil: Math.round((dueDate - new Date(2026, 9, 3)) / 86400000)
-    });
-  };
+      daysUntil: Math.round((dueDate - new Date(2026, 9, 3)) / 86400000),
+    })
+  }
 
   return (
-    <div className="recurring-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+    <div
+      className="recurring-modal-backdrop"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) onClose()
+      }}
+    >
       <form className="recurring-modal" onSubmit={submit}>
-        <div className="recurring-modal-heading"><h2>Add recurring payment</h2><button type="button" onClick={onClose} aria-label="Close">×</button></div>
-        <label>Name<input required value={form.name} onChange={(event) => update('name', event.target.value)} placeholder="e.g. Netflix" /></label>
-        <div className="recurring-modal-grid">
-          <label>Amount (₹)<input required type="number" min="1" step="1" value={form.amount} onChange={(event) => update('amount', event.target.value)} /></label>
-          <label>Category<select value={form.categoryIndex} onChange={(event) => update('categoryIndex', event.target.value)}>{categories.map((category, index) => <option value={index} key={category.name}>{category.name}</option>)}</select></label>
-          <label>Billing<select value={form.billing} onChange={(event) => update('billing', event.target.value)}><option>Monthly</option><option>Yearly</option></select></label>
-          <label>Due day<input required type="number" min="1" max="31" value={form.day} onChange={(event) => update('day', event.target.value)} /></label>
-          <label>Due month<select value={form.month} onChange={(event) => update('month', event.target.value)}>{Array.from({ length: 12 }, (_, index) => <option key={index + 1} value={index + 1}>{new Date(2026, index, 1).toLocaleString('en-IN', { month: 'long' })}</option>)}</select></label>
-          <label>Payment account<input value={form.account} onChange={(event) => update('account', event.target.value)} placeholder="e.g. HDFC Card" /></label>
+        <div className="recurring-modal-heading">
+          <h2>Add recurring payment</h2>
+          <button type="button" onClick={onClose} aria-label="Close">
+            ×
+          </button>
         </div>
-        <div className="recurring-modal-actions"><button type="button" onClick={onClose}>Cancel</button><button type="submit">Add payment</button></div>
+        <label>
+          Name
+          <input
+            required
+            value={form.name}
+            onChange={(event) => update('name', event.target.value)}
+            placeholder="e.g. Netflix"
+          />
+        </label>
+        <div className="recurring-modal-grid">
+          <label>
+            Amount (₹)
+            <input
+              required
+              type="number"
+              min="1"
+              step="1"
+              value={form.amount}
+              onChange={(event) => update('amount', event.target.value)}
+            />
+          </label>
+          <label>
+            Category
+            <select
+              value={form.categoryIndex}
+              onChange={(event) => update('categoryIndex', event.target.value)}
+            >
+              {categories.map((category, index) => (
+                <option value={index} key={category.name}>
+                  {category.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Billing
+            <select
+              value={form.billing}
+              onChange={(event) => update('billing', event.target.value)}
+            >
+              <option>Monthly</option>
+              <option>Yearly</option>
+            </select>
+          </label>
+          <label>
+            Due day
+            <input
+              required
+              type="number"
+              min="1"
+              max="31"
+              value={form.day}
+              onChange={(event) => update('day', event.target.value)}
+            />
+          </label>
+          <label>
+            Due month
+            <select value={form.month} onChange={(event) => update('month', event.target.value)}>
+              {Array.from({ length: 12 }, (_, index) => (
+                <option key={index + 1} value={index + 1}>
+                  {new Date(2026, index, 1).toLocaleString('en-IN', { month: 'long' })}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Payment account
+            <input
+              value={form.account}
+              onChange={(event) => update('account', event.target.value)}
+              placeholder="e.g. HDFC Card"
+            />
+          </label>
+        </div>
+        <div className="recurring-modal-actions">
+          <button type="button" onClick={onClose}>
+            Cancel
+          </button>
+          <button type="submit">Add payment</button>
+        </div>
       </form>
       <style>{`
         .recurring-modal-backdrop{position:fixed;inset:0;background:#0009;z-index:1000;display:grid;place-items:center;padding:18px}
@@ -72,5 +163,5 @@ export default function RecurringModal({ isOpen, onClose, onSave, categories }) 
         @media(max-width:480px){.recurring-modal-grid{grid-template-columns:1fr}}
       `}</style>
     </div>
-  );
+  )
 }

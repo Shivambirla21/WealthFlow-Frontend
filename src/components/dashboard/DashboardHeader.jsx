@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useState } from 'react'
 
-export default function DashboardHeader({ userName = 'Shivam', onThemeToggle, onSignOut }) {
-  const [period, setPeriod] = useState('This month');
+export default function DashboardHeader({ userName = 'Shivam', onThemeToggle }) {
+  const [period, setPeriod] = useState('This month')
 
   return (
     <div className="dashboard-header">
@@ -29,7 +29,9 @@ export default function DashboardHeader({ userName = 'Shivam', onThemeToggle, on
           <option>This year</option>
         </select>
 
-        <button className="action-btn" onClick={onThemeToggle}>◐ Theme</button>
+        <button className="action-btn" onClick={onThemeToggle}>
+          ◐ Theme
+        </button>
         <button className="action-btn">Customize</button>
         <button className="action-btn primary">+ Add</button>
       </div>
@@ -129,5 +131,5 @@ export default function DashboardHeader({ userName = 'Shivam', onThemeToggle, on
         }
       `}</style>
     </div>
-  );
+  )
 }

@@ -2,14 +2,21 @@ const comparisonData = [
   { metric: 'Income', august: 85000, september: 87000, change: 2.4, changeType: 'positive' },
   { metric: 'Expenses', august: 57500, september: 58580, change: 1.9, changeType: 'positive' },
   { metric: 'Net cash flow', august: 27500, september: 28420, change: 3.3, changeType: 'positive' },
-  { metric: 'Savings rate', august: '32.4%', september: '32.7%', change: 0.3, changeType: 'positive', isPercentage: true }
-];
+  {
+    metric: 'Savings rate',
+    august: '32.4%',
+    september: '32.7%',
+    change: 0.3,
+    changeType: 'positive',
+    isPercentage: true,
+  },
+]
 
 export default function MonthlyComparison({ currency = '₹' }) {
   const formatValue = (value, isPercentage) => {
-    if (isPercentage) return value;
-    return `${currency}${value.toLocaleString()}`;
-  };
+    if (isPercentage) return value
+    return `${currency}${value.toLocaleString()}`
+  }
 
   return (
     <div className="monthly-comparison">
@@ -30,9 +37,13 @@ export default function MonthlyComparison({ currency = '₹' }) {
             <tr key={index}>
               <td>{row.metric}</td>
               <td>{formatValue(row.august, row.isPercentage)}</td>
-              <td><b>{formatValue(row.september, row.isPercentage)}</b></td>
+              <td>
+                <b>{formatValue(row.september, row.isPercentage)}</b>
+              </td>
               <td className={row.changeType}>
-                {row.changeType === 'positive' ? '↑ +' : '↓ −'}{row.change}{row.isPercentage ? ' pts' : '%'}
+                {row.changeType === 'positive' ? '↑ +' : '↓ −'}
+                {row.change}
+                {row.isPercentage ? ' pts' : '%'}
               </td>
             </tr>
           ))}
@@ -106,5 +117,5 @@ export default function MonthlyComparison({ currency = '₹' }) {
         }
       `}</style>
     </div>
-  );
+  )
 }

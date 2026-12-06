@@ -68,5 +68,5 @@ export default function InvestmentsHeader({ onThemeToggle }) {
         }
       `}</style>
     </div>
-  );
+  )
 }

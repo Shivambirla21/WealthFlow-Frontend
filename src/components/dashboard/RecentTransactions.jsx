@@ -1,9 +1,15 @@
 const transactions = [
-  { merchant: 'Apple', category: 'Technology', account: 'HDFC Card', date: 'Sep 28', amount: -1299 },
+  {
+    merchant: 'Apple',
+    category: 'Technology',
+    account: 'HDFC Card',
+    date: 'Sep 28',
+    amount: -1299,
+  },
   { merchant: 'Salary', category: 'Income', account: 'Bank', date: 'Sep 27', amount: 75000 },
   { merchant: 'Swiggy', category: 'Food', account: 'Credit Card', date: 'Sep 26', amount: -620 },
-  { merchant: 'Amazon', category: 'Shopping', account: 'ICICI Card', date: 'Sep 24', amount: -340 }
-];
+  { merchant: 'Amazon', category: 'Shopping', account: 'ICICI Card', date: 'Sep 24', amount: -340 },
+]
 
 export default function RecentTransactions({ currency = '₹' }) {
   return (
@@ -26,12 +32,21 @@ export default function RecentTransactions({ currency = '₹' }) {
         <tbody>
           {transactions.map((tx) => (
             <tr key={tx.merchant + tx.date}>
-              <td><strong>{tx.merchant}</strong></td>
+              <td>
+                <strong>{tx.merchant}</strong>
+              </td>
               <td>{tx.category}</td>
               <td>{tx.account}</td>
               <td>{tx.date}</td>
-              <td style={{ textAlign: 'right', color: tx.amount > 0 ? 'var(--success)' : 'var(--text)' }}>
-                {tx.amount > 0 ? '+' : ''}{currency}{Math.abs(tx.amount).toLocaleString()}
+              <td
+                style={{
+                  textAlign: 'right',
+                  color: tx.amount > 0 ? 'var(--success)' : 'var(--text)',
+                }}
+              >
+                {tx.amount > 0 ? '+' : ''}
+                {currency}
+                {Math.abs(tx.amount).toLocaleString()}
               </td>
             </tr>
           ))}
@@ -115,5 +130,5 @@ export default function RecentTransactions({ currency = '₹' }) {
         }
       `}</style>
     </div>
-  );
+  )
 }

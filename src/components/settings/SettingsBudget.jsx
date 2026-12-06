@@ -1,15 +1,16 @@
-import { useState } from 'react';
+/* eslint-disable jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events -- a11y triage deferred to Step 7; modals rebuilt with ui/ primitives in Step 6 */
+import { useState } from 'react'
+
+const Toggle = ({ on, onChange }) => (
+  <div className={`toggle ${on ? 'on' : ''}`} onClick={() => onChange(!on)}></div>
+)
 
 export default function SettingsBudget() {
-  const [defaultBudget, setDefaultBudget] = useState('₹60,000');
-  const [monthStart, setMonthStart] = useState('1st');
-  const [alertThreshold, setAlertThreshold] = useState(80);
-  const [rollover, setRollover] = useState(false);
-  const [autoFill, setAutoFill] = useState(true);
-
-  const Toggle = ({ on, onChange }) => (
-    <div className={`toggle ${on ? 'on' : ''}`} onClick={() => onChange(!on)}></div>
-  );
+  const [defaultBudget, setDefaultBudget] = useState('₹60,000')
+  const [monthStart, setMonthStart] = useState('1st')
+  const [alertThreshold, setAlertThreshold] = useState(80)
+  const [rollover, setRollover] = useState(false)
+  const [autoFill, setAutoFill] = useState(true)
 
   return (
     <div className="settings-card">
@@ -21,7 +22,12 @@ export default function SettingsBudget() {
           <b>Default monthly budget</b>
           <span className="subtitle">Used when you create a new month</span>
         </div>
-        <input type="text" className="input" value={defaultBudget} onChange={(e) => setDefaultBudget(e.target.value)} />
+        <input
+          type="text"
+          className="input"
+          value={defaultBudget}
+          onChange={(e) => setDefaultBudget(e.target.value)}
+        />
       </div>
 
       <div className="row">
@@ -29,7 +35,11 @@ export default function SettingsBudget() {
           <b>Month starts on</b>
           <span className="subtitle">Day your budget month begins</span>
         </div>
-        <select className="select" value={monthStart} onChange={(e) => setMonthStart(e.target.value)}>
+        <select
+          className="select"
+          value={monthStart}
+          onChange={(e) => setMonthStart(e.target.value)}
+        >
           <option value="1st">1st</option>
           <option value="25th">25th</option>
           <option value="28th">28th</option>
@@ -42,7 +52,13 @@ export default function SettingsBudget() {
           <span className="subtitle">Warn me when a category reaches this level</span>
         </div>
         <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-          <input type="range" min="50" max="100" value={alertThreshold} onChange={(e) => setAlertThreshold(parseInt(e.target.value))} />
+          <input
+            type="range"
+            min="50"
+            max="100"
+            value={alertThreshold}
+            onChange={(e) => setAlertThreshold(parseInt(e.target.value))}
+          />
           <b>{alertThreshold}%</b>
         </div>
       </div>
@@ -79,5 +95,5 @@ export default function SettingsBudget() {
         .toggle.on:after { left: 21px; }
       `}</style>
     </div>
-  );
+  )
 }

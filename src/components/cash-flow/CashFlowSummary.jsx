@@ -5,14 +5,14 @@ export default function CashFlowSummary({ currency = '₹' }) {
       value: 87000,
       change: 2.4,
       changeType: 'positive',
-      comparison: 'vs last month'
+      comparison: 'vs last month',
     },
     {
       label: 'Expenses',
       value: 58580,
       change: 1.9,
       changeType: 'positive',
-      comparison: 'vs last month'
+      comparison: 'vs last month',
     },
     {
       label: 'Net cash flow',
@@ -20,7 +20,7 @@ export default function CashFlowSummary({ currency = '₹' }) {
       change: 3.3,
       changeType: 'positive',
       comparison: 'vs last month',
-      isNet: true
+      isNet: true,
     },
     {
       label: 'Savings rate',
@@ -28,9 +28,9 @@ export default function CashFlowSummary({ currency = '₹' }) {
       change: 0.3,
       changeType: 'positive',
       comparison: 'pts',
-      isPercentage: true
-    }
-  ];
+      isPercentage: true,
+    },
+  ]
 
   return (
     <div className="cashflow-summary">
@@ -38,10 +38,13 @@ export default function CashFlowSummary({ currency = '₹' }) {
         <div key={item.label} className="summary-card">
           <div className="label">{item.label}</div>
           <div className={`value ${item.isNet ? 'positive' : ''}`}>
-            {item.isNet ? '+' : ''}{item.isPercentage ? '' : currency}{item.value.toLocaleString()}
+            {item.isNet ? '+' : ''}
+            {item.isPercentage ? '' : currency}
+            {item.value.toLocaleString()}
           </div>
           <span className={`change ${item.changeType}`}>
-            {item.changeType === 'positive' ? '↑ +' : '↓ −'}{item.change}% {item.comparison}
+            {item.changeType === 'positive' ? '↑ +' : '↓ −'}
+            {item.change}% {item.comparison}
           </span>
         </div>
       ))}
@@ -103,5 +106,5 @@ export default function CashFlowSummary({ currency = '₹' }) {
         }
       `}</style>
     </div>
-  );
+  )
 }

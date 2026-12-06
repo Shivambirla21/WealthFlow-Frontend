@@ -2,16 +2,29 @@ export default function ReportCard({ report, onGenerate, onPreview, onDownload, 
   return (
     <article className="reports-panel report-card">
       <div className="report-chart" aria-hidden="true">
-        {report.bars.map((height, index) => <i key={index} style={{ height: height + '%', background: report.color }} />)}
+        {report.bars.map((height, index) => (
+          <i key={index} style={{ height: height + '%', background: report.color }} />
+        ))}
       </div>
-      <h3><span>{report.icon}</span>{report.title}</h3>
+      <h3>
+        <span>{report.icon}</span>
+        {report.title}
+      </h3>
       <p>{report.description}</p>
       <div className="report-generated">Last generated · {report.lastGenerated}</div>
       <div className="report-card-actions">
-        <button type="button" className="report-primary" onClick={onGenerate} disabled={busy}>{busy ? 'Generating…' : 'Generate'}</button>
-        <button type="button" onClick={onPreview}>Preview</button>
-        <button type="button" onClick={onDownload}>Download PDF</button>
-        <button type="button" className="report-wide" onClick={onExport}>Export CSV</button>
+        <button type="button" className="report-primary" onClick={onGenerate} disabled={busy}>
+          {busy ? 'Generating…' : 'Generate'}
+        </button>
+        <button type="button" onClick={onPreview}>
+          Preview
+        </button>
+        <button type="button" onClick={onDownload}>
+          Download PDF
+        </button>
+        <button type="button" className="report-wide" onClick={onExport}>
+          Export CSV
+        </button>
       </div>
       <style>{`
         .report-card{display:flex;flex-direction:column;gap:12px;transition:transform .15s,border-color .15s}
@@ -30,5 +43,5 @@ export default function ReportCard({ report, onGenerate, onPreview, onDownload, 
         .report-card-actions .report-wide{grid-column:1/3}
       `}</style>
     </article>
-  );
+  )
 }

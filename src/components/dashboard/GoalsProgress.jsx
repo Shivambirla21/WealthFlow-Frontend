@@ -1,8 +1,8 @@
 const goals = [
   { name: 'Emergency Fund', current: 145000, target: 200000, color: 'var(--color-secondary)' },
   { name: 'New Laptop', current: 60000, target: 120000, color: 'var(--color-primary)' },
-  { name: 'Vacation', current: 30000, target: 150000, color: 'var(--color-warning)' }
-];
+  { name: 'Vacation', current: 30000, target: 150000, color: 'var(--color-warning)' },
+]
 
 export default function GoalsProgress({ currency = '₹' }) {
   return (
@@ -14,13 +14,15 @@ export default function GoalsProgress({ currency = '₹' }) {
 
       <div className="goals-list">
         {goals.map((goal) => {
-          const percent = (goal.current / goal.target) * 100;
+          const percent = (goal.current / goal.target) * 100
           return (
             <div key={goal.name} className="goal-item">
               <div className="goal-row">
                 <strong>{goal.name}</strong>
                 <span className="goal-info">
-                  {currency}{goal.current.toLocaleString()} / {currency}{goal.target.toLocaleString()} · {percent.toFixed(1)}%
+                  {currency}
+                  {goal.current.toLocaleString()} / {currency}
+                  {goal.target.toLocaleString()} · {percent.toFixed(1)}%
                 </span>
               </div>
               <div className="progress-bar">
@@ -30,7 +32,7 @@ export default function GoalsProgress({ currency = '₹' }) {
                 ></div>
               </div>
             </div>
-          );
+          )
         })}
       </div>
 
@@ -111,5 +113,5 @@ export default function GoalsProgress({ currency = '₹' }) {
         }
       `}</style>
     </div>
-  );
+  )
 }

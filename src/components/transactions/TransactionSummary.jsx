@@ -4,44 +4,46 @@ export default function TransactionSummary({ currency = '₹' }) {
       label: 'Total',
       value: 28420,
       subtitle: '12 transactions · Sep 2026',
-      showChange: false
+      showChange: false,
     },
     {
       label: 'Income',
       value: 87000,
       change: 6.2,
       changeType: 'positive',
-      showChange: true
+      showChange: true,
     },
     {
       label: 'Expenses',
       value: 58580,
       change: 3.8,
       changeType: 'negative',
-      showChange: true
+      showChange: true,
     },
     {
       label: 'Transfers',
       value: 10000,
       subtitle: 'Between accounts',
-      showChange: false
-    }
-  ];
+      showChange: false,
+    },
+  ]
 
   return (
     <div className="transaction-summary">
       {summary.map((item) => (
         <div key={item.label} className="summary-card">
           <div className="label">{item.label}</div>
-          <div className="value">{currency}{item.value.toLocaleString()}</div>
+          <div className="value">
+            {currency}
+            {item.value.toLocaleString()}
+          </div>
           {item.showChange && (
             <span className={`change ${item.changeType}`}>
-              {item.changeType === 'positive' ? '↑ +' : '↓ −'}{item.change}%
+              {item.changeType === 'positive' ? '↑ +' : '↓ −'}
+              {item.change}%
             </span>
           )}
-          {item.subtitle && (
-            <span className="subtitle">{item.subtitle}</span>
-          )}
+          {item.subtitle && <span className="subtitle">{item.subtitle}</span>}
         </div>
       ))}
 
@@ -103,5 +105,5 @@ export default function TransactionSummary({ currency = '₹' }) {
         }
       `}</style>
     </div>
-  );
+  )
 }

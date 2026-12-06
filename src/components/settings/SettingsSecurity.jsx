@@ -1,19 +1,30 @@
-import { useState } from 'react';
+/* eslint-disable jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events -- a11y triage deferred to Step 7; modals rebuilt with ui/ primitives in Step 6 */
+import { useState } from 'react'
+
+const Toggle = ({ on, onChange }) => (
+  <div className={`toggle ${on ? 'on' : ''}`} onClick={() => onChange(!on)}></div>
+)
 
 export default function SettingsSecurity() {
-  const [twoFactor, setTwoFactor] = useState(false);
-  const [biometric, setBiometric] = useState(false);
-  const [signInAlerts, setSignInAlerts] = useState(true);
+  const [twoFactor, setTwoFactor] = useState(false)
+  const [biometric, setBiometric] = useState(false)
+  const [signInAlerts, setSignInAlerts] = useState(true)
 
   const sessions = [
-    { icon: '💻', name: 'Chrome on Windows', location: 'Indore, India · This device', current: true },
-    { icon: '📱', name: 'WealthFlow iOS app', location: 'Indore, India · 2 hours ago', current: false },
+    {
+      icon: '💻',
+      name: 'Chrome on Windows',
+      location: 'Indore, India · This device',
+      current: true,
+    },
+    {
+      icon: '📱',
+      name: 'WealthFlow iOS app',
+      location: 'Indore, India · 2 hours ago',
+      current: false,
+    },
     { icon: '💻', name: 'Safari on macOS', location: 'Mumbai, India · 5 days ago', current: false },
-  ];
-
-  const Toggle = ({ on, onChange }) => (
-    <div className={`toggle ${on ? 'on' : ''}`} onClick={() => onChange(!on)}></div>
-  );
+  ]
 
   return (
     <div className="settings-card">
@@ -25,7 +36,9 @@ export default function SettingsSecurity() {
           <b>Password</b>
           <span className="subtitle">Last changed 3 months ago</span>
         </div>
-        <button type="button" className="btn">Change password</button>
+        <button type="button" className="btn">
+          Change password
+        </button>
       </div>
 
       <div className="row">
@@ -65,7 +78,9 @@ export default function SettingsSecurity() {
           {session.current ? (
             <span className="status ok">✓ Current</span>
           ) : (
-            <button type="button" className="btn">Sign out</button>
+            <button type="button" className="btn">
+              Sign out
+            </button>
           )}
         </div>
       ))}
@@ -98,5 +113,5 @@ export default function SettingsSecurity() {
         .btn { padding: 10px 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); font: 600 14px inherit; cursor: pointer; }
       `}</style>
     </div>
-  );
+  )
 }

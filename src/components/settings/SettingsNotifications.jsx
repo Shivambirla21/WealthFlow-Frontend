@@ -1,20 +1,63 @@
-import { useState } from 'react';
+/* eslint-disable jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events -- a11y triage deferred to Step 7; modals rebuilt with ui/ primitives in Step 6 */
+import { useState } from 'react'
+
+const Toggle = ({ on, onChange }) => (
+  <div className={`toggle ${on ? 'on' : ''}`} onClick={() => onChange(!on)}></div>
+)
 
 export default function SettingsNotifications() {
-  const [quietHours, setQuietHours] = useState(true);
+  const [quietHours, setQuietHours] = useState(true)
   const notificationTypes = [
-    { name: 'Budget warnings', desc: 'When a category nears or passes its limit', email: true, push: true, inApp: true },
-    { name: 'Upcoming payments', desc: 'Bills and EMIs due in the next 3 days', email: true, push: true, inApp: true },
-    { name: 'Goal milestones', desc: 'When you reach 25%, 50%, 75% and 100%', email: true, push: true, inApp: true },
-    { name: 'Large transactions', desc: 'Single transactions above ₹10,000', email: false, push: true, inApp: true },
-    { name: 'Unusual spending', desc: 'Spending that differs from your pattern', email: false, push: true, inApp: true },
-    { name: 'Account sync', desc: 'When a connected account fails to sync', email: true, push: false, inApp: true },
-    { name: 'System', desc: 'Product updates and security notices', email: false, push: false, inApp: true },
-  ];
-
-  const Toggle = ({ on, onChange }) => (
-    <div className={`toggle ${on ? 'on' : ''}`} onClick={() => onChange(!on)}></div>
-  );
+    {
+      name: 'Budget warnings',
+      desc: 'When a category nears or passes its limit',
+      email: true,
+      push: true,
+      inApp: true,
+    },
+    {
+      name: 'Upcoming payments',
+      desc: 'Bills and EMIs due in the next 3 days',
+      email: true,
+      push: true,
+      inApp: true,
+    },
+    {
+      name: 'Goal milestones',
+      desc: 'When you reach 25%, 50%, 75% and 100%',
+      email: true,
+      push: true,
+      inApp: true,
+    },
+    {
+      name: 'Large transactions',
+      desc: 'Single transactions above ₹10,000',
+      email: false,
+      push: true,
+      inApp: true,
+    },
+    {
+      name: 'Unusual spending',
+      desc: 'Spending that differs from your pattern',
+      email: false,
+      push: true,
+      inApp: true,
+    },
+    {
+      name: 'Account sync',
+      desc: 'When a connected account fails to sync',
+      email: true,
+      push: false,
+      inApp: true,
+    },
+    {
+      name: 'System',
+      desc: 'Product updates and security notices',
+      email: false,
+      push: false,
+      inApp: true,
+    },
+  ]
 
   return (
     <div className="settings-card">
@@ -64,5 +107,5 @@ export default function SettingsNotifications() {
         .toggle.on:after { left: 21px; }
       `}</style>
     </div>
-  );
+  )
 }

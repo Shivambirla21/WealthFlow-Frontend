@@ -2,24 +2,35 @@ const budgetData = [
   { category: 'Housing', spent: 1200, budget: 1500, color: 'var(--color-primary)' },
   { category: 'Food', spent: 620, budget: 800, color: 'var(--color-warning)' },
   { category: 'Transport', spent: 310, budget: 500, color: 'var(--color-secondary)' },
-  { category: 'Entertainment', spent: 240, budget: 300, color: 'var(--color-danger)', warning: true }
-];
+  {
+    category: 'Entertainment',
+    spent: 240,
+    budget: 300,
+    color: 'var(--color-danger)',
+    warning: true,
+  },
+]
 
 export default function BudgetHealth({ currency = '₹', totalBudget = 6000 }) {
-  const totalSpent = budgetData.reduce((sum, item) => sum + item.spent, 0);
-  const remaining = totalBudget - totalSpent;
-  const overallPercent = (totalSpent / totalBudget) * 100;
+  const totalSpent = budgetData.reduce((sum, item) => sum + item.spent, 0)
+  const remaining = totalBudget - totalSpent
+  const overallPercent = (totalSpent / totalBudget) * 100
 
   return (
     <div className="chart-card">
       <div className="chart-header">
         <h3>Budget Health</h3>
-        <span className="chart-subtitle">Monthly · {currency}{totalBudget.toLocaleString()}</span>
+        <span className="chart-subtitle">
+          Monthly · {currency}
+          {totalBudget.toLocaleString()}
+        </span>
       </div>
 
       <div className="budget-overview">
         <div className="budget-label">
-          Spent {currency}{totalSpent.toLocaleString()} · Remaining {currency}{remaining.toLocaleString()}
+          Spent {currency}
+          {totalSpent.toLocaleString()} · Remaining {currency}
+          {remaining.toLocaleString()}
         </div>
         <div className="budget-percent">{overallPercent.toFixed(1)}%</div>
         <div className="progress-bar">
@@ -32,7 +43,7 @@ export default function BudgetHealth({ currency = '₹', totalBudget = 6000 }) {
 
       <div className="budget-categories">
         {budgetData.map((item) => {
-          const percent = (item.spent / item.budget) * 100;
+          const percent = (item.spent / item.budget) * 100
           return (
             <div key={item.category} className="budget-category">
               <div className="category-row">
@@ -41,7 +52,9 @@ export default function BudgetHealth({ currency = '₹', totalBudget = 6000 }) {
                   {item.warning && <span className="warning-icon">⚠</span>}
                 </span>
                 <span className="category-spent">
-                  {currency}{item.spent.toLocaleString()} / {currency}{item.budget.toLocaleString()}
+                  {currency}
+                  {item.spent.toLocaleString()} / {currency}
+                  {item.budget.toLocaleString()}
                 </span>
               </div>
               <div className="progress-bar">
@@ -51,7 +64,7 @@ export default function BudgetHealth({ currency = '₹', totalBudget = 6000 }) {
                 ></div>
               </div>
             </div>
-          );
+          )
         })}
       </div>
 
@@ -156,5 +169,5 @@ export default function BudgetHealth({ currency = '₹', totalBudget = 6000 }) {
         }
       `}</style>
     </div>
-  );
+  )
 }

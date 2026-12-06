@@ -1,6 +1,17 @@
-import { useState } from 'react';
-
-const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const monthNames = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+]
 
 export default function GoalsDetail({ goal, currency = '₹', onContribute }) {
   if (!goal) {
@@ -23,36 +34,39 @@ export default function GoalsDetail({ goal, currency = '₹', onContribute }) {
           }
         `}</style>
       </div>
-    );
+    )
   }
 
-  const percentage = (goal.current / goal.target) * 100;
-  const remaining = Math.max(goal.target - goal.current, 0);
-  const monthsToGo = Math.ceil(remaining / goal.monthly);
-  const projectedMonth = 9 + monthsToGo;
+  const percentage = (goal.current / goal.target) * 100
+  const remaining = Math.max(goal.target - goal.current, 0)
+  const monthsToGo = Math.ceil(remaining / goal.monthly)
+  const projectedMonth = 9 + monthsToGo
 
-  const width = 560;
-  const height = 240;
-  const margin = { top: 30, right: 30, bottom: 40, left: 30 };
-  const chartWidth = width - margin.left - margin.right;
-  const chartHeight = height - margin.top - margin.bottom;
-  const maxValue = goal.target * 1.08;
+  const width = 560
+  const height = 240
+  const margin = { top: 30, right: 30, bottom: 40, left: 30 }
+  const chartWidth = width - margin.left - margin.right
+  const chartHeight = height - margin.top - margin.bottom
+  const maxValue = goal.target * 1.08
 
-  const getX = (monthIndex) => margin.left + (monthIndex * chartWidth) / (projectedMonth + 1);
-  const getY = (value) => margin.top + chartHeight - (value / maxValue) * chartHeight;
+  const getX = (monthIndex) => margin.left + (monthIndex * chartWidth) / (projectedMonth + 1)
+  const getY = (value) => margin.top + chartHeight - (value / maxValue) * chartHeight
 
-  const contributionHistory = [];
+  const contributionHistory = []
   for (let i = 0; i < 5; i++) {
-    const month = 9 - i;
-    contributionHistory.push({ month, amount: goal.monthly });
+    const month = 9 - i
+    contributionHistory.push({ month, amount: goal.monthly })
   }
 
   return (
     <div className="goals-detail">
       <h3>
-        <span>{goal.icon} {goal.name}</span>
+        <span>
+          {goal.icon} {goal.name}
+        </span>
         <button className="action-btn primary" onClick={() => onContribute?.(goal)}>
-          + Contribute {currency}{goal.monthly.toLocaleString()}
+          + Contribute {currency}
+          {goal.monthly.toLocaleString()}
         </button>
       </h3>
 
@@ -71,21 +85,35 @@ export default function GoalsDetail({ goal, currency = '₹', onContribute }) {
                 style={{ transition: 'stroke-dasharray 0.7s ease' }}
               />
             </g>
-            <text x="21" y="23" textAnchor="middle" fontSize="7.5" fontWeight="700" fill="var(--text)">
+            <text
+              x="21"
+              y="23"
+              textAnchor="middle"
+              fontSize="7.5"
+              fontWeight="700"
+              fill="var(--text)"
+            >
               {percentage.toFixed(1)}%
             </text>
           </svg>
           <div className="big-amount">
-            {currency}{goal.current.toLocaleString()} / {currency}{goal.target.toLocaleString()}
+            {currency}
+            {goal.current.toLocaleString()} / {currency}
+            {goal.target.toLocaleString()}
           </div>
           <div className="key-values">
             <div>
               <span className="label">Remaining</span>
-              <span>{currency}{remaining.toLocaleString()}</span>
+              <span>
+                {currency}
+                {remaining.toLocaleString()}
+              </span>
             </div>
             <div>
               <span className="label">Projected</span>
-              <span>{monthNames[projectedMonth % 12]} {2026 + Math.floor(projectedMonth / 12)}</span>
+              <span>
+                {monthNames[projectedMonth % 12]} {2026 + Math.floor(projectedMonth / 12)}
+              </span>
             </div>
           </div>
         </div>
@@ -95,14 +123,19 @@ export default function GoalsDetail({ goal, currency = '₹', onContribute }) {
             {percentage >= 100
               ? `Ahead of your ${goal.targetDate} target`
               : monthsToGo >= 2
-              ? `${monthsToGo} months behind target — consider raising your contribution`
-              : `On track for ${goal.targetDate}`}
+                ? `${monthsToGo} months behind target — consider raising your contribution`
+                : `On track for ${goal.targetDate}`}
           </div>
           <div className="progress-bar">
-            <div className="progress-fill" style={{ width: `${percentage}%`, background: goal.color }}></div>
+            <div
+              className="progress-fill"
+              style={{ width: `${percentage}%`, background: goal.color }}
+            ></div>
           </div>
           <div className="timeline">
-            <span>Start · {monthNames[goal.startMonth % 12]} {2026 + Math.floor(goal.startMonth / 12)}</span>
+            <span>
+              Start · {monthNames[goal.startMonth % 12]} {2026 + Math.floor(goal.startMonth / 12)}
+            </span>
             <span>Target · {goal.targetDate}</span>
           </div>
 
@@ -116,14 +149,9 @@ export default function GoalsDetail({ goal, currency = '₹', onContribute }) {
               stroke="#F59E0B"
               strokeDasharray="5 5"
             />
-            <text
-              x={width}
-              y={getY(goal.target) - 6}
-              fontSize="11"
-              textAnchor="end"
-              fill="#F59E0B"
-            >
-              Target {currency}{goal.target.toLocaleString()}
+            <text x={width} y={getY(goal.target) - 6} fontSize="11" textAnchor="end" fill="#F59E0B">
+              Target {currency}
+              {goal.target.toLocaleString()}
             </text>
             <path
               d={`M${getX(goal.startMonth)} ${getY(0)} L${getX(35)} ${getY(goal.target)}`}
@@ -152,9 +180,15 @@ export default function GoalsDetail({ goal, currency = '₹', onContribute }) {
             </text>
           </svg>
           <div className="legend">
-            <span><i className="dot" style={{ background: goal.color }}></i>Actual</span>
-            <span><i className="dot" style={{ background: goal.color, opacity: 0.5 }}></i>Projected</span>
-            <span><i className="dot" style={{ background: '#6B7280' }}></i>Planned path</span>
+            <span>
+              <i className="dot" style={{ background: goal.color }}></i>Actual
+            </span>
+            <span>
+              <i className="dot" style={{ background: goal.color, opacity: 0.5 }}></i>Projected
+            </span>
+            <span>
+              <i className="dot" style={{ background: '#6B7280' }}></i>Planned path
+            </span>
           </div>
         </div>
       </div>
@@ -165,14 +199,20 @@ export default function GoalsDetail({ goal, currency = '₹', onContribute }) {
           {contributionHistory.map((item, index) => (
             <div key={index} className="list-item">
               <span>{monthNames[item.month % 12]} 1 · Monthly contribution</span>
-              <span className="positive">+{currency}{item.amount.toLocaleString()}</span>
+              <span className="positive">
+                +{currency}
+                {item.amount.toLocaleString()}
+              </span>
             </div>
           ))}
         </div>
         <div className="key-values" style={{ margin: 0, alignContent: 'start' }}>
           <div>
             <span className="label">Monthly plan</span>
-            <span>{currency}{goal.monthly.toLocaleString()}</span>
+            <span>
+              {currency}
+              {goal.monthly.toLocaleString()}
+            </span>
           </div>
           <div>
             <span className="label">Months to go</span>
@@ -184,7 +224,10 @@ export default function GoalsDetail({ goal, currency = '₹', onContribute }) {
           </div>
           <div>
             <span className="label">Saved so far</span>
-            <span>{currency}{goal.current.toLocaleString()}</span>
+            <span>
+              {currency}
+              {goal.current.toLocaleString()}
+            </span>
           </div>
         </div>
       </div>
@@ -372,5 +415,5 @@ export default function GoalsDetail({ goal, currency = '₹', onContribute }) {
         }
       `}</style>
     </div>
-  );
+  )
 }

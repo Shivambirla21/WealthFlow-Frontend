@@ -1,7 +1,11 @@
-export default function AssetsVsLiabilities({ currency = '₹', assets = 105820, liabilities = 21200 }) {
-  const assetsPercentage = (assets / (assets + liabilities)) * 100;
-  const liabilitiesPercentage = (liabilities / (assets + liabilities)) * 100;
-  const ratio = assets / liabilities;
+export default function AssetsVsLiabilities({
+  currency = '₹',
+  assets = 105820,
+  liabilities = 21200,
+}) {
+  const assetsPercentage = (assets / (assets + liabilities)) * 100
+  const liabilitiesPercentage = (liabilities / (assets + liabilities)) * 100
+  const ratio = assets / liabilities
 
   return (
     <div className="assets-vs-liabilities">
@@ -16,8 +20,14 @@ export default function AssetsVsLiabilities({ currency = '₹', assets = 105820,
       </div>
 
       <div className="legend" style={{ margin: 0 }}>
-        <span><i className="dot" style={{ background: 'var(--success)' }}></i>Assets {currency}{assets.toLocaleString()}</span>
-        <span><i className="dot" style={{ background: 'var(--danger)' }}></i>Liabilities {currency}{liabilities.toLocaleString()} · {liabilitiesPercentage.toFixed(1)}%</span>
+        <span>
+          <i className="dot" style={{ background: 'var(--success)' }}></i>Assets {currency}
+          {assets.toLocaleString()}
+        </span>
+        <span>
+          <i className="dot" style={{ background: 'var(--danger)' }}></i>Liabilities {currency}
+          {liabilities.toLocaleString()} · {liabilitiesPercentage.toFixed(1)}%
+        </span>
       </div>
 
       <div className="key-3">
@@ -124,5 +134,5 @@ export default function AssetsVsLiabilities({ currency = '₹', assets = 105820,
         }
       `}</style>
     </div>
-  );
+  )
 }

@@ -36,7 +36,15 @@ export default {
         warning: 'var(--color-warning)',
       },
       fontFamily: {
-        sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+        sans: [
+          'Inter',
+          'ui-sans-serif',
+          'system-ui',
+          '-apple-system',
+          'BlinkMacSystemFont',
+          'Segoe UI',
+          'sans-serif',
+        ],
       },
       borderRadius: {
         control: 'var(--radius-control)',
@@ -48,4 +56,4 @@ export default {
     },
   },
   plugins: [],
-};
+}

@@ -6,26 +6,30 @@ export default function InvestmentReturns() {
     { name: 'Gold', color: '#F59E0B', value: 100000, gain: 14500 },
     { name: 'Real Estate', color: '#14B8A6', value: 90000, gain: 12000 },
     { name: 'Crypto', color: '#F26B5B', value: 60000, gain: 17500 },
-    { name: 'Cash', color: '#9CA3AF', value: 49000, gain: 1000 }
-  ];
+    { name: 'Cash', color: '#9CA3AF', value: 49000, gain: 1000 },
+  ]
 
-  const returns = assets.map(a => ({
-    name: a.name,
-    returnPct: a.gain / (a.value - a.gain) * 100,
-    color: a.color
-  })).sort((a, b) => b.returnPct - a.returnPct);
+  const returns = assets
+    .map((a) => ({
+      name: a.name,
+      returnPct: (a.gain / (a.value - a.gain)) * 100,
+      color: a.color,
+    }))
+    .sort((a, b) => b.returnPct - a.returnPct)
 
-  const formatPct = (v) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(1) + '%';
+  const formatPct = (v) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(1) + '%'
 
   return (
     <div className="investment-returns">
       <h3>Investment returns</h3>
       <div className="subtitle">Return % by asset class</div>
       <div className="returns-list">
-        {returns.map(r => (
+        {returns.map((r) => (
           <div key={r.name} className="return-bar">
             <span>{r.name}</span>
-            <span className="track"><i style={{ width: `${r.returnPct / 42 * 100}%`, background: r.color }}></i></span>
+            <span className="track">
+              <i style={{ width: `${(r.returnPct / 42) * 100}%`, background: r.color }}></i>
+            </span>
             <b className="up">▲ {formatPct(r.returnPct)}</b>
           </div>
         ))}
@@ -96,5 +100,5 @@ export default function InvestmentReturns() {
         }
       `}</style>
     </div>
-  );
+  )
 }

@@ -1,12 +1,12 @@
 export default function AssetsSummary({ assets }) {
-  const totalValue = assets.reduce((sum, a) => sum + a.value, 0);
-  const purchaseValue = assets.reduce((sum, a) => sum + a.purchaseValue, 0);
-  const totalGain = totalValue - purchaseValue;
-  const gainPct = purchaseValue > 0 ? ((totalValue - purchaseValue) / purchaseValue) * 100 : 0;
-  const categories = new Set(assets.map(a => a.categoryIndex)).size;
+  const totalValue = assets.reduce((sum, a) => sum + a.value, 0)
+  const purchaseValue = assets.reduce((sum, a) => sum + a.purchaseValue, 0)
+  const totalGain = totalValue - purchaseValue
+  const gainPct = purchaseValue > 0 ? ((totalValue - purchaseValue) / purchaseValue) * 100 : 0
+  const categories = new Set(assets.map((a) => a.categoryIndex)).size
 
-  const formatValue = (v) => '₹' + Math.round(Math.abs(v)).toLocaleString('en-IN');
-  const formatPct = (v) => v.toFixed(1) + '%';
+  const formatValue = (v) => '₹' + Math.round(Math.abs(v)).toLocaleString('en-IN')
+  const formatPct = (v) => v.toFixed(1) + '%'
 
   return (
     <div className="assets-summary">
@@ -23,7 +23,8 @@ export default function AssetsSummary({ assets }) {
       <div className="summary-card">
         <div className="label">Total gain</div>
         <div className={`value ${totalGain >= 0 ? 'positive' : 'negative'}`}>
-          {totalGain >= 0 ? '+' : '−'}{formatValue(totalGain)}
+          {totalGain >= 0 ? '+' : '−'}
+          {formatValue(totalGain)}
         </div>
         <span className={`change ${totalGain >= 0 ? 'up' : 'down'}`}>
           {totalGain >= 0 ? '▲' : '▼'} {Math.abs(gainPct).toFixed(1)}%
@@ -86,5 +87,5 @@ export default function AssetsSummary({ assets }) {
         }
       `}</style>
     </div>
-  );
+  )
 }

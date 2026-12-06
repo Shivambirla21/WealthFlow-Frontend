@@ -4,39 +4,50 @@ const alerts = [
     category: 'Entertainment',
     amount: 550,
     budget: 3000,
-    percentage: 118
+    percentage: 118,
   },
   {
     type: 'over',
     category: 'Shopping',
     amount: 800,
     budget: 6000,
-    percentage: 113
+    percentage: 113,
   },
   {
     type: 'near',
     category: 'Food',
-    remaining: 1580
-  }
-];
+    remaining: 1580,
+  },
+]
 
 export default function BudgetAlerts({ currency = '₹' }) {
   return (
     <div className="budget-alerts">
       <h3>Budget alerts</h3>
-      <div className="subtitle" style={{ marginBottom: 14 }}>Needs your attention</div>
+      <div className="subtitle" style={{ marginBottom: 14 }}>
+        Needs your attention
+      </div>
 
       {alerts.map((alert, index) => (
         <div key={index} className="alert-item">
           {alert.type === 'over' ? (
             <>
-              <b>▲ {alert.category} is {currency}{alert.amount} over</b>
-              <span className="label">{alert.percentage}% of {currency}{alert.budget.toLocaleString()} budget.</span>
+              <b>
+                ▲ {alert.category} is {currency}
+                {alert.amount} over
+              </b>
+              <span className="label">
+                {alert.percentage}% of {currency}
+                {alert.budget.toLocaleString()} budget.
+              </span>
             </>
           ) : (
             <>
               <b>● {alert.category} is near its limit</b>
-              <span className="label">{currency}{alert.remaining.toLocaleString()} left for the rest of the month.</span>
+              <span className="label">
+                {currency}
+                {alert.remaining.toLocaleString()} left for the rest of the month.
+              </span>
             </>
           )}
         </div>
@@ -80,5 +91,5 @@ export default function BudgetAlerts({ currency = '₹' }) {
         }
       `}</style>
     </div>
-  );
+  )
 }

@@ -1,20 +1,20 @@
-import { useState } from 'react';
+import { useState } from 'react'
 
 const paymentStatuses = [
   { id: 'upcoming', label: 'Upcoming' },
   { id: 'paid', label: 'Paid' },
-  { id: 'overdue', label: 'Overdue' }
-];
+  { id: 'overdue', label: 'Overdue' },
+]
 
 const payments = [
   { name: 'Netflix', date: 'Tomorrow', amount: 649 },
   { name: 'Rent', date: 'Oct 5', amount: 18000 },
   { name: 'Internet', date: 'Oct 7', amount: 799 },
-  { name: 'Insurance', date: 'Oct 12', amount: 12500 }
-];
+  { name: 'Insurance', date: 'Oct 12', amount: 12500 },
+]
 
 export default function UpcomingPayments({ currency = '₹' }) {
-  const [selectedStatus, setSelectedStatus] = useState('upcoming');
+  const [selectedStatus, setSelectedStatus] = useState('upcoming')
 
   return (
     <div className="chart-card">
@@ -40,7 +40,10 @@ export default function UpcomingPayments({ currency = '₹' }) {
               <strong>{payment.name}</strong>
               <span className="payment-date">{payment.date}</span>
             </div>
-            <strong className="payment-amount">{currency}{payment.amount.toLocaleString()}</strong>
+            <strong className="payment-amount">
+              {currency}
+              {payment.amount.toLocaleString()}
+            </strong>
           </div>
         ))}
       </div>
@@ -133,5 +136,5 @@ export default function UpcomingPayments({ currency = '₹' }) {
         }
       `}</style>
     </div>
-  );
+  )
 }

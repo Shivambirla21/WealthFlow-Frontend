@@ -1,68 +1,92 @@
-import { useState } from 'react';
+import { useState } from 'react'
 
 export default function PortfolioPerformance() {
-  const [range, setRange] = useState('1Y');
-  const [hoverIndex, setHoverIndex] = useState(null);
+  const [range, setRange] = useState('1Y')
+  const [hoverIndex, setHoverIndex] = useState(null)
 
-  const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const monthNames = [
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
+  ]
   const rangeConfig = {
     '1M': { n: 30, v: 1240000, i: 1090000, unit: 'd' },
     '6M': { n: 26, v: 1120000, i: 1040000, unit: 'w' },
     '1Y': { n: 52, v: 980000, i: 860000, unit: 'w' },
-    'All': { n: 60, v: 300000, i: 280000, unit: 'm' }
-  };
+    All: { n: 60, v: 300000, i: 280000, unit: 'm' },
+  }
 
   const generateData = (r) => {
-    const c = rangeConfig[r];
-    const n = c.n;
-    const e = new Date(2026, 8, 30);
-    const data = [];
+    const c = rangeConfig[r]
+    const n = c.n
+    const e = new Date(2026, 8, 30)
+    const data = []
 
     for (let i = 0; i < n; i++) {
-      const u = i / (n - 1);
-      const ns = Math.sin(i * 1.9) * 0.018 + Math.sin(i * 0.5) * 0.025;
-      const v = i === n - 1 ? 1284000 : c.v + (1284000 - c.v) * Math.pow(u, 1.1) + 1284000 * ns * (1 - u * 0.5);
-      const iv = c.i + (1100000 - c.i) * u;
-      const d = new Date(e);
-      if (c.unit === 'd') d.setDate(e.getDate() - (n - 1 - i));
-      else if (c.unit === 'w') d.setDate(e.getDate() - 7 * (n - 1 - i));
-      else d.setMonth(e.getMonth() - (n - 1 - i));
-      data.push({ v, i: iv, d, t: c.unit === 'm' ? `${monthNames[d.getMonth()]} '${String(d.getFullYear()).slice(2)}` : `${monthNames[d.getMonth()]} ${d.getDate()}` });
+      const u = i / (n - 1)
+      const ns = Math.sin(i * 1.9) * 0.018 + Math.sin(i * 0.5) * 0.025
+      const v =
+        i === n - 1
+          ? 1284000
+          : c.v + (1284000 - c.v) * Math.pow(u, 1.1) + 1284000 * ns * (1 - u * 0.5)
+      const iv = c.i + (1100000 - c.i) * u
+      const d = new Date(e)
+      if (c.unit === 'd') d.setDate(e.getDate() - (n - 1 - i))
+      else if (c.unit === 'w') d.setDate(e.getDate() - 7 * (n - 1 - i))
+      else d.setMonth(e.getMonth() - (n - 1 - i))
+      data.push({
+        v,
+        i: iv,
+        d,
+        t:
+          c.unit === 'm'
+            ? `${monthNames[d.getMonth()]} '${String(d.getFullYear()).slice(2)}`
+            : `${monthNames[d.getMonth()]} ${d.getDate()}`,
+      })
     }
-    return data;
-  };
+    return data
+  }
 
-  const data = generateData(range);
-  const W = 1000;
-  const H = 280;
-  const pt = 14;
-  const pb = 32;
-  const n = data.length;
-  const mx = Math.max(...data.map(p => p.v)) * 1.05;
-  const mn = Math.min(...data.map(p => Math.min(p.v, p.i))) * 0.9;
+  const data = generateData(range)
+  const W = 1000
+  const H = 280
+  const pt = 14
+  const pb = 32
+  const n = data.length
+  const mx = Math.max(...data.map((p) => p.v)) * 1.05
+  const mn = Math.min(...data.map((p) => Math.min(p.v, p.i))) * 0.9
 
-  const X = (i) => (i * W) / (n - 1);
-  const Y = (v) => H - pb - (H - pb - pt) * (v - mn) / (mx - mn);
+  const X = (i) => (i * W) / (n - 1)
+  const Y = (v) => H - pb - ((H - pb - pt) * (v - mn)) / (mx - mn)
 
-  const formatValue = (v) => '₹' + Math.round(v).toLocaleString('en-IN');
+  const formatValue = (v) => '₹' + Math.round(v).toLocaleString('en-IN')
 
   const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const u = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-    setHoverIndex(Math.round(u * (n - 1)));
-  };
+    const rect = e.currentTarget.getBoundingClientRect()
+    const u = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width))
+    setHoverIndex(Math.round(u * (n - 1)))
+  }
 
-  const handleMouseLeave = () => setHoverIndex(null);
+  const handleMouseLeave = () => setHoverIndex(null)
 
-  const hoverData = hoverIndex !== null ? data[hoverIndex] : null;
-  const gain = hoverData ? hoverData.v - hoverData.i : 0;
+  const hoverData = hoverIndex !== null ? data[hoverIndex] : null
+  const gain = hoverData ? hoverData.v - hoverData.i : 0
 
   return (
     <div className="portfolio-performance">
       <h3>
         Portfolio performance
         <span className="pill">
-          {['1M', '6M', '1Y', 'All'].map(r => (
+          {['1M', '6M', '1Y', 'All'].map((r) => (
             <button
               key={r}
               type="button"
@@ -75,7 +99,11 @@ export default function PortfolioPerformance() {
         </span>
       </h3>
       <div className="subtitle">Portfolio value vs amount invested</div>
-      <div className="chart-container" onMouseMove={handleMouseMove} onMouseLeave={handleMouseLeave}>
+      <div
+        className="chart-container"
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+      >
         <svg width="100%" height={H} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none">
           <defs>
             <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1">
@@ -83,7 +111,7 @@ export default function PortfolioPerformance() {
               <stop offset="1" stopColor="#635BFF" stopOpacity="0" />
             </linearGradient>
           </defs>
-          {[0, 0.25, 0.5, 0.75, 1].map(g => (
+          {[0, 0.25, 0.5, 0.75, 1].map((g) => (
             <line
               key={g}
               x1="0"
@@ -95,7 +123,9 @@ export default function PortfolioPerformance() {
             />
           ))}
           <path
-            d={data.map((p, i) => `${i === 0 ? 'M' : 'L'}${X(i).toFixed(1)} ${Y(p.i).toFixed(1)}`).join(' ')}
+            d={data
+              .map((p, i) => `${i === 0 ? 'M' : 'L'}${X(i).toFixed(1)} ${Y(p.i).toFixed(1)}`)
+              .join(' ')}
             fill="none"
             stroke="#6B7280"
             strokeWidth="1.5"
@@ -107,7 +137,9 @@ export default function PortfolioPerformance() {
             fill="url(#pg)"
           />
           <path
-            d={data.map((p, i) => `${i === 0 ? 'M' : 'L'}${X(i).toFixed(1)} ${Y(p.v).toFixed(1)}`).join(' ')}
+            d={data
+              .map((p, i) => `${i === 0 ? 'M' : 'L'}${X(i).toFixed(1)} ${Y(p.v).toFixed(1)}`)
+              .join(' ')}
             fill="none"
             stroke="#635BFF"
             strokeWidth="3"
@@ -128,31 +160,43 @@ export default function PortfolioPerformance() {
         </svg>
         {hoverData && (
           <div className="tooltip" style={{ left: `${(hoverIndex / (n - 1)) * 100}%` }}>
-            <span className="l">{hoverData.d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+            <span className="l">
+              {hoverData.d.toLocaleDateString('en-IN', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric',
+              })}
+            </span>
             <br />
             Value <b>{formatValue(hoverData.v)}</b>
             <br />
             Invested <b>{formatValue(hoverData.i)}</b>
             <br />
-            Return <b style={{ color: gain >= 0 ? 'var(--success)' : 'var(--danger)' }}>
-              {gain >= 0 ? '▲ +' : '▼ −'}{formatValue(Math.abs(gain))}
+            Return{' '}
+            <b style={{ color: gain >= 0 ? 'var(--success)' : 'var(--danger)' }}>
+              {gain >= 0 ? '▲ +' : '▼ −'}
+              {formatValue(Math.abs(gain))}
             </b>
           </div>
         )}
         <div className="xlabels">
-          {[0, 0.25, 0.5, 0.75, 1].map(u => {
-            const i = Math.round(u * (n - 1));
+          {[0, 0.25, 0.5, 0.75, 1].map((u) => {
+            const i = Math.round(u * (n - 1))
             return (
               <span key={u} style={{ left: `${u * 100}%` }}>
                 {data[i].t}
               </span>
-            );
+            )
           })}
         </div>
       </div>
       <div className="legend">
-        <span><i className="dot" style={{ background: '#635BFF' }}></i>Portfolio value</span>
-        <span><i className="dot" style={{ background: '#6B7280' }}></i>Invested</span>
+        <span>
+          <i className="dot" style={{ background: '#635BFF' }}></i>Portfolio value
+        </span>
+        <span>
+          <i className="dot" style={{ background: '#6B7280' }}></i>Invested
+        </span>
       </div>
       <style>{`
         .portfolio-performance {
@@ -260,5 +304,5 @@ export default function PortfolioPerformance() {
         }
       `}</style>
     </div>
-  );
+  )
 }

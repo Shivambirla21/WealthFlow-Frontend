@@ -1,51 +1,51 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext.jsx';
-import Logo from '../components/Logo.jsx';
+import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { useAuth } from '../hooks/useAuth.js'
+import Logo from '../components/Logo.jsx'
 
 export default function LoginPage({ mode = 'login' }) {
-  const isSignUp = mode === 'signup';
-  const navigate = useNavigate();
-  const { signIn, signUp, signInWithGoogle } = useAuth();
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
-  const [submitting, setSubmitting] = useState(false);
+  const isSignUp = mode === 'signup'
+  const navigate = useNavigate()
+  const { signIn, signUp, signInWithGoogle } = useAuth()
+  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [error, setError] = useState('')
+  const [submitting, setSubmitting] = useState(false)
 
   const switchMode = (nextMode) => {
-    setError('');
-    navigate(nextMode === 'signup' ? '/signup' : '/login');
-  };
+    setError('')
+    navigate(nextMode === 'signup' ? '/signup' : '/login')
+  }
 
   const handleSubmit = async (event) => {
-    event.preventDefault();
-    setError('');
+    event.preventDefault()
+    setError('')
 
-    const trimmedEmail = email.trim();
+    const trimmedEmail = email.trim()
     if (!trimmedEmail || !password) {
-      setError('Email and password are required.');
-      return;
+      setError('Email and password are required.')
+      return
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
-      setError('Enter a valid email address.');
-      return;
+      setError('Enter a valid email address.')
+      return
     }
 
-    setSubmitting(true);
+    setSubmitting(true)
     try {
       if (isSignUp) {
-        await signUp(trimmedEmail, password, name.trim());
+        await signUp(trimmedEmail, password, name.trim())
       } else {
-        await signIn(trimmedEmail, password);
+        await signIn(trimmedEmail, password)
       }
-      navigate('/dashboard', { replace: true });
+      navigate('/dashboard', { replace: true })
     } catch (err) {
-      setError(err?.message || (isSignUp ? 'Sign-up failed' : 'Sign-in failed'));
+      setError(err?.message || (isSignUp ? 'Sign-up failed' : 'Sign-in failed'))
     } finally {
-      setSubmitting(false);
+      setSubmitting(false)
     }
-  };
+  }
 
   return (
     <div className="auth-page">
@@ -54,7 +54,9 @@ export default function LoginPage({ mode = 'login' }) {
           <button type="button" className="logo" onClick={() => navigate('/')}>
             <Logo height={36} />
           </button>
-          <button type="button" className="btn" onClick={() => navigate('/')}>Back to home</button>
+          <button type="button" className="btn" onClick={() => navigate('/')}>
+            Back to home
+          </button>
         </div>
       </header>
 
@@ -68,7 +70,11 @@ export default function LoginPage({ mode = 'login' }) {
               : 'Sign in to see your money in one clear picture.'}
           </p>
 
-          {error ? <div className="auth-error" role="alert">{error}</div> : null}
+          {error ? (
+            <div className="auth-error" role="alert">
+              {error}
+            </div>
+          ) : null}
 
           {isSignUp ? (
             <label>
@@ -114,12 +120,7 @@ export default function LoginPage({ mode = 'login' }) {
             {submitting ? 'Please wait…' : isSignUp ? 'Create free account' : 'Log in'}
           </button>
 
-          <button
-            type="button"
-            className="btn lg"
-            disabled={submitting}
-            onClick={signInWithGoogle}
-          >
+          <button type="button" className="btn lg" disabled={submitting} onClick={signInWithGoogle}>
             Continue with Google
           </button>
 
@@ -295,5 +296,5 @@ export default function LoginPage({ mode = 'login' }) {
         }
       `}</style>
     </div>
-  );
+  )
 }

@@ -1,18 +1,22 @@
 export default function LiabilitiesSummary({ liabilities }) {
-  const totalOutstanding = liabilities.reduce((sum, l) => sum + l.outstanding, 0);
-  const monthlyPayments = liabilities.reduce((sum, l) => sum + l.minPayment, 0);
-  const weightedRate = liabilities.length > 0 && totalOutstanding > 0
-    ? liabilities.reduce((sum, l) => sum + l.outstanding * l.rate, 0) / totalOutstanding
-    : 0;
+  const totalOutstanding = liabilities.reduce((sum, l) => sum + l.outstanding, 0)
+  const monthlyPayments = liabilities.reduce((sum, l) => sum + l.minPayment, 0)
+  const weightedRate =
+    liabilities.length > 0 && totalOutstanding > 0
+      ? liabilities.reduce((sum, l) => sum + l.outstanding * l.rate, 0) / totalOutstanding
+      : 0
 
-  const today = 3;
-  const nextPayment = liabilities.length > 0 ? liabilities
-    .slice()
-    .sort((a, b) => ((a.dueDay - today + 31) % 31) - ((b.dueDay - today + 31) % 31))[0] : null;
+  const today = 3
+  const nextPayment =
+    liabilities.length > 0
+      ? liabilities
+          .slice()
+          .sort((a, b) => ((a.dueDay - today + 31) % 31) - ((b.dueDay - today + 31) % 31))[0]
+      : null
 
-  const daysUntilDue = nextPayment ? (nextPayment.dueDay - today + 31) % 31 : 0;
+  const daysUntilDue = nextPayment ? (nextPayment.dueDay - today + 31) % 31 : 0
 
-  const formatValue = (v) => '₹' + Math.round(Math.abs(v)).toLocaleString('en-IN');
+  const formatValue = (v) => '₹' + Math.round(Math.abs(v)).toLocaleString('en-IN')
 
   return (
     <div className="liabilities-summary">
@@ -33,8 +37,14 @@ export default function LiabilitiesSummary({ liabilities }) {
       </div>
       <div className="summary-card">
         <div className="label">Next payment due</div>
-        <div className="value" style={{ fontSize: '22px' }}>{nextPayment ? nextPayment.name : 'None scheduled'}</div>
-        <span className="warning">{nextPayment ? `▲ ${formatValue(nextPayment.minPayment)} · Oct ${nextPayment.dueDay} (in ${daysUntilDue} days)` : 'Add a liability to get started'}</span>
+        <div className="value" style={{ fontSize: '22px' }}>
+          {nextPayment ? nextPayment.name : 'None scheduled'}
+        </div>
+        <span className="warning">
+          {nextPayment
+            ? `▲ ${formatValue(nextPayment.minPayment)} · Oct ${nextPayment.dueDay} (in ${daysUntilDue} days)`
+            : 'Add a liability to get started'}
+        </span>
       </div>
       <style>{`
         .liabilities-summary {
@@ -86,5 +96,5 @@ export default function LiabilitiesSummary({ liabilities }) {
         }
       `}</style>
     </div>
-  );
+  )
 }

@@ -1,43 +1,141 @@
-const money = (value) => '₹' + Math.round(value).toLocaleString('en-IN');
+const money = (value) => '₹' + Math.round(value).toLocaleString('en-IN')
 
-export default function RecurringList({ items, categories, activeTab, onTabChange, activeCategory, onCategoryChange, onMarkPaid }) {
-  const tabs = ['All', 'Upcoming', 'Paid', 'Overdue'];
-  const filtered = items.filter((item) => (activeCategory === -1 || item.categoryIndex === activeCategory) && (activeTab === 'All' || item.status === activeTab));
+export default function RecurringList({
+  items,
+  categories,
+  activeTab,
+  onTabChange,
+  activeCategory,
+  onCategoryChange,
+  onMarkPaid,
+}) {
+  const tabs = ['All', 'Upcoming', 'Paid', 'Overdue']
+  const filtered = items.filter(
+    (item) =>
+      (activeCategory === -1 || item.categoryIndex === activeCategory) &&
+      (activeTab === 'All' || item.status === activeTab),
+  )
 
   return (
     <section className="recurring-panel recurring-list">
       <div className="recurring-list-heading">
         <h3>All recurring payments</h3>
-        <div className="recurring-tabs">{tabs.map((tab) => <button type="button" key={tab} className={activeTab === tab ? 'active' : ''} onClick={() => onTabChange(tab)}>{tab}</button>)}</div>
+        <div className="recurring-tabs">
+          {tabs.map((tab) => (
+            <button
+              type="button"
+              key={tab}
+              className={activeTab === tab ? 'active' : ''}
+              onClick={() => onTabChange(tab)}
+            >
+              {tab}
+            </button>
+          ))}
+        </div>
       </div>
       <div className="recurring-chips">
-        <button type="button" className={activeCategory === -1 ? 'active' : ''} onClick={() => onCategoryChange(-1)}>All</button>
-        {categories.map((category, index) => <button type="button" key={category.name} className={activeCategory === index ? 'active' : ''} onClick={() => onCategoryChange(index)}>{category.icon} {category.name}</button>)}
+        <button
+          type="button"
+          className={activeCategory === -1 ? 'active' : ''}
+          onClick={() => onCategoryChange(-1)}
+        >
+          All
+        </button>
+        {categories.map((category, index) => (
+          <button
+            type="button"
+            key={category.name}
+            className={activeCategory === index ? 'active' : ''}
+            onClick={() => onCategoryChange(index)}
+          >
+            {category.icon} {category.name}
+          </button>
+        ))}
       </div>
       {categories.map((category, index) => {
-        if (activeCategory !== -1 && activeCategory !== index) return null;
-        const group = items.filter((item) => item.categoryIndex === index && (activeTab === 'All' || item.status === activeTab));
-        if (!group.length) return null;
-        const monthly = group.reduce((sum, item) => sum + (item.billing === 'Yearly' ? item.amount / 12 : item.amount), 0);
+        if (activeCategory !== -1 && activeCategory !== index) return null
+        const group = items.filter(
+          (item) =>
+            item.categoryIndex === index && (activeTab === 'All' || item.status === activeTab),
+        )
+        if (!group.length) return null
+        const monthly = group.reduce(
+          (sum, item) => sum + (item.billing === 'Yearly' ? item.amount / 12 : item.amount),
+          0,
+        )
         return (
           <div key={category.name}>
             <div className="recurring-group-title">
-              <b><i style={{ background: category.color + '33' }}>{category.icon}</i>{category.name} <small>· {group.length}</small></b>
-              <strong>{money(monthly)} <small>/mo</small></strong>
+              <b>
+                <i style={{ background: category.color + '33' }}>{category.icon}</i>
+                {category.name} <small>· {group.length}</small>
+              </b>
+              <strong>
+                {money(monthly)} <small>/mo</small>
+              </strong>
             </div>
-            <div className="recurring-table-head"><span>Name</span><span>Amount</span><span>Billing</span><span>Next payment</span><span>Status</span><span /></div>
+            <div className="recurring-table-head">
+              <span>Name</span>
+              <span>Amount</span>
+              <span>Billing</span>
+              <span>Next payment</span>
+              <span>Status</span>
+              <span />
+            </div>
             {group.map((item) => (
               <div className="recurring-table-row" key={item.id}>
-                <div className="recurring-name"><i>{category.icon}</i><span><b>{item.name}</b><small>{item.account}{item.variable ? ' · variable' : ''}</small></span></div>
-                <b>{item.variable ? '~' : ''}{money(item.amount)}</b>
+                <div className="recurring-name">
+                  <i>{category.icon}</i>
+                  <span>
+                    <b>{item.name}</b>
+                    <small>
+                      {item.account}
+                      {item.variable ? ' · variable' : ''}
+                    </small>
+                  </span>
+                </div>
+                <b>
+                  {item.variable ? '~' : ''}
+                  {money(item.amount)}
+                </b>
                 <span>{item.billing}</span>
-                <span>{new Date(item.year, item.month - 1, item.day).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}<small>{item.status === 'Paid' ? 'Paid' : item.daysUntil < 0 ? Math.abs(item.daysUntil) + ' days overdue' : item.daysUntil === 0 ? 'Today' : item.daysUntil === 1 ? 'Tomorrow' : 'In ' + item.daysUntil + ' days'}</small></span>
-                <span><em className={item.status.toLowerCase()}>{item.status === 'Paid' ? '✓ Paid' : item.status === 'Overdue' ? '▼ Overdue' : '● Upcoming'}</em></span>
-                <span>{item.status !== 'Paid' && <button type="button" className="mark-paid" onClick={() => onMarkPaid(item.id)}>Mark paid</button>}</span>
+                <span>
+                  {new Date(item.year, item.month - 1, item.day).toLocaleDateString('en-IN', {
+                    day: 'numeric',
+                    month: 'short',
+                  })}
+                  <small>
+                    {item.status === 'Paid'
+                      ? 'Paid'
+                      : item.daysUntil < 0
+                        ? Math.abs(item.daysUntil) + ' days overdue'
+                        : item.daysUntil === 0
+                          ? 'Today'
+                          : item.daysUntil === 1
+                            ? 'Tomorrow'
+                            : 'In ' + item.daysUntil + ' days'}
+                  </small>
+                </span>
+                <span>
+                  <em className={item.status.toLowerCase()}>
+                    {item.status === 'Paid'
+                      ? '✓ Paid'
+                      : item.status === 'Overdue'
+                        ? '▼ Overdue'
+                        : '● Upcoming'}
+                  </em>
+                </span>
+                <span>
+                  {item.status !== 'Paid' && (
+                    <button type="button" className="mark-paid" onClick={() => onMarkPaid(item.id)}>
+                      Mark paid
+                    </button>
+                  )}
+                </span>
               </div>
             ))}
           </div>
-        );
+        )
       })}
       {!filtered.length && <p className="recurring-empty">Nothing here. You're all caught up.</p>}
       <style>{`
@@ -74,5 +172,5 @@ export default function RecurringList({ items, categories, activeTab, onTabChang
         @media(max-width:620px){.recurring-list-heading{align-items:flex-start;flex-direction:column}.recurring-tabs{width:100%;justify-content:space-between}.recurring-tabs button{padding:6px 8px}.recurring-table-row{grid-template-columns:1.5fr 1fr;gap:8px}.recurring-table-row>:nth-child(4){display:none}.recurring-table-row>:nth-child(5){text-align:right}.recurring-table-row>:nth-child(6){grid-column:2;justify-self:end}}
       `}</style>
     </section>
-  );
+  )
 }

@@ -1,29 +1,24 @@
-import { useState } from 'react';
+/* eslint-disable jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events -- a11y triage deferred to Step 7; modals rebuilt with ui/ primitives in Step 6 */
+import { useState } from 'react'
 
 export default function AssetsList({ assets, categories, onEdit, onDelete, filterCategory }) {
-  const [filter, setFilter] = useState(filterCategory || -1);
+  const [filter, setFilter] = useState(filterCategory || -1)
 
-  const formatValue = (v) => '₹' + Math.round(Math.abs(v)).toLocaleString('en-IN');
-  const formatPct = (v, p) => p ? ((v - p) / p * 100).toFixed(1) + '%' : '0.0%';
+  const formatValue = (v) => '₹' + Math.round(Math.abs(v)).toLocaleString('en-IN')
+  const formatPct = (v, p) => (p ? (((v - p) / p) * 100).toFixed(1) + '%' : '0.0%')
 
   const handleFilterClick = (catIndex) => {
-    setFilter(catIndex);
-  };
+    setFilter(catIndex)
+  }
 
-  const visibleCategories = filter >= 0
-    ? categories.filter((_, i) => i === filter)
-    : categories;
+  const visibleCategories = filter >= 0 ? categories.filter((_, i) => i === filter) : categories
 
-  const filteredAssets = filter >= 0
-    ? assets.filter(a => a.categoryIndex === filter)
-    : assets;
+  const filteredAssets = filter >= 0 ? assets.filter((a) => a.categoryIndex === filter) : assets
 
   if (filteredAssets.length === 0) {
     return (
       <div className="assets-list">
-        <div className="no-assets">
-          No assets yet. Add your first asset to start tracking.
-        </div>
+        <div className="no-assets">No assets yet. Add your first asset to start tracking.</div>
         <style>{`
           .assets-list {
             background: var(--surface);
@@ -39,7 +34,7 @@ export default function AssetsList({ assets, categories, onEdit, onDelete, filte
           }
         `}</style>
       </div>
-    );
+    )
   }
 
   return (
@@ -66,16 +61,18 @@ export default function AssetsList({ assets, categories, onEdit, onDelete, filte
 
       <div className="list-content">
         {visibleCategories.map((cat, i) => {
-          const categoryAssets = assets.filter(a => a.categoryIndex === i);
-          if (categoryAssets.length === 0) return null;
+          const categoryAssets = assets.filter((a) => a.categoryIndex === i)
+          if (categoryAssets.length === 0) return null
 
-          const categoryTotal = categoryAssets.reduce((sum, a) => sum + a.value, 0);
+          const categoryTotal = categoryAssets.reduce((sum, a) => sum + a.value, 0)
 
           return (
             <div key={i} className="category-section">
               <div className="category-header">
                 <div>
-                  <span className="icon" style={{ background: `${cat.color}33` }}>{cat.icon}</span>
+                  <span className="icon" style={{ background: `${cat.color}33` }}>
+                    {cat.icon}
+                  </span>
                   {cat.name}
                   <span className="subtitle"> · {categoryAssets.length}</span>
                 </div>
@@ -90,9 +87,9 @@ export default function AssetsList({ assets, categories, onEdit, onDelete, filte
                 <span></span>
               </div>
               {categoryAssets.map((asset, idx) => {
-                const change = asset.value - asset.purchaseValue;
-                const isPositive = change >= 0;
-                const assetIndex = assets.indexOf(asset);
+                const change = asset.value - asset.purchaseValue
+                const isPositive = change >= 0
+                const assetIndex = assets.indexOf(asset)
 
                 return (
                   <div key={idx} className="row">
@@ -103,23 +100,34 @@ export default function AssetsList({ assets, categories, onEdit, onDelete, filte
                         <span className="subtitle">{asset.status}</span>
                       </span>
                     </span>
-                    <span><b>{formatValue(asset.value)}</b></span>
+                    <span>
+                      <b>{formatValue(asset.value)}</b>
+                    </span>
                     <span className="subtitle">{formatValue(asset.purchaseValue)}</span>
                     <span className={isPositive ? 'up' : 'down'}>
-                      {change === 0 ? '— ' + formatValue(0) : (isPositive ? '▲ +' : '▼ −') + formatValue(Math.abs(change))}
+                      {change === 0
+                        ? '— ' + formatValue(0)
+                        : (isPositive ? '▲ +' : '▼ −') + formatValue(Math.abs(change))}
                     </span>
                     <span className={isPositive ? 'up' : 'down'}>
-                      {change === 0 ? '0.0%' : (isPositive ? '▲ ' : '▼ ') + Math.abs(formatPct(asset.value, asset.purchaseValue))}
+                      {change === 0
+                        ? '0.0%'
+                        : (isPositive ? '▲ ' : '▼ ') +
+                          Math.abs(formatPct(asset.value, asset.purchaseValue))}
                     </span>
                     <span className="actions">
-                      <i title="Edit" onClick={() => onEdit(assetIndex)}>✎</i>
-                      <i className="delete" title="Delete" onClick={() => onDelete(assetIndex)}>🗑</i>
+                      <i title="Edit" onClick={() => onEdit(assetIndex)}>
+                        ✎
+                      </i>
+                      <i className="delete" title="Delete" onClick={() => onDelete(assetIndex)}>
+                        🗑
+                      </i>
                     </span>
                   </div>
-                );
+                )
               })}
             </div>
-          );
+          )
         })}
       </div>
       <style>{`
@@ -285,5 +293,5 @@ export default function AssetsList({ assets, categories, onEdit, onDelete, filte
         }
       `}</style>
     </div>
-  );
+  )
 }
