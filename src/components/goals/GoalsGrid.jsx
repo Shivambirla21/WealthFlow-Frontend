@@ -1,76 +1,9 @@
 /* eslint-disable jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events -- a11y triage deferred to Step 7; modals rebuilt with ui/ primitives in Step 6 */
 import { useState } from 'react'
 
-const goals = [
-  {
-    id: 1,
-    name: 'Emergency Fund',
-    icon: '🛟',
-    current: 145000,
-    target: 200000,
-    monthly: 10000,
-    startMonth: 9,
-    targetDate: 'Jun 2027',
-    color: '#14B8A6',
-  },
-  {
-    id: 2,
-    name: 'Vacation',
-    icon: '🏝',
-    current: 60000,
-    target: 150000,
-    monthly: 15000,
-    startMonth: 6,
-    targetDate: 'Apr 2027',
-    color: '#F59E0B',
-  },
-  {
-    id: 3,
-    name: 'New Laptop',
-    icon: '💻',
-    current: 60000,
-    target: 120000,
-    monthly: 12000,
-    startMonth: 3,
-    targetDate: 'Jan 2027',
-    color: '#635BFF',
-  },
-  {
-    id: 4,
-    name: 'Car',
-    icon: '🚗',
-    current: 180000,
-    target: 800000,
-    monthly: 25000,
-    startMonth: 0,
-    targetDate: 'Dec 2028',
-    color: '#60A5FA',
-  },
-  {
-    id: 5,
-    name: 'House',
-    icon: '🏠',
-    current: 400000,
-    target: 5000000,
-    monthly: 50000,
-    startMonth: 0,
-    targetDate: 'Dec 2032',
-    color: '#A78BFA',
-  },
-  {
-    id: 6,
-    name: 'Investment',
-    icon: '📈',
-    current: 130000,
-    target: 300000,
-    monthly: 12000,
-    startMonth: 4,
-    targetDate: 'Dec 2027',
-    color: '#34D399',
-  },
-]
+import { sampleGoals } from '../../data/sample/goals.js'
 
-export default function GoalsGrid({ currency = '₹', onSelectGoal }) {
+export default function GoalsGrid({ currency = '₹', onSelectGoal, goals = sampleGoals }) {
   const [selectedId, setSelectedId] = useState(null)
 
   const getGoalStatus = (current, target) => {

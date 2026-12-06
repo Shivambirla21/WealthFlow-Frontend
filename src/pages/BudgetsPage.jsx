@@ -7,12 +7,21 @@ import BudgetVsActual from '../components/budgets/BudgetVsActual'
 import BudgetAlerts from '../components/budgets/BudgetAlerts'
 import MonthlySpending from '../components/budgets/MonthlySpending'
 import BudgetUtilization from '../components/budgets/BudgetUtilization'
+import BudgetModal from '../components/budgets/BudgetModal.jsx'
+import { sampleBudgets } from '../data/sample/budgets.js'
 
 export default function BudgetsPage() {
   const [filter, setFilter] = useState('all')
+  const [budgets, setBudgets] = useState(sampleBudgets)
+  const [showModal, setShowModal] = useState(false)
 
-  const handleCreateBudget = () => {
-    console.log('Create budget clicked')
+  const handleCreateBudget = () => setShowModal(true)
+
+  const handleSaveBudget = (budget) => {
+    setBudgets((current) => [
+      ...current,
+      { ...budget, id: Math.max(0, ...current.map((b) => b.id)) + 1 },
+    ])
   }
 
   return (
@@ -31,7 +40,7 @@ export default function BudgetsPage() {
 
         <BudgetFilters activeFilter={filter} onFilterChange={setFilter} />
 
-        <BudgetCard filter={filter} />
+        <BudgetCard filter={filter} budgets={budgets} />
 
         <div className="budgets-row" style={{ gridTemplateColumns: '1.5fr 1fr' }}>
           <BudgetVsActual />
@@ -43,6 +52,12 @@ export default function BudgetsPage() {
           <BudgetUtilization />
         </div>
       </main>
+
+      <BudgetModal
+        isOpen={showModal}
+        onClose={() => setShowModal(false)}
+        onSave={handleSaveBudget}
+      />
 
       <style>{`
         .budgets-main {

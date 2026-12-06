@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import GlobalHeader from '../components/layout/GlobalHeader.jsx'
+import TransactionModal from '../components/transactions/TransactionModal.jsx'
 import StatCards from '../components/dashboard/StatCards'
 import NetWorthChart from '../components/dashboard/NetWorthChart'
 import CashFlowChart from '../components/dashboard/CashFlowChart'
@@ -12,6 +14,7 @@ import { useAuth } from '../hooks/useAuth.js'
 
 export default function DashboardPage({ currency = '₹' }) {
   const { userName } = useAuth()
+  const [showModal, setShowModal] = useState(false)
 
   return (
     <>
@@ -22,6 +25,7 @@ export default function DashboardPage({ currency = '₹' }) {
           showSearch={true}
           showAddButton={true}
           addButtonText="Add transaction"
+          onAddClick={() => setShowModal(true)}
         />
 
         <StatCards currency={currency} />
@@ -46,6 +50,8 @@ export default function DashboardPage({ currency = '₹' }) {
           <GoalsProgress currency={currency} />
         </div>
       </main>
+
+      <TransactionModal isOpen={showModal} onClose={() => setShowModal(false)} />
 
       <style>{`
         html[data-theme="dark"] .chart-card {

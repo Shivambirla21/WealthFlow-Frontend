@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom'
 import GlobalHeader from '../components/layout/GlobalHeader.jsx'
 import NetWorthHero from '../components/net-worth/NetWorthHero'
 import NetWorthChart from '../components/net-worth/NetWorthChart'
@@ -6,8 +7,10 @@ import LiabilitiesList from '../components/net-worth/LiabilitiesList'
 import AssetsVsLiabilities from '../components/net-worth/AssetsVsLiabilities'
 
 export default function NetWorthPage() {
+  const navigate = useNavigate()
+
   const handleAddAsset = () => {
-    console.log('Add asset clicked')
+    navigate('/assets')
   }
 
   return (

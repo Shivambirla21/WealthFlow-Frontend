@@ -5,12 +5,22 @@ import PortfolioPerformance from '../components/investments/PortfolioPerformance
 import InvestmentReturns from '../components/investments/InvestmentReturns.jsx'
 import AssetAllocation from '../components/investments/AssetAllocation.jsx'
 import HoldingsTable from '../components/investments/HoldingsTable.jsx'
+import InvestmentModal from '../components/investments/InvestmentModal.jsx'
+import { sampleHoldings } from '../data/sample/investments.js'
 
 export default function InvestmentsPage() {
   const [assetFilter, setAssetFilter] = useState('All')
+  const [holdings, setHoldings] = useState(sampleHoldings)
+  const [showModal, setShowModal] = useState(false)
 
   const handleFilterChange = (filter) => {
     setAssetFilter(filter)
+  }
+
+  const handleAddInvestment = () => setShowModal(true)
+
+  const handleSaveInvestment = (holding) => {
+    setHoldings((current) => [...current, holding])
   }
 
   return (
@@ -21,6 +31,7 @@ export default function InvestmentsPage() {
         showSearch={true}
         showAddButton={true}
         addButtonText="Add investment"
+        onAddClick={handleAddInvestment}
       />
       <InvestmentsSummary />
       <div className="two-column">
@@ -28,7 +39,14 @@ export default function InvestmentsPage() {
         <InvestmentReturns />
       </div>
       <AssetAllocation onFilterChange={handleFilterChange} />
-      <HoldingsTable assetFilter={assetFilter} />
+      <HoldingsTable assetFilter={assetFilter} holdings={holdings} />
+
+      <InvestmentModal
+        isOpen={showModal}
+        onClose={() => setShowModal(false)}
+        onSave={handleSaveInvestment}
+      />
+
       <style>{`
         .investments-page {
           flex: 1;

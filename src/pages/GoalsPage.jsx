@@ -3,13 +3,21 @@ import GlobalHeader from '../components/layout/GlobalHeader.jsx'
 import GoalsSummary from '../components/goals/GoalsSummary'
 import GoalsGrid from '../components/goals/GoalsGrid'
 import GoalsDetail from '../components/goals/GoalsDetail'
+import GoalModal from '../components/goals/GoalModal.jsx'
+import { sampleGoals } from '../data/sample/goals.js'
 
 export default function GoalsPage() {
+  const [goals, setGoals] = useState(sampleGoals)
   const [selectedGoal, setSelectedGoal] = useState(null)
   const [showToast, setShowToast] = useState(false)
+  const [showModal, setShowModal] = useState(false)
 
-  const handleCreateGoal = () => {
-    console.log('Create goal clicked')
+  const handleCreateGoal = () => setShowModal(true)
+
+  const handleSaveGoal = (goalData) => {
+    const goal = { ...goalData, id: Math.max(0, ...goals.map((g) => g.id)) + 1 }
+    setGoals((current) => [...current, goal])
+    setSelectedGoal(goal)
   }
 
   const handleSelectGoal = (goal) => {
@@ -18,6 +26,7 @@ export default function GoalsPage() {
 
   const handleContribute = (goal) => {
     const updatedGoal = { ...goal, current: Math.min(goal.current + goal.monthly, goal.target) }
+    setGoals((current) => current.map((g) => (g.id === goal.id ? updatedGoal : g)))
     setSelectedGoal(updatedGoal)
     setShowToast(true)
     setTimeout(() => setShowToast(false), 2200)
@@ -36,9 +45,11 @@ export default function GoalsPage() {
 
       <GoalsSummary />
 
-      <GoalsGrid onSelectGoal={handleSelectGoal} />
+      <GoalsGrid goals={goals} onSelectGoal={handleSelectGoal} />
 
       <GoalsDetail goal={selectedGoal} onContribute={handleContribute} />
+
+      <GoalModal isOpen={showModal} onClose={() => setShowModal(false)} onSave={handleSaveGoal} />
 
       {showToast && (
         <div className="toast show">
