@@ -4,7 +4,7 @@
 >
 > **How to use this file:** work top to bottom. One task = one branch (or one commit group) = one pull request. Tick the box only after every "Done when" line is true and CI is green. Never skip ahead, because later steps depend on earlier ones.
 
-**NEXT TASK:** `3.2` (update this line after every merged task)
+**NEXT TASK:** `3.3` (update this line after every merged task)
 
 Legend: `[x]` done, `[ ]` to do, `[~]` partly done. IDs like `3.4` are used in branch names and commit messages (`feat(3.4): add transactions api`).
 
@@ -210,7 +210,7 @@ Each task is its own commit. Add a test where it is practical.
 Everything is local-first behind functions shaped like the future API. See `docs/DECISIONS.md` D1 to D6.
 
 - [x] **3.1 Dependencies:** `zod`, `@tanstack/react-query`. Wrap the app in `QueryClientProvider`.
-- [ ] **3.2 Schemas** in `src/domain/schemas/` (zod). Money fields are integer paise; dates are ISO `YYYY-MM-DD` or full ISO timestamps.
+- [x] **3.2 Schemas** in `src/domain/schemas/` (zod). Money fields are integer paise; dates are ISO `YYYY-MM-DD` or full ISO timestamps.
   - `Account { id, name, institution, type: bank|cash|credit-card|investment|loan|wallet, openingBalance, currency, archived, createdAt }`
   - `Category { id, name, icon, color, kind: income|expense, archived }`
   - `Transaction { id, type: income|expense|transfer, amount (>0), date, accountId, toAccountId?, categoryId?, merchant, notes, recurringId?, createdAt }`
