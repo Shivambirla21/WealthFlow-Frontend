@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { Bell } from 'lucide-react'
 import clsx from 'clsx'
 import IconButton from '../ui/IconButton.jsx'
@@ -73,6 +73,11 @@ export default function NotificationBell() {
               </button>
             )}
           </div>
+          <div className="notif-panel-foot">
+            <Link to="/notifications" onClick={() => setOpen(false)}>
+              View all notifications
+            </Link>
+          </div>
           <ul className="notif-list">
             {items.length === 0 && <li className="notif-empty">You're all caught up</li>}
             {items.slice(0, 20).map((n) => (
@@ -119,6 +124,17 @@ export default function NotificationBell() {
           line-height: 16px;
           text-align: center;
           pointer-events: none;
+        }
+        .notif-panel-foot {
+          padding: 8px 12px;
+          border-top: 1px solid var(--color-border);
+          text-align: center;
+        }
+        .notif-panel-foot a {
+          font-size: 12px;
+          font-weight: 600;
+          color: var(--color-primary);
+          text-decoration: none;
         }
         .notif-panel {
           position: absolute;

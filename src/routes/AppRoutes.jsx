@@ -126,6 +126,10 @@ export default function AppRoutes() {
             <Route path="/accounts" element={lazyPage(() => import('../pages/AccountsPage.jsx'))} />
             <Route path="/reports" element={lazyPage(() => import('../pages/ReportsPage.jsx'))} />
             <Route path="/insights" element={lazyPage(() => import('../pages/InsightsPage.jsx'))} />
+            <Route
+              path="/notifications"
+              element={lazyPage(() => import('../pages/NotificationsPage.jsx'))}
+            />
             <Route path="/help" element={<SectionPage title="Help" />} />
             <Route path="/settings" element={lazyPage(() => import('../pages/SettingsPage.jsx'))} />
           </Route>
