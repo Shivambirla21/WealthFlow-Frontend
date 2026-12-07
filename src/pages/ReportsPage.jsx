@@ -1,208 +1,362 @@
-import { useEffect, useRef, useState } from 'react'
+import { useMemo, useState } from 'react'
+import PageContainer from '../components/layout/PageContainer.jsx'
 import PageHeader from '../components/layout/PageHeader.jsx'
-import ReportCard from '../components/reports/ReportCard.jsx'
-import RecentReports from '../components/reports/RecentReports.jsx'
-import ReportPreview from '../components/reports/ReportPreview.jsx'
+import MoneyText from '../components/ui/MoneyText.jsx'
+import { useTransactions } from '../hooks/queries/useTransactions.js'
+import { useCategories } from '../hooks/queries/useCategories.js'
+import { useAccounts } from '../hooks/queries/useAccounts.js'
+import { useBudgets } from '../hooks/queries/useBudgets.js'
+import { usePeriod } from '../hooks/usePeriod.js'
+import { cashFlowSummary, cashFlowByCategory } from '../domain/cashFlow.js'
+import { budgetSummary } from '../domain/budgets.js'
+import { today } from '../utils/clock.js'
+import { formatDate } from '../utils/date.js'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle.js'
 
-const initialReports = [
-  {
-    id: 'monthly-summary',
-    title: 'Monthly Financial Summary',
-    icon: '📊',
-    description: 'Your full month at a glance: income, spending, savings and net worth.',
-    lastGenerated: 'Sep 30, 2026',
-    bars: [40, 55, 48, 70, 62, 80],
-    color: '#635BFF',
-  },
-  {
-    id: 'income',
-    title: 'Income Report',
-    icon: '💼',
-    description: 'Every source of income, trends and month-over-month change.',
-    lastGenerated: 'Sep 30, 2026',
-    bars: [50, 52, 55, 58, 57, 64],
-    color: '#10B981',
-  },
-  {
-    id: 'expenses',
-    title: 'Expense Report',
-    icon: '🧾',
-    description: 'Spending by category and merchant, with unusual changes flagged.',
-    lastGenerated: 'Sep 30, 2026',
-    bars: [60, 56, 62, 52, 58, 54],
-    color: '#F26B5B',
-  },
-  {
-    id: 'cash-flow',
-    title: 'Cash Flow Report',
-    icon: '💧',
-    description: 'Income vs expenses and your net cash flow over time.',
-    lastGenerated: 'Sep 30, 2026',
-    bars: [30, 34, 26, 34, 31, 36],
-    color: '#14B8A6',
-  },
-  {
-    id: 'net-worth',
-    title: 'Net Worth Report',
-    icon: '📈',
-    description: 'Assets, liabilities and how your wealth has grown.',
-    lastGenerated: 'Aug 31, 2026',
-    bars: [30, 38, 46, 56, 66, 80],
-    color: '#A78BFA',
-  },
-  {
-    id: 'budget',
-    title: 'Budget Report',
-    icon: '🎯',
-    description: 'Budget vs actual for every category, with overspending highlighted.',
-    lastGenerated: 'Sep 30, 2026',
-    bars: [70, 64, 80, 76, 72, 70],
-    color: '#F59E0B',
-  },
-  {
-    id: 'investments',
-    title: 'Investment Report',
-    icon: '💹',
-    description: 'Portfolio performance, allocation and returns by asset class.',
-    lastGenerated: 'Sep 30, 2026',
-    bars: [34, 40, 38, 52, 60, 72],
-    color: '#60A5FA',
-  },
-  {
-    id: 'tax-summary',
-    title: 'Tax Summary',
-    icon: '🏛',
-    description: 'Income, deductions and investments ready for tax filing.',
-    lastGenerated: 'FY 2025-26',
-    bars: [45, 45, 45, 45, 45, 45],
-    color: '#9CA3AF',
-  },
+const REPORTS = [
+  { id: 'summary', title: 'Monthly summary', csv: false },
+  { id: 'income', title: 'Income', csv: true },
+  { id: 'expenses', title: 'Expenses', csv: true },
+  { id: 'cash-flow', title: 'Cash flow', csv: true },
+  { id: 'transactions', title: 'Transactions', csv: true },
 ]
 
-const recentReports = [
-  {
-    id: 'recent-monthly',
-    title: 'Monthly Financial Summary',
-    period: 'August 2026',
-    date: 'Sep 1, 2026',
-    index: 0,
-  },
-  {
-    id: 'recent-budget',
-    title: 'Budget Report',
-    period: 'August 2026',
-    date: 'Sep 1, 2026',
-    index: 5,
-  },
-  { id: 'recent-tax', title: 'Tax Summary', period: 'FY 2025-26', date: 'Jul 18, 2026', index: 7 },
-]
+function csvEscape(v) {
+  const s = String(v ?? '')
+  return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s
+}
+
+function downloadCsv(filename, headers, rows) {
+  const csv = [headers, ...rows].map((r) => r.map(csvEscape).join(',')).join('\n')
+  const blob = new Blob([csv], { type: 'text/csv' })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = filename
+  a.click()
+  URL.revokeObjectURL(url)
+}
 
 export default function ReportsPage() {
   useDocumentTitle('Reports')
-  const [reports, setReports] = useState(initialReports)
-  const period = 'September 2026'
-  const [previewIndex, setPreviewIndex] = useState(null)
-  const [generatingId, setGeneratingId] = useState('')
-  const [toast, setToast] = useState('')
-  const toastTimer = useRef(null)
-  const generateTimer = useRef(null)
+  const { data: transactions = [] } = useTransactions()
+  const { data: categories = [] } = useCategories()
+  const { data: accounts = [] } = useAccounts()
+  const { data: budgets = [] } = useBudgets()
+  const { period } = usePeriod(today())
+  const [report, setReport] = useState('summary')
 
-  useEffect(
-    () => () => {
-      window.clearTimeout(toastTimer.current)
-      window.clearTimeout(generateTimer.current)
-    },
-    [],
+  const range = useMemo(
+    () => ({ startDate: period.startDate, endDate: period.endDate }),
+    [period.startDate, period.endDate],
   )
+  const inRange = useMemo(
+    () => transactions.filter((t) => t.date >= range.startDate && t.date <= range.endDate),
+    [transactions, range],
+  )
+  const summary = useMemo(() => cashFlowSummary(inRange), [inRange])
+  const byCat = useMemo(() => cashFlowByCategory(inRange, categories), [inRange, categories])
+  const budget = useMemo(
+    () => budgetSummary(budgets, inRange, { month: range.startDate.slice(0, 7) }),
+    [budgets, inRange, range],
+  )
+  const accountName = (id) => accounts.find((a) => a.id === id)?.name ?? id
+  const catName = (id) => categories.find((c) => c.id === id)?.name ?? 'Uncategorized'
 
-  const showToast = (message) => {
-    setToast(message)
-    window.clearTimeout(toastTimer.current)
-    toastTimer.current = window.setTimeout(() => setToast(''), 2600)
-  }
+  const paiseToRupees = (p) => (p / 100).toFixed(2)
 
-  const generate = (index) => {
-    const report = reports[index]
-    if (!report || generatingId) return
-    setGeneratingId(report.id)
-    generateTimer.current = window.setTimeout(() => {
-      setReports((current) =>
-        current.map((item) =>
-          item.id === report.id ? { ...item, lastGenerated: 'Just now' } : item,
-        ),
+  const exportCsv = () => {
+    const stamp = today()
+    if (report === 'transactions') {
+      downloadCsv(
+        `transactions-${stamp}.csv`,
+        ['Date', 'Type', 'Amount', 'Category', 'Account', 'To account', 'Merchant', 'Notes'],
+        inRange.map((t) => [
+          t.date,
+          t.type,
+          paiseToRupees(t.amount),
+          catName(t.categoryId),
+          accountName(t.accountId),
+          t.toAccountId ? accountName(t.toAccountId) : '',
+          t.merchant ?? '',
+          t.notes ?? '',
+        ]),
       )
-      setGeneratingId('')
-      showToast(report.title + ' generated (sample preview)')
-    }, 1000)
+    } else if (report === 'income' || report === 'expenses') {
+      const kind = report === 'income' ? 'income' : 'expense'
+      downloadCsv(
+        `${report}-${stamp}.csv`,
+        ['Date', 'Amount', 'Category', 'Account', 'Merchant', 'Notes'],
+        inRange
+          .filter((t) => t.type === kind)
+          .map((t) => [
+            t.date,
+            paiseToRupees(t.amount),
+            catName(t.categoryId),
+            accountName(t.accountId),
+            t.merchant ?? '',
+            t.notes ?? '',
+          ]),
+      )
+    } else if (report === 'cash-flow') {
+      downloadCsv(
+        `cash-flow-${stamp}.csv`,
+        ['Category', 'Income', 'Expense', 'Net'],
+        byCat.map((c) => [
+          c.name,
+          paiseToRupees(c.income),
+          paiseToRupees(c.expense),
+          paiseToRupees(c.net),
+        ]),
+      )
+    }
   }
 
-  const notifyExport = (type, index) => {
-    const report = reports[index]
-    if (!report) return
-    showToast(type + ' export will be enabled when the reports API is connected.')
-  }
-
-  const openPreview = (index) => setPreviewIndex(index)
-
-  const handleNewReport = () => {
-    generate(0)
-  }
+  const canCsv = REPORTS.find((r) => r.id === report)?.csv
 
   return (
-    <div className="reports-page">
-      {previewIndex === null ? (
-        <>
-          <PageHeader
-            title="Reports"
-            subtitle="Generate and export financial reports"
-            showSearch={false}
-            showAddButton={true}
-            addButtonText="New report"
-            onAddClick={handleNewReport}
-          />
-          <section className="reports-grid" aria-label="Available reports">
-            {reports.map((report, index) => (
-              <ReportCard
-                key={report.id}
-                report={report}
-                busy={generatingId === report.id}
-                onGenerate={() => generate(index)}
-                onPreview={() => openPreview(index)}
-                onDownload={() => notifyExport('PDF', index)}
-                onExport={() => notifyExport('CSV', index)}
-              />
-            ))}
-          </section>
-          <RecentReports
-            reports={recentReports}
-            onPreview={openPreview}
-            onDownload={(index) => notifyExport('PDF', index)}
-          />
-        </>
-      ) : (
-        <ReportPreview
-          report={reports[previewIndex]}
-          period={period}
-          onBack={() => setPreviewIndex(null)}
-          onPrint={() => window.print()}
-          onDownload={() => notifyExport('PDF', previewIndex)}
-          onExport={() => notifyExport('CSV', previewIndex)}
-        />
-      )}
-      {toast && (
-        <div className="reports-toast" role="status">
-          ✓ {toast}
-        </div>
-      )}
+    <PageContainer>
+      <PageHeader
+        title="Reports"
+        subtitle="Generate, preview and export your data"
+        showSearch={false}
+        showAddButton={false}
+      />
+
+      <div className="rep-picker">
+        {REPORTS.map((r) => (
+          <button
+            key={r.id}
+            type="button"
+            className={`cf-chip${report === r.id ? ' active' : ''}`}
+            onClick={() => setReport(r.id)}
+          >
+            {r.title}
+          </button>
+        ))}
+      </div>
+      <p className="settings-hint">
+        Period: {formatDate(range.startDate)} → {formatDate(range.endDate)} (change via the period
+        selector in the header)
+      </p>
+
+      <div className="rep-actions">
+        <button type="button" className="settings-btn" onClick={() => window.print()}>
+          PDF via browser print
+        </button>
+        {canCsv && (
+          <button type="button" className="settings-btn primary" onClick={exportCsv}>
+            Export CSV
+          </button>
+        )}
+      </div>
+
+      <article className="rep-preview" aria-label="Report preview">
+        <header className="rep-preview-head">
+          <h1>{REPORTS.find((r) => r.id === report)?.title} report</h1>
+          <p>
+            {formatDate(range.startDate)} — {formatDate(range.endDate)} · Generated{' '}
+            {formatDate(today())}
+          </p>
+        </header>
+
+        {report === 'summary' && (
+          <>
+            <section>
+              <h2>Overview</h2>
+              <table className="rep-table">
+                <tbody>
+                  <tr>
+                    <td>Income</td>
+                    <td>
+                      <MoneyText value={summary.income} />
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Expenses</td>
+                    <td>
+                      <MoneyText value={summary.expense} />
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Net cash flow</td>
+                    <td>
+                      <MoneyText value={summary.net} signed />
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Transactions</td>
+                    <td>{inRange.length}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </section>
+            <section>
+              <h2>Budget vs actual</h2>
+              {budget.budgets.length === 0 ? (
+                <p>No budgets this month.</p>
+              ) : (
+                <table className="rep-table">
+                  <thead>
+                    <tr>
+                      <th>Category</th>
+                      <th>Limit</th>
+                      <th>Spent</th>
+                      <th>Remaining</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {budget.budgets.map((b) => (
+                      <tr key={b.budget.id}>
+                        <td>{catName(b.budget.categoryId)}</td>
+                        <td>
+                          <MoneyText value={b.budget.limit} />
+                        </td>
+                        <td>
+                          <MoneyText value={b.spent} />
+                        </td>
+                        <td>
+                          <MoneyText value={b.remaining} />
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+            </section>
+          </>
+        )}
+
+        {(report === 'income' || report === 'expenses') && (
+          <table className="rep-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Merchant</th>
+                <th>Category</th>
+                <th>Account</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              {inRange
+                .filter((t) => t.type === (report === 'income' ? 'income' : 'expense'))
+                .sort((a, b) => b.date.localeCompare(a.date))
+                .map((t) => (
+                  <tr key={t.id}>
+                    <td>{formatDate(t.date)}</td>
+                    <td>{t.merchant || '—'}</td>
+                    <td>{catName(t.categoryId)}</td>
+                    <td>{accountName(t.accountId)}</td>
+                    <td>
+                      <MoneyText value={t.amount} />
+                    </td>
+                  </tr>
+                ))}
+            </tbody>
+          </table>
+        )}
+
+        {report === 'cash-flow' && (
+          <table className="rep-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Income</th>
+                <th>Expense</th>
+                <th>Net</th>
+              </tr>
+            </thead>
+            <tbody>
+              {byCat.map((c) => (
+                <tr key={c.categoryId ?? 'none'}>
+                  <td>{c.name}</td>
+                  <td>
+                    <MoneyText value={c.income} />
+                  </td>
+                  <td>
+                    <MoneyText value={c.expense} />
+                  </td>
+                  <td>
+                    <MoneyText value={c.net} signed />
+                  </td>
+                </tr>
+              ))}
+              <tr className="rep-total">
+                <td>Total</td>
+                <td>
+                  <MoneyText value={summary.income} />
+                </td>
+                <td>
+                  <MoneyText value={summary.expense} />
+                </td>
+                <td>
+                  <MoneyText value={summary.net} signed />
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        )}
+
+        {report === 'transactions' && (
+          <table className="rep-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Account</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              {inRange
+                .sort((a, b) => b.date.localeCompare(a.date))
+                .map((t) => (
+                  <tr key={t.id}>
+                    <td>{formatDate(t.date)}</td>
+                    <td>{t.type}</td>
+                    <td>{t.merchant || t.notes || '—'}</td>
+                    <td>{t.type === 'transfer' ? '—' : catName(t.categoryId)}</td>
+                    <td>
+                      {t.type === 'transfer'
+                        ? `${accountName(t.accountId)} → ${accountName(t.toAccountId)}`
+                        : accountName(t.accountId)}
+                    </td>
+                    <td>
+                      <MoneyText value={t.amount} />
+                    </td>
+                  </tr>
+                ))}
+            </tbody>
+          </table>
+        )}
+      </article>
+
       <style>{`
-        .reports-page{flex:1;min-width:0;padding:28px 40px 56px;display:flex;flex-direction:column;gap:20px}
-        .reports-panel{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;color:var(--text)}
-        .reports-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-        .reports-toast{position:fixed;right:28px;bottom:28px;z-index:1100;max-width:min(420px,calc(100vw - 32px));background:var(--surface);border:1px solid var(--success);color:var(--text);padding:12px 18px;border-radius:12px;box-shadow:0 12px 30px #0005}
-        @media(max-width:1200px){.reports-page{padding:22px 24px 44px}.reports-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-        @media(max-width:768px){.reports-page{padding:16px;gap:16px}.reports-grid{grid-template-columns:1fr}.reports-panel{padding:16px}}
+        .rep-picker { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+        .cf-chip { padding: 6px 14px; border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text-muted); border-radius: 999px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+        .cf-chip.active { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+        .rep-actions { display: flex; gap: 10px; margin: 14px 0 20px; }
+        .rep-preview { background: #fff; color: #111; border-radius: 12px; padding: 32px; max-width: 800px; }
+        .rep-preview-head { border-bottom: 2px solid #ddd; padding-bottom: 12px; margin-bottom: 20px; }
+        .rep-preview-head h1 { margin: 0 0 6px; font-size: 24px; }
+        .rep-preview-head p { margin: 0; color: #666; font-size: 13px; }
+        .rep-preview section { margin-bottom: 24px; }
+        .rep-preview h2 { font-size: 16px; margin: 0 0 10px; }
+        .rep-preview p { font-size: 13px; color: #444; }
+        .rep-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .rep-table th, .rep-table td { padding: 8px 10px; text-align: left; border-bottom: 1px solid #eee; }
+        .rep-table th { color: #666; font-size: 11px; text-transform: uppercase; }
+        .rep-total td { font-weight: 700; border-top: 2px solid #ddd; }
+        @media print {
+          body * { visibility: hidden; }
+          .rep-preview, .rep-preview * { visibility: visible; }
+          .rep-preview { position: absolute; inset: 0; max-width: none; border-radius: 0; }
+          .rep-actions, .rep-picker, .settings-hint { display: none !important; }
+        }
       `}</style>
-    </div>
+    </PageContainer>
   )
 }
