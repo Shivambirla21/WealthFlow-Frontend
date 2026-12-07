@@ -4,7 +4,7 @@
 >
 > **How to use this file:** work top to bottom. One task = one branch (or one commit group) = one pull request. Tick the box only after every "Done when" line is true and CI is green. Never skip ahead, because later steps depend on earlier ones.
 
-**NEXT TASK: 6.4 — Transactions page (full CRUD + split, URL filters, pagination, bulk delete, undo toast).
+**NEXT TASK: 6.5 — Recurring page (add/edit/pause/delete, mark paid creates transaction + advances due, calendar/timeline).
 
 Legend: `[x]` done, `[ ]` to do, `[~]` partly done. IDs like `3.4` are used in branch names and commit messages (`feat(3.4): add transactions api`).
 
@@ -290,7 +290,7 @@ Apply the **Page DoD (2.2)** to every task below. Replace each page's seed data 
 - [x] **6.1 Settings** (`/settings`, `components/settings/`): Profile, Appearance (theme, density, accent), Security (local profile only; password UI disabled with a note), Notifications preferences, Accounts link, Categories (add, edit, archive, colour and icon), Budget preferences, Currency and number format (live example), Data and Privacy (hide balances), Export data, Import data, Reset, Delete account (typed confirmation, local reset only).
 - [x] **6.2 Onboarding** (`/onboarding`): six steps (welcome, goals, monthly income, add accounts, dashboard preferences, done) with a progress indicator and "Start with sample data" option. Sets `onboardingDone`.
 - [x] **6.3 Accounts** (`/accounts`): list grouped by type, balances derived from transactions, add, edit, archive, view drawer with recent activity. Remove "Sync" and "Disconnect" from Phase 1 (or label them "Coming soon").
-- [ ] **6.4 Transactions:** full add, edit, delete, split and categorize; income, expense and transfer; filters (search, date, category, account, type, status) stored in the URL; pagination; bulk delete; transfers update both account balances; Undo toast after delete.
+- [x] **6.4 Transactions:** full add, edit, delete, split and categorize; income, expense and transfer; filters (search, date, category, account, type, status) stored in the URL; pagination; bulk delete; transfers update both account balances; Undo toast after delete.
 - [ ] **6.5 Recurring:** add, edit, pause, delete; "Mark paid" creates a real transaction and advances the next due date; calendar and timeline from real dates.
 - [ ] **6.6 Budgets:** per category and month, copy last month, over-budget highlighting with ▲ text, budget vs actual chart, trend chart, month selector.
 - [ ] **6.7 Assets:** categories, add, edit, delete, valuation history (update value creates a valuation entry), allocation bar.
