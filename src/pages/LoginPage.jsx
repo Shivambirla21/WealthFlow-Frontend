@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth.js'
+import { AUTH_MODE } from '../config/env.js'
 import Logo from '../components/Logo.jsx'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle.js'
 
@@ -12,6 +13,8 @@ export default function LoginPage({ mode = 'login' }) {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
+  const [showForgotNote, setShowForgotNote] = useState(false)
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
 
@@ -105,26 +108,66 @@ export default function LoginPage({ mode = 'login' }) {
             />
           </label>
 
+          {AUTH_MODE === 'mock' && (
+            <p className="auth-note">
+              Local profile mode — your credentials and data stay on this device.
+            </p>
+          )}
+
           <label>
             Password
-            <input
-              type="password"
-              name="password"
-              autoComplete={isSignUp ? 'new-password' : 'current-password'}
-              placeholder="••••••••"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              required
-            />
+            <span className="auth-password-wrap">
+              <input
+                type={showPassword ? 'text' : 'password'}
+                name="password"
+                autoComplete={isSignUp ? 'new-password' : 'current-password'}
+                placeholder="••••••••"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                required
+              />
+              <button
+                type="button"
+                className="auth-show-pw"
+                onClick={() => setShowPassword((v) => !v)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                aria-pressed={showPassword}
+              >
+                {showPassword ? 'Hide' : 'Show'}
+              </button>
+            </span>
           </label>
+
+          {!isSignUp && (
+            <button
+              type="button"
+              className="auth-forgot"
+              onClick={() => setShowForgotNote((v) => !v)}
+            >
+              Forgot password?
+            </button>
+          )}
+          {showForgotNote && (
+            <p className="auth-note" role="status">
+              Password reset isn't available yet — this app uses a local profile, so there's no
+              email to send a reset link to.
+            </p>
+          )}
 
           <button type="submit" className="btn p lg" disabled={submitting}>
             {submitting ? 'Please wait…' : isSignUp ? 'Create free account' : 'Log in'}
           </button>
 
-          <button type="button" className="btn lg" disabled={submitting} onClick={signInWithGoogle}>
-            Continue with Google
-          </button>
+          {AUTH_MODE === 'api' && (
+            <button
+              type="button"
+              className="btn lg"
+              disabled={submitting}
+              onClick={signInWithGoogle}
+            >
+              Continue with Google
+            </button>
+          )}
 
           <p className="switch">
             {isSignUp ? 'Already have an account?' : 'New to WealthFlow?'}{' '}
@@ -279,6 +322,53 @@ export default function LoginPage({ mode = 'login' }) {
           border-radius: 10px;
           padding: 10px 12px;
           font-size: 14px;
+        }
+
+        .auth-password-wrap {
+          position: relative;
+          display: block;
+        }
+
+        .auth-password-wrap input {
+          width: 100%;
+          padding-right: 56px;
+        }
+
+        .auth-show-pw {
+          position: absolute;
+          right: 8px;
+          top: 50%;
+          transform: translateY(-50%);
+          background: none;
+          border: none;
+          color: var(--color-primary);
+          font: inherit;
+          font-size: 13px;
+          font-weight: 600;
+          cursor: pointer;
+          padding: 4px 6px;
+        }
+
+        .auth-forgot {
+          align-self: flex-end;
+          background: none;
+          border: none;
+          color: var(--color-primary);
+          font: inherit;
+          font-size: 13px;
+          font-weight: 600;
+          cursor: pointer;
+          padding: 0;
+          margin-top: -6px;
+        }
+
+        .auth-note {
+          margin: 0;
+          font-size: 13px;
+          color: var(--color-text-muted);
+          background: var(--color-surface-hover);
+          border-radius: 10px;
+          padding: 10px 12px;
         }
 
         .switch {
