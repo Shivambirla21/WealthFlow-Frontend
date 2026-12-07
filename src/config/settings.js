@@ -15,4 +15,5 @@ export const DEFAULT_SETTINGS = {
   hideBalances: false,
   onboardingDone: false,
   sidebarCollapsed: false,
+  preferences: {},
 }

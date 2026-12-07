@@ -1,0 +1,98 @@
+/* Extracted from src\components\layout\PeriodSelector.jsx (plan 6.20) */
+
+.period-selector {
+  position: relative;
+  display: inline-flex;
+}
+.period-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.period-trigger:hover {
+  background: var(--color-surface-hover);
+}
+.period-range {
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+.period-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 240px;
+  padding: 6px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
+  z-index: var(--z-dropdown, 40);
+}
+.period-item {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.period-item:hover {
+  background: var(--color-surface-hover);
+}
+.period-item.active {
+  background: var(--color-primary-muted);
+  color: var(--color-primary-text);
+  font-weight: 600;
+}
+.period-custom {
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.period-custom-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+}
+.period-custom-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.period-apply {
+  padding: 7px 10px;
+  border: none;
+  border-radius: 8px;
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.period-apply:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+@media (max-width: 640px) {
+  .period-range {
+    display: none;
+  }
+}

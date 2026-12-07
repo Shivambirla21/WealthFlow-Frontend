@@ -1,0 +1,14 @@
+/* Extracted from src\components\layout\PageContainer.jsx (plan 6.20) */
+
+.page-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px 48px;
+}
+
+@media (max-width: 768px) {
+  .page-container {
+    padding: 0 16px 40px;
+  }
+}

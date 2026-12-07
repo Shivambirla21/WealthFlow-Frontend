@@ -24,33 +24,6 @@ export default function ShortcutsDialog({ isOpen, onClose }) {
           </li>
         ))}
       </ul>
-      <style>{`
-        .shortcuts-list {
-          list-style: none;
-          margin: 0;
-          padding: 0;
-          display: flex;
-          flex-direction: column;
-          gap: 10px;
-        }
-        .shortcuts-row {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          font-size: 14px;
-        }
-        .shortcuts-kbd {
-          min-width: 88px;
-          text-align: center;
-          padding: 4px 8px;
-          border: 1px solid var(--color-border);
-          border-radius: 6px;
-          background: var(--color-bg);
-          font-family: inherit;
-          font-size: 12px;
-          color: var(--color-text);
-        }
-      `}</style>
     </Modal>
   )
 }

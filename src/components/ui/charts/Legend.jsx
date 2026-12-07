@@ -2,7 +2,7 @@ import clsx from 'clsx'
 
 /*
  * Legend — chart legend items with colour swatches.
- * Usage: <Legend items={[{ label: 'Net worth', color: '#635bff' }]} />
+ * Usage: <Legend items={[{ label: 'Net worth', color: 'var(--color-primary)' }]} />
  */
 export default function Legend({ items = [], className }) {
   if (!items.length) return null

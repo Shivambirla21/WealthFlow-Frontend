@@ -1,0 +1,156 @@
+/* Extracted from src\pages\LiabilitiesPage.jsx (plan 6.20) */
+
+.liab-stats {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.liab-stat {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 10px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 150px;
+}
+.liab-stat span:first-child {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.liab-stat-value {
+  font-size: 18px;
+  font-weight: 700;
+}
+.liab-section {
+  margin-top: 20px;
+}
+.liab-section h2 {
+  font-size: 15px;
+  margin: 0 0 10px;
+}
+.liab-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.liab-list li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 10px 14px;
+  flex-wrap: wrap;
+}
+.liab-main {
+  flex: 1;
+  min-width: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.liab-name {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.liab-due {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.liab-due.status-ok {
+  background: var(--color-surface-hover);
+  color: var(--color-text-muted);
+}
+.liab-due.status-due-soon {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+.liab-due.status-overdue {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+.liab-meta {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+.liab-nums {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+.liab-balance {
+  font-weight: 700;
+  font-size: 16px;
+}
+.liab-repaid {
+  font-size: 12px;
+  color: var(--color-success);
+  font-weight: 600;
+}
+.liab-actions {
+  display: flex;
+  gap: 6px;
+}
+.liab-empty,
+.liab-error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 24px 0;
+}
+.liab-empty p,
+.liab-error p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+.liab-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.liab-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.liab-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+.liab-slider {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.liab-slider input[type='range'] {
+  width: 100%;
+}
+@media (max-width: 640px) {
+  .liab-form {
+    grid-template-columns: 1fr;
+  }
+}

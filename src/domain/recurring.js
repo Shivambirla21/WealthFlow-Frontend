@@ -32,7 +32,7 @@ export function totalMonthlyRecurring(recurring = []) {
     .reduce((sum, r) => sum + monthlyEquivalent(r.amount, r.billing), 0)
 }
 
-function shiftOccurrence(date, billing, periods) {
+export function shiftOccurrence(date, billing, periods) {
   if (billing === 'weekly') return addDays(date, 7 * periods)
   if (billing === 'yearly') return addMonths(date, 12 * periods)
   return addMonths(date, periods) // monthly

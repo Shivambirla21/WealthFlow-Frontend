@@ -1,0 +1,21 @@
+/* Extracted from src\components\speedometer\VelocityGauge.jsx (plan 6.20) */
+
+.speed-gauge {
+  max-width: 520px;
+  margin: 6px auto 0;
+}
+
+.speed-gauge svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.speed-needle {
+  transform-origin: 200px 200px;
+  transition: transform 0.7s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.speed-gauge.calm .speed-needle {
+  transition: none;
+}

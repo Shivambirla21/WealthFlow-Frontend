@@ -1,661 +1,240 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
+import PageContainer from '../components/layout/PageContainer.jsx'
 import PageHeader from '../components/layout/PageHeader.jsx'
-import WealthChart from '../components/wealth-chart/WealthChart.jsx'
-import {
-  WealthCandleStats,
-  WealthMarketSnapshot,
-  WealthPatterns,
-} from '../components/wealth-chart/WealthChartInsights.jsx'
-import {
-  createWealthSeries,
-  formatINR,
-  getTimeframeLabel,
-} from '../components/wealth-chart/chartData.js'
+import MoneyText from '../components/ui/MoneyText.jsx'
+import { useSnapshots } from '../hooks/queries/useSnapshots.js'
+import { snapshotHistory } from '../domain/netWorth.js'
+import { useTransactions } from '../hooks/queries/useTransactions.js'
+import { computeNetWorth } from '../domain/netWorth.js'
+import { useAccounts, useAccountBalances } from '../hooks/queries/useAccounts.js'
+import { useAssets } from '../hooks/queries/useAssets.js'
+import { useLiabilities } from '../hooks/queries/useLiabilities.js'
+import { useHoldings } from '../hooks/queries/useHoldings.js'
+import { today } from '../utils/clock.js'
+import { addDays } from '../utils/date.js'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle.js'
-import { useSettings } from '../hooks/useSettings.js'
 
-const TIMEFRAMES = ['1m', '5m', '1H', '1D', '1M', '1Y']
-const SERIES = [
-  { id: 'n', label: 'Net worth' },
-  { id: 'a', label: 'Assets' },
-  { id: 'l', label: 'Liabilities' },
+const TIMEFRAMES = [
+  { id: '1D', days: 1 },
+  { id: '1W', days: 7 },
+  { id: '1M', days: 30 },
+  { id: '1Y', days: 365 },
 ]
-const CHART_TYPES = [
-  { id: 'candles', label: '▮ Candles' },
-  { id: 'line', label: '∿ Line' },
-  { id: 'area', label: '◢ Area' },
-]
+
+// Fill gaps of up to 3 days by linear interpolation; filled points are
+// flagged `estimated` and badged in the UI.
+function withEstimates(history, startDate) {
+  const byDate = new Map(history.map((s) => [s.date, s]))
+  const points = []
+  let cursor = startDate
+  const end = history[history.length - 1]?.date
+  let guard = 0
+  while (end && cursor <= end && guard < 400) {
+    if (byDate.has(cursor)) {
+      points.push({ ...byDate.get(cursor), estimated: false })
+    } else {
+      // find nearest recorded neighbours
+      const prev = [...byDate.keys()].filter((d) => d < cursor).pop()
+      const next = [...byDate.keys()].find((d) => d > cursor)
+      if (prev && next) {
+        const gap = (Date.parse(next) - Date.parse(prev)) / 86400000
+        const pos = (Date.parse(cursor) - Date.parse(prev)) / 86400000
+        if (gap <= 4) {
+          const a = byDate.get(prev)
+          const b = byDate.get(next)
+          const t = pos / gap
+          points.push({
+            date: cursor,
+            netWorth: Math.round(a.netWorth + (b.netWorth - a.netWorth) * t),
+            assets: Math.round(a.assets + (b.assets - a.assets) * t),
+            liabilities: Math.round(a.liabilities + (b.liabilities - a.liabilities) * t),
+            estimated: true,
+          })
+        }
+      }
+    }
+    cursor = addDays(cursor, 1)
+    guard += 1
+  }
+  return points
+}
+
+const W = 760
+const H = 240
+const PAD = 10
 
 export default function WealthChartPage() {
   useDocumentTitle('Wealth Chart')
-  const { currencySymbol, numberLocale } = useSettings()
-  const [timeframe, setTimeframe] = useState('1D')
-  const [series, setSeries] = useState('n')
-  const [chartType, setChartType] = useState('candles')
-  const [showAverage, setShowAverage] = useState(false)
-  const [showEvents, setShowEvents] = useState(true)
-  const [paused, setPaused] = useState(false)
-  const [refresh, setRefresh] = useState(0)
-  const [error] = useState(null)
+  const { data: snapshots = [] } = useSnapshots()
+  const { data: transactions = [] } = useTransactions()
+  const { data: accounts = [] } = useAccounts()
+  const { balances } = useAccountBalances()
+  const { data: assets = [] } = useAssets()
+  const { data: liabilities = [] } = useLiabilities()
+  const { data: holdings = [] } = useHoldings()
 
-  const baseCandles = useMemo(() => {
-    try {
-      console.log('Creating wealth series for:', timeframe, series)
-      const result = createWealthSeries(timeframe, series)
-      console.log('Wealth series created:', result.length, 'candles')
-      return result
-    } catch (e) {
-      console.error('Error creating wealth series:', e)
-      return []
-    }
-  }, [timeframe, series])
-  const candles = useMemo(() => {
-    if (!baseCandles || baseCandles.length === 0) return []
-    try {
-      const nextCandles = baseCandles.map((candle) => ({ ...candle }))
-      const latest = nextCandles[nextCandles.length - 1]
-      const baseClose = latest.close
-      latest.close = baseClose * (1 + refresh * 0.000005)
-      latest.high = Math.max(latest.high, latest.close)
-      latest.low = Math.min(latest.low, latest.close)
-      return nextCandles
-    } catch (e) {
-      console.error('Error processing candles:', e)
-      return []
-    }
-  }, [baseCandles, refresh])
-  const current = candles[candles.length - 1]
-  const first = candles[0]
-  const rangeChange = current && first ? ((current.close - first.open) / first.open) * 100 : 0
-  const amountChange = current && first ? current.close - first.open : 0
-  const seriesLabel = SERIES.find((item) => item.id === series)?.label || 'Net worth'
+  const [timeframe, setTimeframe] = useState('1M')
+  const [hover, setHover] = useState(null)
 
-  useEffect(() => {
-    if (paused) return undefined
-    const timer = window.setInterval(() => setRefresh((value) => value + 1), 1000)
-    return () => window.clearInterval(timer)
-  }, [paused, timeframe, series])
+  const asOf = today()
+  const history = useMemo(() => snapshotHistory(snapshots), [snapshots])
+
+  const live = useMemo(
+    () => computeNetWorth({ accounts, transactions, assets, liabilities, holdings }),
+    [accounts, transactions, assets, liabilities, holdings],
+  )
+  const accountsTotal = useMemo(() => [...balances.values()].reduce((s, v) => s + v, 0), [balances])
+  void accountsTotal
+
+  const tf = TIMEFRAMES.find((t) => t.id === timeframe)
+  const points = useMemo(() => {
+    if (history.length === 0) return []
+    const start = addDays(asOf, -tf.days)
+    const recorded = history.filter((s) => s.date >= start)
+    if (recorded.length === 0) return []
+    const series = withEstimates(history, recorded[0].date > start ? recorded[0].date : start)
+    // append today's live estimate if newer than last snapshot
+    const last = series[series.length - 1]
+    if (last && last.date < asOf) {
+      series.push({
+        date: asOf,
+        netWorth: live.netWorth,
+        assets: live.assets,
+        liabilities: live.liabilities,
+        estimated: true,
+      })
+    }
+    return series
+  }, [history, tf, asOf, live])
+
+  const chart = useMemo(() => {
+    if (points.length === 0) return null
+    const values = points.map((p) => p.netWorth)
+    const min = Math.min(...values)
+    const max = Math.max(...values)
+    const span = max - min || 1
+    const stepX = points.length > 1 ? (W - PAD * 2) / (points.length - 1) : 0
+    const pts = points.map((p, i) => ({
+      x: PAD + i * stepX,
+      y: H - PAD - ((p.netWorth - min) / span) * (H - PAD * 2),
+      p,
+    }))
+    return {
+      pts,
+      line: pts.map((p) => `${p.x},${p.y}`).join(' '),
+      area: `${PAD},${H - PAD} ${pts.map((p) => `${p.x},${p.y}`).join(' ')} ${W - PAD},${H - PAD}`,
+      min,
+      max,
+    }
+  }, [points])
+
+  const enoughHistory = history.length >= 7
+
+  const onMove = (e) => {
+    if (!chart) return
+    const rect = e.currentTarget.getBoundingClientRect()
+    const x = ((e.clientX - rect.left) / rect.width) * W
+    let best = chart.pts[0]
+    for (const p of chart.pts) if (Math.abs(p.x - x) < Math.abs(best.x - x)) best = p
+    setHover(best.p)
+  }
+
+  const change = points.length > 1 ? points[points.length - 1].netWorth - points[0].netWorth : null
 
   return (
-    <div className="wealth-chart-page">
-      {error && (
-        <div
-          style={{
-            padding: '20px',
-            background: 'var(--danger)',
-            color: 'white',
-            borderRadius: '10px',
-            marginBottom: '20px',
-          }}
-        >
-          Error: {error}
-        </div>
-      )}
+    <PageContainer>
       <PageHeader
-        title="Live Wealth Chart"
-        subtitle="Your net worth as market candles. Spot the patterns in your money."
+        title="Wealth Chart"
+        subtitle="Your net worth over time"
         showSearch={false}
         showAddButton={false}
-        additionalActions={
-          <button
-            className={`wealth-control-button${paused ? ' is-active' : ''}`}
-            type="button"
-            onClick={() => setPaused((value) => !value)}
-          >
-            {paused ? '▶ Resume live' : '❚❚ Pause live'}
-          </button>
-        }
       />
 
-      <section className="wealth-chart-layout">
-        <div className="wealth-chart-main">
-          <div className="wealth-chart-card">
-            <div className="wealth-chart-card-header">
-              <div className="wealth-chart-summary">
-                <div className="wealth-live-label">
-                  <span className={`wealth-live-dot${paused ? ' is-paused' : ''}`} />
-                  <span>{paused ? 'PAUSED' : 'LIVE'}</span>
-                  <span>·</span>
-                  <span>{seriesLabel}</span>
-                  <span>·</span>
-                  <span>{getTimeframeLabel(timeframe)} candles</span>
-                </div>
-                <div className="wealth-current-value">
-                  {current
-                    ? currencySymbol + formatINR(current.close, 2, numberLocale)
-                    : 'Loading...'}
-                </div>
-                <div
-                  className={`wealth-range-change ${rangeChange >= 0 ? 'is-positive' : 'is-negative'}`}
-                >
-                  {current
-                    ? `${rangeChange >= 0 ? '▲ +' : '▼ −'}${currencySymbol}${formatINR(amountChange, 0, numberLocale)} (${Math.abs(rangeChange).toFixed(2)}%)`
-                    : 'Loading...'}
-                  <span> this range</span>
-                </div>
-              </div>
-
-              <div className="wealth-chart-selectors">
-                <div className="wealth-segmented-control" aria-label="Chart timeframe">
-                  {TIMEFRAMES.map((item) => (
-                    <button
-                      key={item}
-                      type="button"
-                      className={timeframe === item ? 'is-selected' : ''}
-                      onClick={() => setTimeframe(item)}
-                    >
-                      {item}
-                    </button>
-                  ))}
-                </div>
-                <div className="wealth-segmented-control" aria-label="Wealth series">
-                  {SERIES.map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      className={series === item.id ? 'is-selected' : ''}
-                      onClick={() => setSeries(item.id)}
-                    >
-                      {item.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div className="wealth-chart-toolbar">
-              <div className="wealth-segmented-control" aria-label="Chart style">
-                {CHART_TYPES.map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    className={chartType === item.id ? 'is-selected' : ''}
-                    onClick={() => setChartType(item.id)}
-                  >
-                    {item.label}
-                  </button>
-                ))}
-              </div>
-              <button
-                type="button"
-                className={`wealth-control-button${showAverage ? ' is-active' : ''}`}
-                onClick={() => setShowAverage((value) => !value)}
-              >
-                MA 7
-              </button>
-              <button
-                type="button"
-                className={`wealth-control-button${showEvents ? ' is-active' : ''}`}
-                onClick={() => setShowEvents((value) => !value)}
-              >
-                ▲ Events
-              </button>
-              <span className="wealth-hover-values" aria-live="polite" />
-            </div>
-
-            <WealthChart
-              candles={candles || []}
-              timeframe={timeframe}
-              chartType={chartType}
-              showAverage={showAverage}
-              showEvents={showEvents}
-            />
-
-            <div className="wealth-chart-legend">
-              <span>
-                <i className="legend-up" />
-                Up candle (grew)
-              </span>
-              <span>
-                <i className="legend-down" />
-                Down candle (fell)
-              </span>
-              {showAverage && (
-                <span>
-                  <i className="legend-average" />
-                  7-candle average
-                </span>
-              )}
-              {showEvents && timeframe === '1D' && (
-                <>
-                  <span className="legend-salary">▲ Salary</span>
-                  <span className="legend-rent">◆ Rent &amp; EMI</span>
-                  <span className="legend-purchase">● Large purchase</span>
-                </>
-              )}
-              {['1M', '1Y'].includes(timeframe) && <span>Hollow = includes estimates</span>}
-            </div>
-          </div>
+      {!enoughHistory && (
+        <div className="wc-empty">
+          <p>We're still building your history — check back after a few more days of snapshots.</p>
+          <p className="settings-hint">
+            {history.length} day{history.length === 1 ? '' : 's'} recorded so far (need 7).
+            Snapshots are taken automatically each day.
+          </p>
         </div>
-
-        <aside className="wealth-chart-sidebar">
-          <WealthPatterns candles={candles} timeframe={timeframe} />
-          <WealthCandleStats candles={candles} />
-          <WealthMarketSnapshot />
-        </aside>
-      </section>
-
-      <p className="wealth-chart-disclaimer">
-        Each candle shows where your net worth opened, peaked, dipped and closed in that period.
-        Illustrative data only. Hollow dashed candles include estimated values for property and
-        vehicles.
-      </p>
-
-      <style>{`
-        .wealth-chart-page {
-          flex: 1;
-          min-width: 0;
-          padding: 28px 40px 56px;
-          display: flex;
-          flex-direction: column;
-          gap: 20px;
-          color: var(--text);
-        }
-
-        .wealth-chart-layout {
-          display: grid;
-          grid-template-columns: minmax(0, 1fr) 310px;
-          gap: 20px;
-          align-items: start;
-          min-width: 0;
-        }
-
-        .wealth-chart-card,
-        .wealth-side-card {
-          background: var(--surface);
-          border: 1px solid var(--border);
-          border-radius: 18px;
-          padding: 22px;
-          min-width: 0;
-        }
-
-        .wealth-chart-card-header {
-          display: flex;
-          justify-content: space-between;
-          align-items: flex-start;
-          gap: 16px;
-          flex-wrap: wrap;
-        }
-
-        .wealth-chart-summary {
-          min-width: 0;
-        }
-
-        .wealth-live-label {
-          display: flex;
-          align-items: center;
-          gap: 7px;
-          color: var(--text-muted);
-          font-size: 12px;
-        }
-
-        .wealth-live-dot {
-          width: 8px;
-          height: 8px;
-          border-radius: 50%;
-          background: var(--success);
-          animation: wealth-pulse 1.6s infinite;
-        }
-
-        .wealth-live-dot.is-paused {
-          background: var(--text-muted);
-          animation: none;
-        }
-
-        @keyframes wealth-pulse {
-          50% {
-            opacity: 0.3;
-          }
-        }
-
-        .wealth-current-value {
-          font-size: 38px;
-          font-weight: 700;
-          letter-spacing: -1.5px;
-          line-height: 1.2;
-          margin-top: 5px;
-        }
-
-        .wealth-range-change {
-          font-size: 13px;
-          font-weight: 600;
-          margin-top: 3px;
-        }
-
-        .wealth-range-change span {
-          color: var(--text-muted);
-          font-weight: 400;
-        }
-
-        .is-positive {
-          color: var(--success) !important;
-        }
-
-        .is-negative {
-          color: var(--danger) !important;
-        }
-
-        .wealth-chart-selectors {
-          display: flex;
-          flex-direction: column;
-          gap: 10px;
-          align-items: flex-end;
-        }
-
-        .wealth-segmented-control {
-          display: inline-flex;
-          gap: 2px;
-          flex-wrap: wrap;
-          background: var(--bg);
-          padding: 3px;
-          border-radius: 10px;
-        }
-
-        .wealth-segmented-control button {
-          border: 0;
-          border-radius: 8px;
-          background: transparent;
-          color: var(--text-muted);
-          padding: 6px 11px;
-          font-family: inherit;
-          font-size: 12px;
-          font-weight: 600;
-          cursor: pointer;
-          white-space: nowrap;
-        }
-
-        .wealth-segmented-control button.is-selected {
-          background: var(--surface);
-          color: var(--text);
-          box-shadow: 0 1px 3px #0005;
-        }
-
-        .wealth-chart-toolbar {
-          display: flex;
-          align-items: center;
-          gap: 10px;
-          flex-wrap: wrap;
-          margin: 16px 0 8px;
-        }
-
-        .wealth-control-button {
-          border: 1px solid var(--border);
-          border-radius: 10px;
-          background: var(--surface);
-          color: var(--text);
-          padding: 8px 12px;
-          font-family: inherit;
-          font-size: 12px;
-          font-weight: 600;
-          cursor: pointer;
-          white-space: nowrap;
-        }
-
-        .wealth-control-button:hover,
-        .wealth-control-button.is-active {
-          background: var(--primary-soft);
-          border-color: var(--primary);
-          color: var(--primary-muted);
-        }
-
-        .wealth-hover-values {
-          flex: 1;
-        }
-
-        .wealth-chart-wrap {
-          position: relative;
-          min-width: 0;
-        }
-
-        .wealth-chart-svg {
-          display: block;
-          width: 100%;
-          height: auto;
-          overflow: visible;
-        }
-
-        .wealth-chart-tooltip {
-          position: absolute;
-          top: 20px;
-          left: 12px;
-          z-index: 2;
-          min-width: 190px;
-          padding: 10px 14px;
-          border: 1px solid var(--border);
-          border-radius: 12px;
-          background: var(--surface);
-          box-shadow: 0 12px 30px #0005;
-          font-size: 12px;
-          line-height: 1.7;
-          pointer-events: none;
-        }
-
-        .wealth-chart-tooltip > span {
-          display: block;
-          color: var(--text-muted);
-          margin-bottom: 3px;
-        }
-
-        .wealth-chart-tooltip div {
-          display: flex;
-          justify-content: space-between;
-          gap: 18px;
-        }
-
-        .wealth-chart-legend {
-          display: flex;
-          gap: 18px;
-          flex-wrap: wrap;
-          align-items: center;
-          margin-top: 10px;
-          color: var(--text-muted);
-          font-size: 12px;
-        }
-
-        .wealth-chart-legend i {
-          display: inline-block;
-          width: 10px;
-          height: 10px;
-          border-radius: 2px;
-          margin-right: 6px;
-          vertical-align: -1px;
-        }
-
-        .legend-up {
-          background: var(--success);
-        }
-
-        .legend-down {
-          background: var(--danger);
-        }
-
-        .legend-average {
-          background: var(--warning);
-        }
-
-        .legend-salary {
-          color: var(--success);
-        }
-
-        .legend-rent {
-          color: var(--primary-muted);
-        }
-
-        .legend-purchase {
-          color: var(--danger);
-        }
-
-        .wealth-chart-sidebar {
-          display: flex;
-          flex-direction: column;
-          gap: 16px;
-          min-width: 0;
-        }
-
-        .wealth-side-card {
-          padding: 20px;
-        }
-
-        .wealth-side-card h2 {
-          font-size: 15px;
-          margin: 0 0 10px;
-          color: var(--text);
-        }
-
-        .wealth-pattern {
-          display: flex;
-          gap: 12px;
-          padding: 11px 0;
-          border-top: 1px solid var(--border);
-        }
-
-        .wealth-pattern:first-of-type {
-          border-top: 0;
-        }
-
-        .wealth-pattern > span {
-          flex: none;
-        }
-
-        .wealth-pattern b {
-          display: block;
-          font-size: 13px;
-          margin-bottom: 2px;
-        }
-
-        .wealth-pattern p,
-        .wealth-market-note {
-          color: var(--text-muted);
-          font-size: 12px;
-          line-height: 1.5;
-          margin: 0;
-        }
-
-        .wealth-stat-grid {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 12px;
-        }
-
-        .wealth-stat-grid div {
-          background: var(--bg);
-          border-radius: 12px;
-          padding: 10px 12px;
-          min-width: 0;
-        }
-
-        .wealth-stat-grid span {
-          display: block;
-          color: var(--text-muted);
-          font-size: 12px;
-        }
-
-        .wealth-stat-grid b {
-          display: block;
-          font-size: 16px;
-          margin-top: 2px;
-          overflow-wrap: anywhere;
-        }
-
-        .wealth-market-row {
-          display: flex;
-          justify-content: space-between;
-          gap: 10px;
-          padding: 9px 0;
-          border-top: 1px solid var(--border);
-          font-size: 13px;
-        }
-
-        .wealth-market-row:first-of-type {
-          border-top: 0;
-        }
-
-        .wealth-market-row b {
-          white-space: nowrap;
-        }
-
-        .wealth-sample-label {
-          font-size: 11px;
-          color: var(--text-muted);
-          font-weight: 500;
-        }
-
-        .wealth-market-note {
-          margin-top: 8px;
-        }
-
-        .wealth-chart-disclaimer {
-          color: var(--text-muted);
-          font-size: 12px;
-          line-height: 1.6;
-        }
-
-        @media (max-width: 1250px) {
-          .wealth-chart-page {
-            padding: 22px 24px 44px;
-          }
-
-          .wealth-chart-layout {
-            grid-template-columns: minmax(0, 1fr);
-          }
-
-          .wealth-chart-sidebar {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-          }
-        }
-
-        @media (max-width: 900px) {
-          .wealth-chart-sidebar {
-            grid-template-columns: 1fr 1fr;
-          }
-
-          .wealth-chart-sidebar .wealth-side-card:last-child {
-            grid-column: 1 / -1;
-          }
-        }
-
-        @media (max-width: 768px) {
-          .wealth-chart-page {
-            padding: 16px;
-            gap: 16px;
-          }
-
-          .wealth-chart-card {
-            padding: 16px;
-          }
-
-          .wealth-chart-selectors {
-            align-items: stretch;
-            width: 100%;
-          }
-
-          .wealth-segmented-control {
-            justify-content: space-between;
-          }
-
-          .wealth-segmented-control button {
-            padding: 6px 8px;
-          }
-
-          .wealth-chart-sidebar {
-            grid-template-columns: 1fr;
-          }
-
-          .wealth-chart-sidebar .wealth-side-card:last-child {
-            grid-column: auto;
-          }
-
-          .wealth-current-value {
-            font-size: 32px;
-          }
-
-          .wealth-chart-legend {
-            gap: 10px;
-            font-size: 11px;
-          }
-        }
-      `}</style>
-    </div>
+      )}
+
+      {enoughHistory && (
+        <>
+          <div className="wc-controls">
+            <div className="wc-periods">
+              {TIMEFRAMES.map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  className={`cf-chip${timeframe === t.id ? ' active' : ''}`}
+                  onClick={() => setTimeframe(t.id)}
+                >
+                  {t.id}
+                </button>
+              ))}
+            </div>
+            {change != null && points.length > 1 && (
+              <span className={`wc-change ${change >= 0 ? 'pos' : 'neg'}`}>
+                {change >= 0 ? '▲' : '▼'} <MoneyText value={Math.abs(change)} />
+              </span>
+            )}
+          </div>
+
+          <section className="wc-card">
+            {chart ? (
+              <svg
+                viewBox={`0 0 ${W} ${H}`}
+                className="wc-chart"
+                onMouseMove={onMove}
+                onMouseLeave={() => setHover(null)}
+                role="img"
+                aria-label="Net worth chart"
+              >
+                <polygon points={chart.area} className="wc-area" />
+                <polyline points={chart.line} className="wc-line" />
+                {chart.pts.map((p, i) =>
+                  p.p.estimated ? (
+                    <circle key={i} cx={p.x} cy={p.y} r="3" className="wc-est" />
+                  ) : null,
+                )}
+                {hover && (
+                  <line
+                    x1={chart.pts.find((p) => p.p === hover)?.x}
+                    x2={chart.pts.find((p) => p.p === hover)?.x}
+                    y1={PAD}
+                    y2={H - PAD}
+                    className="wc-cursor"
+                  />
+                )}
+              </svg>
+            ) : (
+              <p className="settings-hint">No snapshot data in this range yet.</p>
+            )}
+            {hover && (
+              <div className="wc-tooltip">
+                <strong>
+                  {hover.date}
+                  {hover.estimated && <em className="wc-est-badge">est.</em>}
+                </strong>
+                <span>
+                  Net worth <MoneyText value={hover.netWorth} />
+                </span>
+                <span>
+                  Assets <MoneyText value={hover.assets} />
+                </span>
+                <span>
+                  Liabilities <MoneyText value={hover.liabilities} />
+                </span>
+              </div>
+            )}
+            <p className="settings-hint wc-legend">
+              <span className="wc-est-badge">est.</span> = interpolated or live value
+            </p>
+          </section>
+        </>
+      )}
+    </PageContainer>
   )
 }

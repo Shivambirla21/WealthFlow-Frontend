@@ -4,7 +4,7 @@
 >
 > **How to use this file:** work top to bottom. One task = one branch (or one commit group) = one pull request. Tick the box only after every "Done when" line is true and CI is green. Never skip ahead, because later steps depend on earlier ones.
 
-**NEXT TASK:** `6.1` (update this line after every merged task)
+**NEXT TASK: Step 7 — Quality pass, 7.1 Accessibility (axe, WCAG AA, chart summaries/tables, Lighthouse a11y ≥ 90).
 
 Legend: `[x]` done, `[ ]` to do, `[~]` partly done. IDs like `3.4` are used in branch names and commit messages (`feat(3.4): add transactions api`).
 
@@ -287,26 +287,26 @@ Pure functions in `src/domain/`, no React, no storage. Write tests first. Target
 
 Apply the **Page DoD (2.2)** to every task below. Replace each page's seed data with data-layer hooks and domain functions, break monolith pages into `components/<feature>/` pieces, delete page-level `<style>` blocks, and use the `ui/` primitives. The HTML previews from the design chat are the visual reference.
 
-- [ ] **6.1 Settings** (`/settings`, `components/settings/`): Profile, Appearance (theme, density, accent), Security (local profile only; password UI disabled with a note), Notifications preferences, Accounts link, Categories (add, edit, archive, colour and icon), Budget preferences, Currency and number format (live example), Data and Privacy (hide balances), Export data, Import data, Reset, Delete account (typed confirmation, local reset only).
-- [ ] **6.2 Onboarding** (`/onboarding`): six steps (welcome, goals, monthly income, add accounts, dashboard preferences, done) with a progress indicator and "Start with sample data" option. Sets `onboardingDone`.
-- [ ] **6.3 Accounts** (`/accounts`): list grouped by type, balances derived from transactions, add, edit, archive, view drawer with recent activity. Remove "Sync" and "Disconnect" from Phase 1 (or label them "Coming soon").
-- [ ] **6.4 Transactions:** full add, edit, delete, split and categorize; income, expense and transfer; filters (search, date, category, account, type, status) stored in the URL; pagination; bulk delete; transfers update both account balances; Undo toast after delete.
-- [ ] **6.5 Recurring:** add, edit, pause, delete; "Mark paid" creates a real transaction and advances the next due date; calendar and timeline from real dates.
-- [ ] **6.6 Budgets:** per category and month, copy last month, over-budget highlighting with ▲ text, budget vs actual chart, trend chart, month selector.
-- [ ] **6.7 Assets:** categories, add, edit, delete, valuation history (update value creates a valuation entry), allocation bar.
-- [ ] **6.8 Liabilities:** all liability kinds, due-date status, repaid percent, analytics charts (balance over time from snapshots, interest, principal vs interest), debt-free projection with extra-payment slider.
-- [ ] **6.9 Investments:** manual holdings and manual price updates with an "updated on" label, allocation donut, performance chart from snapshots, sortable and filterable holdings table.
-- [ ] **6.10 Goals:** create, edit, delete, contribute (updates progress with animation), details view (ring, timeline, contribution history, actual vs projected chart).
-- [ ] **6.11 Cash Flow:** metrics, income vs expenses chart (monthly, quarterly, yearly), trend, by category, month comparison; all from transactions.
-- [ ] **6.12 Net Worth:** hero, chart with 1M, 6M, 1Y, 5Y, All from snapshots, assets and liabilities breakdown, tooltip with assets, liabilities and net worth.
-- [ ] **6.13 Dashboard:** compose the real widgets (stat cards, net worth, cash flow, spending, budget health, recent transactions, upcoming payments, insights, goals), period selector, "Customize dashboard" drawer (show, hide, reorder; saved in settings), first-run empty state that points to onboarding.
-- [ ] **6.14 Insights:** health score ring plus six dimensions, top priorities, sections with filters, "why it matters" toggle, dismiss with Undo, CTA links to the right page.
-- [ ] **6.15 Reports:** generate from data for the selected period, report preview as a printable page (print stylesheet, `window.print()`), real CSV export for transactions, income, expense and cash-flow reports. Show "PDF via browser print" instead of a fake download.
-- [ ] **6.16 Speedometer and Wealth Chart:** compute from entered data and snapshots only; remove random market noise; timeframes 1D, 1W, 1M, 1Y (drop 1m and 5m); estimate badges; pause when the tab is hidden; respect `prefers-reduced-motion`; show a clear empty state until there is at least 7 days of snapshots (or sample data).
-- [ ] **6.17 Notifications** (`/notifications`): derived feed grouped by day, filters, mark read, dismiss with Undo, severity icons, bell integration.
-- [ ] **6.18 Help** (`/help`): FAQ, keyboard shortcuts, privacy explanation, link to export. Delete `SectionPage.jsx`.
-- [ ] **6.19 Landing and Login:** local-profile mode (`AUTH_MODE=mock`) with validation, show or hide password, "forgot password" explaining it is not available yet; Google button hidden unless `AUTH_MODE=api`.
-- [ ] **6.20 Cleanup sweep.**
+- [x] **6.1 Settings** (`/settings`, `components/settings/`): Profile, Appearance (theme, density, accent), Security (local profile only; password UI disabled with a note), Notifications preferences, Accounts link, Categories (add, edit, archive, colour and icon), Budget preferences, Currency and number format (live example), Data and Privacy (hide balances), Export data, Import data, Reset, Delete account (typed confirmation, local reset only).
+- [x] **6.2 Onboarding** (`/onboarding`): six steps (welcome, goals, monthly income, add accounts, dashboard preferences, done) with a progress indicator and "Start with sample data" option. Sets `onboardingDone`.
+- [x] **6.3 Accounts** (`/accounts`): list grouped by type, balances derived from transactions, add, edit, archive, view drawer with recent activity. Remove "Sync" and "Disconnect" from Phase 1 (or label them "Coming soon").
+- [x] **6.4 Transactions:** full add, edit, delete, split and categorize; income, expense and transfer; filters (search, date, category, account, type, status) stored in the URL; pagination; bulk delete; transfers update both account balances; Undo toast after delete.
+- [x] **6.5 Recurring:** add, edit, pause, delete; "Mark paid" creates a real transaction and advances the next due date; calendar and timeline from real dates.
+- [x] **6.6 Budgets:** per category and month, copy last month, over-budget highlighting with ▲ text, budget vs actual chart, trend chart, month selector.
+- [x] **6.7 Assets:** categories, add, edit, delete, valuation history (update value creates a valuation entry), allocation bar.
+- [x] **6.8 Liabilities:** all liability kinds, due-date status, repaid percent, analytics charts (balance over time from snapshots, interest, principal vs interest), debt-free projection with extra-payment slider.
+- [x] **6.9 Investments:** manual holdings and manual price updates with an "updated on" label, allocation donut, performance chart from snapshots, sortable and filterable holdings table.
+- [x] **6.10 Goals:** create, edit, delete, contribute (updates progress with animation), details view (ring, timeline, contribution history, actual vs projected chart).
+- [x] **6.11 Cash Flow:** metrics, income vs expenses chart (monthly, quarterly, yearly), trend, by category, month comparison; all from transactions.
+- [x] **6.12 Net Worth:** hero, chart with 1M, 6M, 1Y, 5Y, All from snapshots, assets and liabilities breakdown, tooltip with assets, liabilities and net worth.
+- [x] **6.13 Dashboard:** compose the real widgets (stat cards, net worth, cash flow, spending, budget health, recent transactions, upcoming payments, insights, goals), period selector, "Customize dashboard" drawer (show, hide, reorder; saved in settings), first-run empty state that points to onboarding.
+- [x] **6.14 Insights:** health score ring plus six dimensions, top priorities, sections with filters, "why it matters" toggle, dismiss with Undo, CTA links to the right page.
+- [x] **6.15 Reports:** generate from data for the selected period, report preview as a printable page (print stylesheet, `window.print()`), real CSV export for transactions, income, expense and cash-flow reports. Show "PDF via browser print" instead of a fake download.
+- [x] **6.16 Speedometer and Wealth Chart:** compute from entered data and snapshots only; remove random market noise; timeframes 1D, 1W, 1M, 1Y (drop 1m and 5m); estimate badges; pause when the tab is hidden; respect `prefers-reduced-motion`; show a clear empty state until there is at least 7 days of snapshots (or sample data).
+- [x] **6.17 Notifications** (`/notifications`): derived feed grouped by day, filters, mark read, dismiss with Undo, severity icons, bell integration.
+- [x] **6.18 Help** (`/help`): FAQ, keyboard shortcuts, privacy explanation, link to export. Delete `SectionPage.jsx`.
+- [x] **6.19 Landing and Login:** local-profile mode (`AUTH_MODE=mock`) with validation, show or hide password, "forgot password" explaining it is not available yet; Google button hidden unless `AUTH_MODE=api`.
+- [x] **6.20 Cleanup sweep.**
   - Remove legacy CSS aliases (`--s --t --t2 --b --p --pl --g --r --a --teal --bg --surface --text ...`) once nothing uses them.
   - `grep -R "<style>" src` returns nothing except where explicitly justified.
   - No hex colours outside `theme.css`.

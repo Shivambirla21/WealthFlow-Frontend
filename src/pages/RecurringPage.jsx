@@ -1,165 +1,395 @@
-import { useEffect, useRef, useState } from 'react'
-
-import { now } from '../utils/clock.js'
+import { useMemo, useState } from 'react'
+import PageContainer from '../components/layout/PageContainer.jsx'
 import PageHeader from '../components/layout/PageHeader.jsx'
-import RecurringSummary from '../components/recurring/RecurringSummary.jsx'
-import PaymentCalendar from '../components/recurring/PaymentCalendar.jsx'
-import UpcomingPayments from '../components/recurring/UpcomingPayments.jsx'
-import CategoryBreakdown from '../components/recurring/CategoryBreakdown.jsx'
-import RecurringList from '../components/recurring/RecurringList.jsx'
-import RecurringModal from '../components/recurring/RecurringModal.jsx'
+import Modal from '../components/ui/Modal.jsx'
+import MoneyInput from '../components/ui/MoneyInput.jsx'
+import MoneyText from '../components/ui/MoneyText.jsx'
+import DateInput from '../components/ui/DateInput.jsx'
+import ConfirmDialog from '../components/ui/ConfirmDialog.jsx'
+import {
+  useRecurringItems,
+  useCreateRecurringItem,
+  useUpdateRecurringItem,
+  useRemoveRecurringItem,
+} from '../hooks/queries/useRecurring.js'
+import { useAccounts } from '../hooks/queries/useAccounts.js'
+import { useCategories } from '../hooks/queries/useCategories.js'
+import { useCreateTransaction } from '../hooks/queries/useTransactions.js'
+import {
+  recurringStatus,
+  effectiveNextDue,
+  shiftOccurrence,
+  monthlyEquivalent,
+  totalMonthlyRecurring,
+  recurringCalendar,
+} from '../domain/recurring.js'
+import { today } from '../utils/clock.js'
+import { formatDate } from '../utils/date.js'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle.js'
+import { useToast } from '../hooks/useToast.js'
 
-const categories = [
-  { name: 'Subscriptions', icon: '🔁', color: '#635BFF', variable: true },
-  { name: 'Utilities', icon: '💡', color: '#14B8A6', variable: true },
-  { name: 'Insurance', icon: '🛡', color: '#60A5FA', variable: true },
-  { name: 'Memberships', icon: '🏋', color: '#F59E0B', variable: true },
-  { name: 'Rent', icon: '🏠', color: '#A78BFA', variable: false },
-  { name: 'Loans', icon: '🏦', color: '#F26B5B', variable: false },
+const BILLING = [
+  { id: 'weekly', label: 'Weekly' },
+  { id: 'monthly', label: 'Monthly' },
+  { id: 'yearly', label: 'Yearly' },
 ]
 
-const seed = [
-  ['Netflix', 0, 649, 'Monthly', 10, 4, 'HDFC Card', 'Upcoming'],
-  ['Spotify', 0, 119, 'Monthly', 10, 1, 'HDFC Card', 'Paid'],
-  ['YouTube Premium', 0, 149, 'Monthly', 10, 2, 'ICICI Card', 'Paid'],
-  ['Amazon Prime', 0, 1499, 'Yearly', 12, 3, 'ICICI Card', 'Upcoming'],
-  ['iCloud+', 0, 219, 'Monthly', 10, 11, 'HDFC Card', 'Upcoming'],
-  ['Hotstar', 0, 299, 'Monthly', 10, 9, 'ICICI Card', 'Upcoming'],
-  ['Notion', 0, 400, 'Monthly', 10, 14, 'HDFC Card', 'Upcoming'],
-  ['Audible', 0, 199, 'Monthly', 10, 16, 'ICICI Card', 'Upcoming'],
-  ['Electricity', 1, 2150, 'Monthly', 10, 8, 'SBI Bank', 'Upcoming', true],
-  ['Internet', 1, 799, 'Monthly', 10, 7, 'HDFC Card', 'Upcoming'],
-  ['Mobile recharge', 1, 349, 'Monthly', 10, 1, 'UPI', 'Paid'],
-  ['Piped gas (PNG)', 1, 500, 'Monthly', 9, 30, 'SBI Bank', 'Overdue'],
-  ['Health insurance', 2, 12500, 'Yearly', 10, 12, 'HDFC Bank', 'Upcoming'],
-  ['Bike insurance', 2, 1600, 'Yearly', 11, 20, 'HDFC Bank', 'Upcoming'],
-  ['Gym membership', 3, 1288, 'Monthly', 10, 6, 'UPI', 'Upcoming'],
-  ['Rent', 4, 18000, 'Monthly', 10, 5, 'SBI Bank', 'Upcoming'],
-  ['SBI Personal Loan EMI', 5, 9800, 'Monthly', 10, 5, 'SBI Bank', 'Upcoming'],
-  ['HDFC Home Loan EMI', 5, 22100, 'Monthly', 10, 7, 'HDFC Bank', 'Upcoming'],
-  ['Activa Loan EMI', 5, 3200, 'Monthly', 10, 10, 'HDFC Bank', 'Upcoming'],
-]
+const STATUS_ORDER = ['overdue', 'upcoming', 'paid']
+const STATUS_LABEL = { overdue: 'Overdue', upcoming: 'Upcoming', paid: 'Paid' }
 
-const initialItems = seed.map((row, index) => {
-  return {
-    id: index + 1,
-    name: row[0],
-    categoryIndex: row[1],
-    amount: row[2],
-    billing: row[3],
-    month: row[4],
-    day: row[5],
-    year: 2026,
-    account: row[6],
-    status: row[7],
-    variable: Boolean(row[8]),
-    color: categories[row[1]].color,
-  }
-})
-
-function nextDueDate(item) {
-  const todayDate = new Date(now().getFullYear(), now().getMonth(), now().getDate())
-  let dueDate = new Date(item.year, item.month - 1, item.day)
-  if (dueDate < todayDate) {
-    dueDate = new Date(item.year + 1, item.month - 1, item.day)
-  }
-  return { dueDate, todayDate }
+const EMPTY_FORM = {
+  name: '',
+  amount: null,
+  billing: 'monthly',
+  nextDueDate: today(),
+  accountId: '',
+  categoryId: '',
+  variable: false,
 }
 
-function withDaysUntil(item) {
-  const { dueDate, todayDate } = nextDueDate(item)
-  return { ...item, daysUntil: Math.round((dueDate - todayDate) / 86400000) }
+function RecurringForm({ initial, onSubmit, onCancel, busy, accounts, categories }) {
+  const [form, setForm] = useState(initial)
+  const set = (k) => (v) => setForm((f) => ({ ...f, [k]: v }))
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault()
+        onSubmit({
+          name: form.name.trim(),
+          amount: form.amount,
+          billing: form.billing,
+          nextDueDate: form.nextDueDate,
+          accountId: form.accountId || undefined,
+          categoryId: form.categoryId || undefined,
+          variable: form.variable,
+        })
+      }}
+    >
+      <div className="rec-form">
+        <label className="rec-field">
+          <span>Name</span>
+          <input
+            className="settings-input"
+            value={form.name}
+            onChange={(e) => set('name')(e.target.value)}
+            required
+          />
+        </label>
+        <label className="rec-field" htmlFor="rec-amount">
+          <span>Amount</span>
+          <MoneyInput id="rec-amount" value={form.amount} onChange={set('amount')} />
+        </label>
+        <label className="rec-field">
+          <span>Billing</span>
+          <select
+            className="settings-select"
+            value={form.billing}
+            onChange={(e) => set('billing')(e.target.value)}
+          >
+            {BILLING.map((b) => (
+              <option key={b.id} value={b.id}>
+                {b.label}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="rec-field" htmlFor="rec-due">
+          <span>Next due</span>
+          <DateInput
+            id="rec-due"
+            value={form.nextDueDate}
+            onChange={(e) => set('nextDueDate')(e.target.value)}
+          />
+        </label>
+        <label className="rec-field">
+          <span>Account</span>
+          <select
+            className="settings-select"
+            value={form.accountId}
+            onChange={(e) => set('accountId')(e.target.value)}
+          >
+            <option value="">None</option>
+            {accounts
+              .filter((a) => !a.archived)
+              .map((a) => (
+                <option key={a.id} value={a.id}>
+                  {a.name}
+                </option>
+              ))}
+          </select>
+        </label>
+        <label className="rec-field">
+          <span>Category</span>
+          <select
+            className="settings-select"
+            value={form.categoryId}
+            onChange={(e) => set('categoryId')(e.target.value)}
+          >
+            <option value="">None</option>
+            {categories.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="rec-check">
+          <input
+            type="checkbox"
+            checked={form.variable}
+            onChange={(e) => set('variable')(e.target.checked)}
+          />
+          Variable amount
+        </label>
+      </div>
+      <div className="rec-actions">
+        <button type="button" className="settings-btn" onClick={onCancel}>
+          Cancel
+        </button>
+        <button
+          type="submit"
+          className="settings-btn primary"
+          disabled={busy || !form.name.trim() || !form.amount}
+        >
+          {initial._editing ? 'Save changes' : 'Add recurring'}
+        </button>
+      </div>
+    </form>
+  )
 }
 
 export default function RecurringPage() {
   useDocumentTitle('Recurring')
-  const [items, setItems] = useState(initialItems)
-  const [activeTab, setActiveTab] = useState('All')
-  const [activeCategory, setActiveCategory] = useState(-1)
-  const [isModalOpen, setIsModalOpen] = useState(false)
-  const [toast, setToast] = useState('')
-  const toastTimer = useRef(null)
+  const { data: items = [], isLoading, isError, refetch } = useRecurringItems()
+  const { data: accounts = [] } = useAccounts()
+  const { data: categories = [] } = useCategories()
+  const createItem = useCreateRecurringItem()
+  const updateItem = useUpdateRecurringItem()
+  const removeItem = useRemoveRecurringItem()
+  const createTxn = useCreateTransaction()
+  const toast = useToast()
 
-  useEffect(() => () => window.clearTimeout(toastTimer.current), [])
+  const [modal, setModal] = useState(null) // null | 'new' | item
+  const [deleting, setDeleting] = useState(null)
 
-  const showToast = (message) => {
-    setToast(message)
-    window.clearTimeout(toastTimer.current)
-    toastTimer.current = window.setTimeout(() => setToast(''), 2500)
-  }
+  const active = useMemo(() => items.filter((i) => i.active), [items])
+  const paused = useMemo(() => items.filter((i) => !i.active), [items])
 
-  const markPaid = (id) => {
-    const item = items.find((entry) => entry.id === id)
-    setItems((current) =>
-      current.map((entry) => (entry.id === id ? { ...entry, status: 'Paid' } : entry)),
-    )
-    showToast((item?.name || 'Payment') + ' marked as paid')
-  }
-
-  const addRecurring = (data) => {
-    const item = {
-      ...data,
-      id: Math.max(0, ...items.map((entry) => entry.id)) + 1,
-      color: categories[data.categoryIndex].color,
+  const asOf = today()
+  const grouped = useMemo(() => {
+    const map = new Map(STATUS_ORDER.map((s) => [s, []]))
+    for (const item of active) {
+      const status = recurringStatus(item, { asOf })
+      map.get(status)?.push(item) ?? map.get('upcoming').push(item)
     }
-    setItems((current) => [...current, item])
-    setIsModalOpen(false)
-    showToast(item.name + ' added')
+    return [...map.entries()].filter(([, list]) => list.length > 0)
+  }, [active, asOf])
+
+  const calendar = useMemo(() => recurringCalendar(active, { asOf, days: 42 }), [active, asOf])
+  const calendarCount = useMemo(
+    () => Object.values(calendar).reduce((sum, list) => sum + list.length, 0),
+    [calendar],
+  )
+  const monthlyTotal = useMemo(() => totalMonthlyRecurring(active), [active])
+
+  const submit = (form) => {
+    const payload = { ...form, active: true, history: [] }
+    if (modal && modal !== 'new') {
+      updateItem.mutate({ id: modal.id, patch: payload }, { onSuccess: () => setModal(null) })
+    } else {
+      createItem.mutate(payload, {
+        onSuccess: () => {
+          setModal(null)
+          toast({ message: 'Recurring payment added', type: 'success' })
+        },
+      })
+    }
   }
 
-  const handleAdd = () => {
-    setIsModalOpen(true)
+  const markPaid = (item) => {
+    const stored = item.nextDueDate
+    // Next due = first occurrence after the paid one: roll the stored
+    // date forward one period (or to today+ if already past).
+    let nextDue = shiftOccurrence(stored, item.billing, 1)
+    if (stored < asOf) nextDue = effectiveNextDue({ ...item, nextDueDate: stored }, { asOf })
+    const entry = {
+      date: today(),
+      amount: item.amount,
+      note: 'Marked paid',
+    }
+    updateItem.mutate(
+      {
+        id: item.id,
+        patch: {
+          nextDueDate: nextDue,
+          history: [...(item.history ?? []), entry],
+        },
+      },
+      {
+        onSuccess: () => {
+          if (item.accountId) {
+            createTxn.mutate({
+              type: 'expense',
+              amount: item.amount,
+              date: today(),
+              accountId: item.accountId,
+              categoryId: item.categoryId,
+              merchant: item.name,
+              notes: 'Recurring payment',
+            })
+          }
+          toast({ message: `${item.name} marked paid`, type: 'success' })
+        },
+      },
+    )
   }
 
-  const viewItems = items.map(withDaysUntil)
+  const togglePause = (item) => updateItem.mutate({ id: item.id, patch: { active: !item.active } })
+
+  const row = (item) => {
+    const status = item.active ? recurringStatus(item, { asOf }) : 'paused'
+    return (
+      <li key={item.id} className={`rec-row status-${status}`}>
+        <div className="rec-main">
+          <span className="rec-name">
+            {item.name}
+            {item.variable && <em className="rec-var">variable</em>}
+          </span>
+          <span className="rec-meta">
+            {item.billing} · due {formatDate(item.nextDueDate)}
+            {item.accountId
+              ? ` · ${accounts.find((a) => a.id === item.accountId)?.name ?? ''}`
+              : ''}
+          </span>
+        </div>
+        <MoneyText value={monthlyEquivalent(item.amount, item.billing)} className="rec-amount" />
+        <span className={`rec-status status-${status}`}>{STATUS_LABEL[status] ?? 'Paused'}</span>
+        <span className="rec-actions">
+          {item.active && (
+            <button type="button" className="settings-btn" onClick={() => markPaid(item)}>
+              Mark paid
+            </button>
+          )}
+          <button
+            type="button"
+            className="settings-btn"
+            onClick={() => setModal(item)}
+            aria-label={`Edit ${item.name}`}
+          >
+            Edit
+          </button>
+          <button type="button" className="settings-btn" onClick={() => togglePause(item)}>
+            {item.active ? 'Pause' : 'Resume'}
+          </button>
+          <button
+            type="button"
+            className="settings-btn danger"
+            onClick={() => setDeleting(item)}
+            aria-label={`Delete ${item.name}`}
+          >
+            Delete
+          </button>
+        </span>
+      </li>
+    )
+  }
 
   return (
-    <div className="recurring-page">
+    <PageContainer>
       <PageHeader
         title="Recurring"
-        subtitle="Track your subscriptions and recurring payments"
+        subtitle="Subscriptions, bills and EMIs"
         showSearch={false}
-        showAddButton={true}
+        showAddButton
         addButtonText="Add recurring"
-        onAddClick={handleAdd}
+        onAddClick={() => setModal('new')}
       />
-      <RecurringSummary items={viewItems} categories={categories} />
-      <PaymentCalendar items={viewItems} />
-      <div className="recurring-overview">
-        <UpcomingPayments items={viewItems} categories={categories} />
-        <CategoryBreakdown items={viewItems} categories={categories} />
+
+      <div className="rec-stats">
+        <div className="rec-stat">
+          <span>Monthly equivalent</span>
+          <MoneyText value={Math.round(monthlyTotal)} className="rec-stat-value" />
+        </div>
+        <div className="rec-stat">
+          <span>Active items</span>
+          <span className="rec-stat-value">{active.length}</span>
+        </div>
+        <div className="rec-stat">
+          <span>Due in 42 days</span>
+          <span className="rec-stat-value">{calendarCount}</span>
+        </div>
       </div>
-      <RecurringList
-        items={viewItems}
-        categories={categories}
-        activeTab={activeTab}
-        onTabChange={setActiveTab}
-        activeCategory={activeCategory}
-        onCategoryChange={setActiveCategory}
-        onMarkPaid={markPaid}
-      />
-      <RecurringModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        onSave={addRecurring}
-        categories={categories}
-      />
-      {toast && (
-        <div className="recurring-toast" role="status">
-          ✓ {toast}
+
+      {isLoading && <p className="settings-hint">Loading recurring payments…</p>}
+      {isError && (
+        <div className="rec-error">
+          <p>Couldn't load recurring payments.</p>
+          <button type="button" className="settings-btn" onClick={() => refetch()}>
+            Retry
+          </button>
         </div>
       )}
-      <style>{`
-        .recurring-page{flex:1;min-width:0;padding:28px 40px 56px;display:flex;flex-direction:column;gap:20px}
-        .recurring-panel{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;color:var(--text)}
-        .recurring-panel h3{display:flex;justify-content:space-between;align-items:center;font-size:16px;margin:0;color:var(--text)}
-        .recurring-panel h3 span{font-size:12px;font-weight:400;color:var(--text-muted)}
-        .recurring-overview{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:start}
-        .recurring-toast{position:fixed;right:28px;bottom:28px;z-index:1100;background:var(--surface);border:1px solid var(--success);color:var(--text);padding:12px 18px;border-radius:12px;box-shadow:0 12px 30px #0005}
-        @media(max-width:1200px){.recurring-page{padding:22px 24px 44px}.recurring-overview{grid-template-columns:1fr}}
-        @media(max-width:768px){.recurring-page{padding:16px;gap:16px}.recurring-panel{padding:16px}}
-      `}</style>
-    </div>
+      {!isLoading && !isError && items.length === 0 && (
+        <div className="rec-empty">
+          <p>No recurring payments yet.</p>
+          <button type="button" className="settings-btn primary" onClick={() => setModal('new')}>
+            Add your first recurring payment
+          </button>
+        </div>
+      )}
+
+      {grouped.map(([status, list]) => (
+        <section key={status} className="rec-group">
+          <h2>{STATUS_LABEL[status]}</h2>
+          <ul className="rec-list">{list.map(row)}</ul>
+        </section>
+      ))}
+
+      {paused.length > 0 && (
+        <section className="rec-group">
+          <h2>Paused</h2>
+          <ul className="rec-list">{paused.map(row)}</ul>
+        </section>
+      )}
+
+      <Modal
+        isOpen={modal !== null}
+        onClose={() => setModal(null)}
+        title={modal && modal !== 'new' ? 'Edit recurring payment' : 'Add recurring payment'}
+      >
+        <RecurringForm
+          key={modal && modal !== 'new' ? modal.id : 'new'}
+          initial={
+            modal && modal !== 'new'
+              ? {
+                  ...EMPTY_FORM,
+                  ...modal,
+                  _editing: true,
+                }
+              : EMPTY_FORM
+          }
+          onSubmit={submit}
+          onCancel={() => setModal(null)}
+          busy={createItem.isPending || updateItem.isPending}
+          accounts={accounts}
+          categories={categories}
+        />
+      </Modal>
+
+      <ConfirmDialog
+        isOpen={deleting !== null}
+        onClose={() => setDeleting(null)}
+        onConfirm={() => {
+          removeItem.mutate(deleting.id, {
+            onSuccess: () => toast({ message: 'Recurring payment deleted', type: 'success' }),
+          })
+          setDeleting(null)
+        }}
+        title="Delete recurring payment?"
+        message={`Delete "${deleting?.name}"? Its payment history is kept on past transactions.`}
+        confirmLabel="Delete"
+        danger
+      />
+    </PageContainer>
   )
 }

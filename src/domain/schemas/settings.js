@@ -16,4 +16,31 @@ export const settingsSchema = z.object({
   onboardingDone: z.boolean(),
   sidebarCollapsed: z.boolean().default(false),
   defaultMonthlyBudget: nonNegativePaiseSchema.optional(),
+  // Free-form per-section preferences (plan 6.1); every key optional.
+  preferences: z
+    .object({
+      accentColor: z.string().optional(),
+      budgetMonthStart: z.number().int().min(1).max(28).optional(),
+      budgetAlertThreshold: z.number().int().min(50).max(100).optional(),
+      budgetRollover: z.boolean().optional(),
+      budgetAutoFillRecurring: z.boolean().optional(),
+      monthlyIncome: nonNegativePaiseSchema.optional(),
+      dashboardWidgets: z.array(z.string()).optional(),
+      dashboardHidden: z.array(z.string()).optional(),
+      notifications: z
+        .object({
+          quietHours: z.boolean().optional(),
+          email: z.boolean().optional(),
+          push: z.boolean().optional(),
+          inApp: z.boolean().optional(),
+          budgetWarnings: z.boolean().optional(),
+          paymentsDue: z.boolean().optional(),
+          largeTransactions: z.boolean().optional(),
+          weeklySummary: z.boolean().optional(),
+        })
+        .partial()
+        .optional(),
+    })
+    .partial()
+    .optional(),
 })
