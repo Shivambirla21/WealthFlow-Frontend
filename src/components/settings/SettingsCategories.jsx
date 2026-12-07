@@ -12,15 +12,15 @@ import { useToast } from '../../hooks/useToast.js'
 
 const ICONS = ['🍔', '🏠', '🚗', '🛍', '🎬', '💡', '❤️', '💊', '🎓', '✈️', '💼', '📱', '🧾', '➕']
 const COLORS = [
-  '#635BFF',
-  '#14B8A6',
-  '#F59E0B',
-  '#F26B5B',
-  '#A78BFA',
-  '#60A5FA',
-  '#34D399',
-  '#EC4899',
-  '#9CA3AF',
+  'var(--color-primary)',
+  'var(--color-secondary)',
+  'var(--color-warning)',
+  'var(--color-danger)',
+  'var(--color-chart-violet)',
+  'var(--color-chart-info)',
+  'var(--color-success-text)',
+  'var(--color-accent-pink)',
+  'var(--color-text-muted)',
 ]
 
 const EMPTY_FORM = { name: '', kind: 'expense', icon: '➕', color: COLORS[0] }
@@ -185,7 +185,7 @@ export default function SettingsCategories() {
           >
             <span
               className="cat-icon"
-              style={{ background: `${cat.color ?? '#635BFF'}33` }}
+              style={{ background: `${cat.color ?? 'var(--color-primary)'}33` }}
               aria-hidden="true"
             >
               {cat.icon ?? '🏷'}

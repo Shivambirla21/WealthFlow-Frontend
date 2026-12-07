@@ -442,30 +442,6 @@ export default function TransactionsPage() {
         confirmLabel="Delete"
         danger
       />
-
-      <style>{`
-        .tx-stats { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
-        .tx-stat { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; padding: 10px 16px; display: flex; flex-direction: column; gap: 2px; min-width: 120px; }
-        .tx-stat span { font-size: 12px; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
-        .tx-stat-value { font-size: 18px; font-weight: 700; }
-        .tx-stat-value.income { color: var(--color-success); }
-        .tx-stat-value.expense { color: var(--color-danger); }
-        .tx-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-        .tx-filters input, .tx-filters select { min-width: 140px; }
-        .tx-bulkbar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: var(--color-primary-soft, var(--color-surface)); border: 1px solid var(--color-border); border-radius: 10px; margin-bottom: 12px; font-size: 13px; }
-        .tx-table-wrap { overflow-x: auto; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; }
-        .tx-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-        .tx-table th, .tx-table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--color-border); white-space: nowrap; }
-        .tx-table th { color: var(--color-text-muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
-        .tx-desc { display: flex; flex-direction: column; }
-        .tx-notes { color: var(--color-text-muted); font-style: normal; font-size: 12px; }
-        .tx-amount-col.income { color: var(--color-success); }
-        .tx-amount-col.expense { color: var(--color-danger); }
-        .tx-transfer-tag { font-style: normal; font-size: 11px; color: var(--color-text-muted); margin-left: 6px; }
-        .tx-row-actions { display: flex; gap: 6px; }
-        .tx-pagination { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; font-size: 13px; color: var(--color-text-muted); }
-        .tx-error-state { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 20px 0; }
-      `}</style>
     </PageContainer>
   )
 }

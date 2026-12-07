@@ -55,32 +55,6 @@ html[data-theme='dark'] {
   --radius-control: 10px;
   --radius-card: 16px;
 
-  --bg: var(--color-bg);
-  --surface: var(--color-surface);
-  --surface-hover: var(--color-surface-hover);
-  --text: var(--color-text);
-  --text-muted: var(--color-text-muted);
-  --border: var(--color-border);
-  --border-strong: var(--color-border-strong);
-  --primary: var(--color-primary);
-  --primary-soft: var(--color-primary-soft);
-  --primary-dark: var(--color-primary-hover);
-  --secondary: var(--color-secondary);
-  --success: var(--color-success);
-  --danger: var(--color-danger);
-  --warning: var(--color-warning);
-
-  --s: var(--color-surface);
-  --t: var(--color-text);
-  --t2: var(--color-text-muted);
-  --b: var(--color-border);
-  --p: var(--color-primary);
-  --pl: var(--color-primary-soft);
-  --g: var(--color-success);
-  --r: var(--color-danger);
-  --teal: var(--color-secondary);
-  --a: var(--color-warning);
-
   color-scheme: dark;
 }
 
@@ -117,4 +91,23 @@ html[data-theme='light'] {
 
   --shadow-primary: 0 24px 60px rgba(99, 91, 255, 0.12);
   color-scheme: light;
+}
+
+/* Brand / decorative accents (landing, print preview, category accents).
+   Single source for literal colours outside the semantic palette. */
+:root {
+  --color-accent-pink: #ec4899;
+  --color-accent-sky: #0ea5e9;
+  --color-landing-blue: #2962ff;
+  --color-landing-blue-deep: #1c4b82;
+  --color-landing-blue-dark: #003da5;
+  --color-landing-violet: #7468ff;
+  --color-landing-purple: #8b3a9b;
+  --color-landing-orange: #ff6600;
+  --print-bg: #ffffff;
+  --print-fg: #111111;
+  --print-muted: #666666;
+  --print-faint: #444444;
+  --print-border: #dddddd;
+  --print-row-border: #eeeeee;
 }

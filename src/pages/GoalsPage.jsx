@@ -200,31 +200,6 @@ function GoalDetails({ goal, evaluation, contributions, onContribute, onClose })
           </div>
         </div>
       </div>
-      <style>{`
-        .goal-detail { display: flex; flex-direction: column; gap: 14px; }
-        .goal-ring { width: 140px; height: 140px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto; }
-        .goal-ring-inner { width: 104px; height: 104px; border-radius: 50%; background: var(--color-surface); display: flex; flex-direction: column; align-items: center; justify-content: center; }
-        .goal-ring-inner strong { font-size: 22px; }
-        .goal-ring-inner span { font-size: 11px; color: var(--color-text-muted); }
-        .goal-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; }
-        .goal-facts div { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 10px; padding: 8px 10px; }
-        .goal-facts dt { font-size: 11px; color: var(--color-text-muted); text-transform: uppercase; }
-        .goal-facts dd { margin: 2px 0 0; font-weight: 600; font-size: 14px; }
-        .goal-detail h3 { font-size: 14px; margin: 8px 0 6px; }
-        .goal-contribute { display: flex; gap: 8px; align-items: center; }
-        .goal-history { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-        .goal-history li { display: flex; gap: 10px; align-items: baseline; padding: 6px 0; border-top: 1px solid var(--color-border); font-size: 13px; }
-        .goal-history em { color: var(--color-text-muted); font-style: normal; margin-left: auto; }
-        .goal-compare { display: flex; flex-direction: column; gap: 8px; }
-        .goal-compare-row { display: grid; grid-template-columns: 60px 1fr auto; align-items: center; gap: 10px; font-size: 13px; }
-        .goal-compare-bar { height: 10px; background: var(--color-surface-hover); border-radius: 999px; overflow: hidden; }
-        .goal-compare-bar div { height: 100%; background: var(--color-primary); border-radius: 999px; }
-        .goal-compare-bar.target div { background: var(--color-border); }
-        .goal-status { font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
-        .goal-status.status-ahead { background: #E8F6EF; color: var(--color-success); }
-        .goal-status.status-on-track { background: #FFF4E0; color: var(--color-warning); }
-        .goal-status.status-behind { background: #FDECEC; color: var(--color-danger); }
-      `}</style>
     </Drawer>
   )
 }
@@ -386,26 +361,6 @@ export default function GoalsPage() {
         confirmLabel="Delete"
         danger
       />
-
-      <style>{`
-        .goal-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
-        .goal-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-        .goal-card-main { display: flex; flex-direction: column; gap: 8px; background: none; border: none; padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
-        .goal-card-name { font-weight: 700; font-size: 15px; }
-        .goal-card-amounts { font-size: 13px; color: var(--color-text-muted); }
-        .goal-card-bar { height: 8px; background: var(--color-surface-hover); border-radius: 999px; overflow: hidden; }
-        .goal-card-fill { display: block; height: 100%; border-radius: 999px; background: var(--color-primary); }
-        .goal-card-fill.status-ahead { background: var(--color-success); }
-        .goal-card-fill.status-behind { background: var(--color-danger); }
-        .goal-card-meta { font-size: 12px; color: var(--color-text-muted); }
-        .goal-card-actions { display: flex; gap: 6px; }
-        .goal-empty, .goal-error { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 24px 0; }
-        .goal-empty p, .goal-error p { margin: 0; color: var(--color-text-muted); }
-        .goal-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        .goal-field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; }
-        .goal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
-        @media (max-width: 640px) { .goal-form { grid-template-columns: 1fr; } }
-      `}</style>
     </PageContainer>
   )
 }

@@ -4,7 +4,7 @@ import clsx from 'clsx'
  * DonutChart — SVG donut with centre label and legend-friendly segments.
  * Usage:
  *   <DonutChart
- *     data={[{ label: 'Equity', value: 440000, color: '#635bff' }]}
+ *     data={[{ label: 'Equity', value: 440000, color: 'var(--color-primary)' }]}
  *     centerLabel="₹12.8L" />
  */
 export default function DonutChart({

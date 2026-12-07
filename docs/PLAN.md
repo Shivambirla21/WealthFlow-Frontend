@@ -4,7 +4,7 @@
 >
 > **How to use this file:** work top to bottom. One task = one branch (or one commit group) = one pull request. Tick the box only after every "Done when" line is true and CI is green. Never skip ahead, because later steps depend on earlier ones.
 
-**NEXT TASK: 6.20 — Cleanup sweep (CSS aliases, <style> tags, hex colours, console.log, unused files).
+**NEXT TASK: Step 7 — Quality pass, 7.1 Accessibility (axe, WCAG AA, chart summaries/tables, Lighthouse a11y ≥ 90).
 
 Legend: `[x]` done, `[ ]` to do, `[~]` partly done. IDs like `3.4` are used in branch names and commit messages (`feat(3.4): add transactions api`).
 
@@ -306,7 +306,7 @@ Apply the **Page DoD (2.2)** to every task below. Replace each page's seed data 
 - [x] **6.17 Notifications** (`/notifications`): derived feed grouped by day, filters, mark read, dismiss with Undo, severity icons, bell integration.
 - [x] **6.18 Help** (`/help`): FAQ, keyboard shortcuts, privacy explanation, link to export. Delete `SectionPage.jsx`.
 - [x] **6.19 Landing and Login:** local-profile mode (`AUTH_MODE=mock`) with validation, show or hide password, "forgot password" explaining it is not available yet; Google button hidden unless `AUTH_MODE=api`.
-- [ ] **6.20 Cleanup sweep.**
+- [x] **6.20 Cleanup sweep.**
   - Remove legacy CSS aliases (`--s --t --t2 --b --p --pl --g --r --a --teal --bg --surface --text ...`) once nothing uses them.
   - `grep -R "<style>" src` returns nothing except where explicitly justified.
   - No hex colours outside `theme.css`.

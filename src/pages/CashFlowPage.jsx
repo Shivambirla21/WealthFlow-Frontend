@@ -251,45 +251,6 @@ export default function CashFlowPage() {
           <p className="settings-hint">As of {formatDate(today())}</p>
         </section>
       </div>
-
-      <style>{`
-        .cf-periods { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
-        .cf-chip { padding: 6px 14px; border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text-muted); border-radius: 999px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
-        .cf-chip.active { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
-        .cf-stats { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
-        .cf-stat { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; padding: 10px 16px; display: flex; flex-direction: column; gap: 2px; min-width: 130px; }
-        .cf-stat span:first-child { font-size: 12px; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
-        .cf-stat-value { font-size: 18px; font-weight: 700; }
-        .cf-stat-value.income { color: var(--color-success); }
-        .cf-stat-value.expense { color: var(--color-danger); }
-        .cf-section { margin-top: 20px; }
-        .cf-section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-        .cf-section h2 { font-size: 15px; margin: 0 0 12px; }
-        .cf-section-head h2 { margin: 0; }
-        .cf-granularity { display: flex; gap: 6px; }
-        .cf-chart { display: flex; gap: 6px; align-items: flex-end; height: 160px; padding: 12px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; overflow-x: auto; }
-        .cf-col { flex: 1; min-width: 40px; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; }
-        .cf-bars { display: flex; gap: 3px; align-items: flex-end; height: 120px; width: 100%; justify-content: center; }
-        .cf-bar { width: 12px; border-radius: 4px 4px 0 0; min-height: 2px; }
-        .cf-bar.income { background: var(--color-success); }
-        .cf-bar.expense { background: var(--color-danger); }
-        .cf-col-label { font-size: 11px; color: var(--color-text-muted); }
-        .cf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
-        .cf-cat-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-        .cf-cat-list li { display: grid; grid-template-columns: 110px 1fr auto; align-items: center; gap: 10px; font-size: 13px; }
-        .cf-cat-name { font-weight: 600; display: flex; flex-direction: column; }
-        .cf-cat-name em { font-style: normal; font-size: 11px; color: var(--color-text-muted); text-transform: capitalize; }
-        .cf-cat-bars { display: flex; flex-direction: column; gap: 3px; }
-        .cf-cat-bar { height: 6px; border-radius: 999px; }
-        .cf-cat-bar.income { background: var(--color-success); }
-        .cf-cat-bar.expense { background: var(--color-danger); }
-        .cf-cat-net { font-weight: 700; }
-        .cf-compare { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; overflow: hidden; }
-        .cf-compare th, .cf-compare td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--color-border); }
-        .cf-compare th { color: var(--color-text-muted); font-size: 12px; text-transform: uppercase; }
-        .cf-error { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 20px 0; }
-        @media (max-width: 900px) { .cf-grid { grid-template-columns: 1fr; } }
-      `}</style>
     </PageContainer>
   )
 }

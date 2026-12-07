@@ -299,35 +299,6 @@ export default function AccountsPage() {
         confirmLabel={deleting?.archived ? 'Delete' : 'Archive'}
         danger={!!deleting?.archived}
       />
-
-      <style>{`
-        .accounts-group { margin-top: 20px; }
-        .accounts-group h2 { font-size: 15px; color: var(--color-text-muted); margin: 0 0 8px; text-transform: uppercase; letter-spacing: 0.04em; }
-        .accounts-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-        .accounts-list li { display: flex; align-items: center; gap: 8px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; padding: 6px 12px 6px 6px; }
-        .accounts-list li.archived { opacity: 0.6; }
-        .accounts-row { flex: 1; display: flex; align-items: center; gap: 14px; padding: 10px; border: none; background: transparent; color: var(--color-text); font: inherit; text-align: left; cursor: pointer; border-radius: 8px; min-width: 0; }
-        .accounts-row:hover { background: var(--color-surface-hover); }
-        .accounts-name { font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .accounts-meta { color: var(--color-text-muted); font-size: 13px; flex: 0 1 auto; }
-        .accounts-balance { font-weight: 700; flex: none; }
-        .accounts-row-actions { display: flex; gap: 6px; flex: none; }
-        .accounts-archived-tag { font-style: normal; font-size: 11px; color: var(--color-text-muted); border: 1px solid var(--color-border); border-radius: 999px; padding: 1px 8px; margin-left: 8px; }
-        .accounts-empty, .accounts-error { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 24px 0; }
-        .accounts-empty p, .accounts-error p { margin: 0; color: var(--color-text-muted); }
-        .accounts-drawer-meta { color: var(--color-text-muted); font-size: 13px; margin: 0 0 8px; }
-        .accounts-drawer-balance { font-size: 20px; font-weight: 700; margin: 0 0 16px; }
-        .accounts-activity { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-        .accounts-activity li { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px solid var(--color-border); font-size: 13px; }
-        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        .form-field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; }
-        .form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
-        @media (max-width: 640px) {
-          .form-grid { grid-template-columns: 1fr; }
-          .accounts-row { flex-wrap: wrap; }
-          .accounts-meta { display: none; }
-        }
-      `}</style>
     </PageContainer>
   )
 }

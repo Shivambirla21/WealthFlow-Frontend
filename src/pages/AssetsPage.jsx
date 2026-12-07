@@ -384,39 +384,6 @@ export default function AssetsPage() {
         confirmLabel="Delete"
         danger
       />
-
-      <style>{`
-        .asset-stats { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
-        .asset-stat { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; padding: 10px 16px; display: flex; flex-direction: column; gap: 2px; min-width: 140px; }
-        .asset-stat span:first-child { font-size: 12px; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
-        .asset-stat-value { font-size: 18px; font-weight: 700; }
-        .asset-section { margin-top: 20px; }
-        .asset-section h2 { font-size: 15px; margin: 0 0 10px; }
-        .asset-alloc-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: var(--color-surface-hover); }
-        .asset-alloc-seg { height: 100%; }
-        .cat-cash { background: #14B8A6; } .cat-bank { background: #635BFF; } .cat-investment { background: #A78BFA; }
-        .cat-property { background: #60A5FA; } .cat-vehicle { background: #F59E0B; } .cat-other { background: #9CA3AF; }
-        .asset-legend { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
-        .asset-legend li { display: flex; align-items: center; gap: 8px; }
-        .asset-legend em { margin-left: auto; color: var(--color-text-muted); font-style: normal; }
-        .asset-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-        .asset-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-        .asset-list li { display: flex; align-items: center; gap: 14px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; padding: 10px 14px; flex-wrap: wrap; }
-        .asset-main { flex: 1; min-width: 160px; display: flex; flex-direction: column; }
-        .asset-name { font-weight: 600; }
-        .asset-meta { font-size: 12px; color: var(--color-text-muted); }
-        .asset-nums { display: flex; align-items: baseline; gap: 8px; }
-        .asset-value { font-weight: 700; }
-        .gain { font-style: normal; font-size: 12px; font-weight: 700; }
-        .gain.pos { color: var(--color-success); } .gain.neg { color: var(--color-danger); }
-        .asset-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-        .asset-empty, .asset-error { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 24px 0; }
-        .asset-empty p, .asset-error p { margin: 0; color: var(--color-text-muted); }
-        .asset-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        .asset-field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; }
-        .asset-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
-        @media (max-width: 640px) { .asset-form { grid-template-columns: 1fr; } }
-      `}</style>
     </PageContainer>
   )
 }

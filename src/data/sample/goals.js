@@ -8,7 +8,7 @@ export const sampleGoals = [
     monthly: 10000,
     startMonth: 9,
     targetDate: 'Jun 2027',
-    color: '#14B8A6',
+    color: 'var(--color-secondary)',
   },
   {
     id: 2,
@@ -19,7 +19,7 @@ export const sampleGoals = [
     monthly: 15000,
     startMonth: 6,
     targetDate: 'Apr 2027',
-    color: '#F59E0B',
+    color: 'var(--color-warning)',
   },
   {
     id: 3,
@@ -30,7 +30,7 @@ export const sampleGoals = [
     monthly: 12000,
     startMonth: 3,
     targetDate: 'Jan 2027',
-    color: '#635BFF',
+    color: 'var(--color-primary)',
   },
   {
     id: 4,
@@ -41,7 +41,7 @@ export const sampleGoals = [
     monthly: 25000,
     startMonth: 0,
     targetDate: 'Dec 2028',
-    color: '#60A5FA',
+    color: 'var(--color-chart-info)',
   },
   {
     id: 5,
@@ -52,7 +52,7 @@ export const sampleGoals = [
     monthly: 50000,
     startMonth: 0,
     targetDate: 'Dec 2032',
-    color: '#A78BFA',
+    color: 'var(--color-chart-violet)',
   },
   {
     id: 6,
@@ -63,18 +63,18 @@ export const sampleGoals = [
     monthly: 12000,
     startMonth: 4,
     targetDate: 'Dec 2027',
-    color: '#34D399',
+    color: 'var(--color-success-text)',
   },
 ]
 
 export const goalIcons = ['🎯', '🛟', '🏝', '💻', '🚗', '🏠', '📈', '✈️', '🎓', '💍', '🐾', '🎸']
 
 export const goalColors = [
-  '#14B8A6',
-  '#F59E0B',
-  '#635BFF',
-  '#60A5FA',
-  '#A78BFA',
-  '#34D399',
-  '#EC4899',
+  'var(--color-secondary)',
+  'var(--color-warning)',
+  'var(--color-primary)',
+  'var(--color-chart-info)',
+  'var(--color-chart-violet)',
+  'var(--color-success-text)',
+  'var(--color-accent-pink)',
 ]

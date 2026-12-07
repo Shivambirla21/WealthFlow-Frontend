@@ -432,43 +432,6 @@ export default function InvestmentsPage() {
         confirmLabel="Delete"
         danger
       />
-
-      <style>{`
-        .inv-stats { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
-        .inv-stat { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; padding: 10px 16px; display: flex; flex-direction: column; gap: 2px; min-width: 130px; }
-        .inv-stat span:first-child { font-size: 12px; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
-        .inv-stat-value { font-size: 18px; font-weight: 700; }
-        .inv-stat-value.pos { color: var(--color-success); }
-        .inv-stat-value.neg { color: var(--color-danger); }
-        .inv-section { margin-top: 20px; }
-        .inv-section h2 { font-size: 15px; margin: 0 0 10px; }
-        .inv-alloc { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-        .inv-alloc li { display: grid; grid-template-columns: 130px 1fr auto auto; align-items: center; gap: 10px; font-size: 13px; }
-        .inv-alloc-name { font-weight: 600; }
-        .inv-alloc-bar { height: 10px; background: var(--color-surface-hover); border-radius: 999px; overflow: hidden; }
-        .inv-alloc-fill { display: block; height: 100%; background: var(--color-primary); }
-        .inv-alloc em { color: var(--color-text-muted); font-style: normal; min-width: 40px; text-align: right; }
-        .inv-toolbar { margin: 16px 0 12px; max-width: 240px; }
-        .inv-table-wrap { overflow-x: auto; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; }
-        .inv-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-        .inv-table th, .inv-table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--color-border); white-space: nowrap; }
-        .inv-table th { color: var(--color-text-muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
-        .inv-sort { background: none; border: none; font: inherit; color: inherit; cursor: pointer; padding: 0; text-transform: inherit; letter-spacing: inherit; }
-        .inv-name { display: block; font-weight: 600; }
-        .inv-class { font-style: normal; font-size: 11px; color: var(--color-text-muted); }
-        .inv-value { font-weight: 700; }
-        .inv-ret { font-style: normal; font-size: 12px; margin-left: 6px; }
-        .inv-ret.pos { color: var(--color-success); } .inv-ret.neg { color: var(--color-danger); }
-        .inv-updated { color: var(--color-text-muted); font-size: 12px; }
-        .inv-actions { display: flex; gap: 6px; }
-        .inv-empty, .inv-error { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 24px 0; }
-        .inv-empty p, .inv-error p { margin: 0; color: var(--color-text-muted); }
-        .hold-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        .hold-field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; }
-        .hold-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
-        .hold-price-form .hold-field { margin-bottom: 12px; }
-        @media (max-width: 640px) { .hold-form { grid-template-columns: 1fr; } }
-      `}</style>
     </PageContainer>
   )
 }

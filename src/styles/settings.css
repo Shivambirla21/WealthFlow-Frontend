@@ -93,7 +93,7 @@
 .settings-btn.primary {
   background: var(--color-primary);
   border-color: var(--color-primary);
-  color: #fff;
+  color: var(--color-primary-foreground);
 }
 
 .settings-btn.primary:hover {
@@ -108,7 +108,7 @@
 .settings-btn.danger.filled {
   background: var(--color-danger);
   border-color: var(--color-danger);
-  color: #fff;
+  color: var(--color-primary-foreground);
 }
 
 .settings-btn:disabled {
@@ -161,7 +161,7 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--color-primary-foreground);
   transition: left 0.2s;
 }
 
@@ -282,7 +282,7 @@
   height: 76px;
   border-radius: 50%;
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-primary-foreground);
   display: grid;
   place-items: center;
   font-size: 26px;
@@ -310,7 +310,7 @@
   cursor: pointer;
   display: grid;
   place-items: center;
-  color: #fff;
+  color: var(--color-primary-foreground);
   font-size: 12px;
   padding: 0;
 }

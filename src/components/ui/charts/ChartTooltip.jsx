@@ -4,7 +4,7 @@ import clsx from 'clsx'
  * ChartTooltip — styled tooltip content. Works with recharts custom tooltip
  * signature ({ active, payload, label }) or directly via `title`/`rows`.
  * Usage (recharts): <Tooltip content={<ChartTooltip valueFormatter={formatMoney} />} />
- * Usage (direct):  <ChartTooltip title="Jan" rows={[{ label: 'Net', value: 84620, color: '#635bff' }]} />
+ * Usage (direct):  <ChartTooltip title="Jan" rows={[{ label: 'Net', value: 84620, color: 'var(--color-primary)' }]} />
  */
 export default function ChartTooltip({ active, payload, label, title, rows, valueFormatter }) {
   const format = valueFormatter ?? ((v) => (typeof v === 'number' ? v.toLocaleString() : v))

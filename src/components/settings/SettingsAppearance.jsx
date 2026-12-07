@@ -13,7 +13,13 @@ const DENSITIES = [
   { value: 'compact', label: 'Compact', hint: 'More data' },
 ]
 
-const ACCENTS = ['#635BFF', '#0EA5E9', '#14B8A6', '#F59E0B', '#EC4899']
+const ACCENTS = [
+  'var(--color-primary)',
+  'var(--color-accent-sky)',
+  'var(--color-secondary)',
+  'var(--color-warning)',
+  'var(--color-accent-pink)',
+]
 
 export default function SettingsAppearance() {
   const { density, preferences, updateSettings } = useSettings()

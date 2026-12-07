@@ -132,24 +132,6 @@ export default function NotificationsPage() {
           </ul>
         </section>
       ))}
-
-      <style>{`
-        .ntf-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
-        .cf-chip { padding: 6px 14px; border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text-muted); border-radius: 999px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
-        .cf-chip.active { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
-        .ntf-day { margin-top: 18px; }
-        .ntf-day h2 { font-size: 13px; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 8px; }
-        .ntf-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-        .ntf-item { display: flex; gap: 12px; align-items: flex-start; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; padding: 12px 14px; }
-        .ntf-item.unread { border-left: 3px solid var(--color-primary); }
-        .ntf-item.sev-danger.unread { border-left-color: var(--color-danger); }
-        .ntf-item.sev-warning.unread { border-left-color: var(--color-warning); }
-        .ntf-icon { font-size: 16px; flex: none; margin-top: 2px; }
-        .ntf-body { flex: 1; min-width: 0; }
-        .ntf-body p { margin: 4px 0; font-size: 13px; color: var(--color-text-muted); }
-        .ntf-body em { font-style: normal; font-size: 11px; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
-        .ntf-actions { display: flex; gap: 6px; flex: none; }
-      `}</style>
     </PageContainer>
   )
 }

@@ -333,30 +333,6 @@ export default function ReportsPage() {
           </table>
         )}
       </article>
-
-      <style>{`
-        .rep-picker { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
-        .cf-chip { padding: 6px 14px; border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text-muted); border-radius: 999px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
-        .cf-chip.active { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
-        .rep-actions { display: flex; gap: 10px; margin: 14px 0 20px; }
-        .rep-preview { background: #fff; color: #111; border-radius: 12px; padding: 32px; max-width: 800px; }
-        .rep-preview-head { border-bottom: 2px solid #ddd; padding-bottom: 12px; margin-bottom: 20px; }
-        .rep-preview-head h1 { margin: 0 0 6px; font-size: 24px; }
-        .rep-preview-head p { margin: 0; color: #666; font-size: 13px; }
-        .rep-preview section { margin-bottom: 24px; }
-        .rep-preview h2 { font-size: 16px; margin: 0 0 10px; }
-        .rep-preview p { font-size: 13px; color: #444; }
-        .rep-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-        .rep-table th, .rep-table td { padding: 8px 10px; text-align: left; border-bottom: 1px solid #eee; }
-        .rep-table th { color: #666; font-size: 11px; text-transform: uppercase; }
-        .rep-total td { font-weight: 700; border-top: 2px solid #ddd; }
-        @media print {
-          body * { visibility: hidden; }
-          .rep-preview, .rep-preview * { visibility: visible; }
-          .rep-preview { position: absolute; inset: 0; max-width: none; border-radius: 0; }
-          .rep-actions, .rep-picker, .settings-hint { display: none !important; }
-        }
-      `}</style>
     </PageContainer>
   )
 }

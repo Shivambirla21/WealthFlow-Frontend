@@ -279,48 +279,6 @@ export default function BudgetsPage() {
         confirmLabel="Delete"
         danger
       />
-
-      <style>{`
-        .bud-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
-        .bud-month-nav { display: flex; align-items: center; gap: 10px; }
-        .bud-summary { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
-        .bud-stat { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; padding: 10px 16px; display: flex; flex-direction: column; gap: 2px; min-width: 130px; }
-        .bud-stat span:first-child { font-size: 12px; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
-        .bud-stat-value { font-size: 18px; font-weight: 700; }
-        .bud-status { font-size: 13px; font-weight: 700; }
-        .bud-status.status-over { color: var(--color-danger); }
-        .bud-status.status-near { color: var(--color-warning); }
-        .bud-status.status-ok { color: var(--color-success); }
-        .bud-section { margin-top: 20px; }
-        .bud-section h2 { font-size: 15px; margin: 0 0 10px; }
-        .bud-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
-        .bud-list li { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; padding: 12px 14px; }
-        .bud-list li.over { border-left: 3px solid var(--color-danger); }
-        .bud-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-        .bud-name { font-weight: 600; flex: 1; min-width: 120px; }
-        .bud-nums { display: flex; align-items: baseline; gap: 6px; font-size: 13px; color: var(--color-text-muted); }
-        .bud-pct { font-style: normal; font-weight: 700; margin-left: 6px; }
-        .bud-pct.status-over { color: var(--color-danger); }
-        .bud-pct.status-near { color: var(--color-warning); }
-        .bud-pct.status-ok { color: var(--color-success); }
-        .bud-row-actions { display: flex; gap: 6px; }
-        .bud-bar { height: 8px; background: var(--color-surface-hover); border-radius: 999px; margin-top: 10px; overflow: hidden; }
-        .bud-bar-fill { height: 100%; border-radius: 999px; }
-        .bud-bar-fill.status-ok { background: var(--color-success); }
-        .bud-bar-fill.status-near { background: var(--color-warning); }
-        .bud-bar-fill.status-over { background: var(--color-danger); }
-        .bud-trend { display: flex; gap: 10px; align-items: flex-end; height: 140px; padding: 12px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; }
-        .bud-trend-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
-        .bud-trend-bars { display: flex; gap: 3px; align-items: flex-end; height: 100px; width: 100%; justify-content: center; }
-        .bud-trend-bar { width: 14px; border-radius: 4px 4px 0 0; min-height: 2px; }
-        .bud-trend-bar.limit { background: var(--color-border); }
-        .bud-trend-bar.spent { background: var(--color-primary); }
-        .bud-trend-label { font-size: 11px; color: var(--color-text-muted); }
-        .bud-empty { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 24px 0; }
-        .bud-empty p { margin: 0; color: var(--color-text-muted); }
-        .bud-empty-actions { display: flex; gap: 8px; }
-        .bud-error { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 20px 0; }
-      `}</style>
     </PageContainer>
   )
 }

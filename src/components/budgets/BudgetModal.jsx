@@ -69,12 +69,6 @@ export default function BudgetModal({
           </button>
         </div>
       </form>
-      <style>{`
-        .bud-form { display: flex; flex-direction: column; gap: 12px; }
-        .bud-field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; }
-        .bud-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
-      `}</style>
     </Modal>
   )
 }
-

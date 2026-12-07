@@ -1,0 +1,108 @@
+/* Extracted from src\pages\WealthChartPage.jsx (plan 6.20) */
+
+.wc-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.wc-periods {
+  display: flex;
+  gap: 8px;
+}
+.cf-chip {
+  padding: 6px 14px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cf-chip.active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+.wc-change {
+  font-weight: 700;
+  font-size: 15px;
+}
+.wc-change.pos {
+  color: var(--color-success);
+}
+.wc-change.neg {
+  color: var(--color-danger);
+}
+.wc-card {
+  position: relative;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 16px;
+}
+.wc-chart {
+  width: 100%;
+  height: 240px;
+  display: block;
+}
+.wc-area {
+  fill: var(--color-primary);
+  opacity: 0.12;
+}
+.wc-line {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 2;
+}
+.wc-est {
+  fill: var(--color-warning);
+}
+.wc-cursor {
+  stroke: var(--color-text-muted);
+  stroke-width: 1;
+  stroke-dasharray: 4;
+}
+.wc-tooltip {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+.wc-est-badge {
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+  border-radius: 999px;
+  padding: 1px 7px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+.wc-legend {
+  margin: 10px 0 0;
+}
+.wc-empty {
+  background: var(--color-surface);
+  border: 1px dashed var(--color-border);
+  border-radius: 16px;
+  padding: 40px;
+  text-align: center;
+}
+.wc-empty p {
+  margin: 0 0 8px;
+}

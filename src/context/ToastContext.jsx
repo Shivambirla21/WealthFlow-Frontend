@@ -88,64 +88,6 @@ export default function ToastProvider({ children }) {
           </div>
         ))}
       </div>
-      <style>{`
-        .toast-stack {
-          position: fixed;
-          right: 24px;
-          bottom: 24px;
-          z-index: var(--z-toast, 60);
-          display: flex;
-          flex-direction: column;
-          gap: 10px;
-          max-width: 360px;
-        }
-        .toast {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          background: var(--surface);
-          border: 1px solid var(--border);
-          border-left: 3px solid var(--primary);
-          border-radius: 12px;
-          padding: 12px 14px;
-          color: var(--text);
-          font-size: 13.5px;
-          box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
-          animation: toast-in 0.18s ease-out;
-        }
-        .toast-success { border-left-color: var(--success); }
-        .toast-warning { border-left-color: var(--warning); }
-        .toast-error { border-left-color: var(--danger); }
-        @keyframes toast-in {
-          from { opacity: 0; transform: translateY(8px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-        .toast-action {
-          border: 0;
-          background: transparent;
-          color: var(--primary-bright);
-          font-weight: 600;
-          font-size: 13px;
-          cursor: pointer;
-          padding: 2px 4px;
-          font-family: inherit;
-        }
-        .toast-close {
-          border: 0;
-          background: transparent;
-          color: var(--text-muted);
-          font-size: 16px;
-          cursor: pointer;
-          padding: 0 2px;
-          line-height: 1;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .toast { animation: none; }
-        }
-        @media (max-width: 520px) {
-          .toast-stack { left: 16px; right: 16px; max-width: none; }
-        }
-      `}</style>
     </ToastContext.Provider>
   )
 }

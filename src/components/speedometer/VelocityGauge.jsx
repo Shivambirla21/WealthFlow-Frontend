@@ -19,7 +19,7 @@ export default function VelocityGauge({ value, max, calm }) {
         <path
           d={arc(-90, 0)}
           fill="none"
-          stroke="var(--danger)"
+          stroke="var(--color-danger)"
           strokeOpacity=".28"
           strokeWidth="16"
           strokeLinecap="round"
@@ -27,7 +27,7 @@ export default function VelocityGauge({ value, max, calm }) {
         <path
           d={arc(0, 90)}
           fill="none"
-          stroke="var(--success)"
+          stroke="var(--color-success)"
           strokeOpacity=".28"
           strokeWidth="16"
           strokeLinecap="round"
@@ -35,7 +35,7 @@ export default function VelocityGauge({ value, max, calm }) {
         <path
           d={value >= 0 ? arc(0, Math.max(angle, 1)) : arc(Math.min(angle, -1), 0)}
           fill="none"
-          stroke={value >= 0 ? 'var(--success)' : 'var(--danger)'}
+          stroke={value >= 0 ? 'var(--color-success)' : 'var(--color-danger)'}
           strokeWidth="16"
           strokeLinecap="round"
         />
@@ -51,56 +51,34 @@ export default function VelocityGauge({ value, max, calm }) {
               y1={start.y}
               x2={end.x}
               y2={end.y}
-              stroke="var(--text-muted)"
+              stroke="var(--color-text-muted)"
               strokeWidth="2"
             />
           )
         })}
 
-        <text x="40" y="222" fontSize="11" fill="var(--danger)" textAnchor="middle">
+        <text x="40" y="222" fontSize="11" fill="var(--color-danger)" textAnchor="middle">
           LOSING
         </text>
-        <text x="360" y="222" fontSize="11" fill="var(--success)" textAnchor="middle">
+        <text x="360" y="222" fontSize="11" fill="var(--color-success)" textAnchor="middle">
           GROWING
         </text>
-        <text x="200" y="40" fontSize="11" fill="var(--text-muted)" textAnchor="middle">
+        <text x="200" y="40" fontSize="11" fill="var(--color-text-muted)" textAnchor="middle">
           STEADY
         </text>
 
         <g className="speed-needle" style={{ transform: `rotate(${angle}deg)` }}>
-          <path d="M196 200 L200 70 L204 200 Z" fill="var(--text)" />
+          <path d="M196 200 L200 70 L204 200 Z" fill="var(--color-text)" />
         </g>
         <circle
           cx="200"
           cy="200"
           r="11"
-          fill="var(--surface)"
-          stroke="var(--text)"
+          fill="var(--color-surface)"
+          stroke="var(--color-text)"
           strokeWidth="3"
         />
       </svg>
-
-      <style>{`
-        .speed-gauge {
-          max-width: 520px;
-          margin: 6px auto 0;
-        }
-
-        .speed-gauge svg {
-          display: block;
-          width: 100%;
-          overflow: visible;
-        }
-
-        .speed-needle {
-          transform-origin: 200px 200px;
-          transition: transform 0.7s cubic-bezier(0.3, 1.4, 0.5, 1);
-        }
-
-        .speed-gauge.calm .speed-needle {
-          transition: none;
-        }
-      `}</style>
     </div>
   )
 }

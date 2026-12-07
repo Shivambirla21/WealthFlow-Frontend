@@ -320,21 +320,6 @@ export default function TransactionModal({
           </button>
         </div>
       </div>
-
-      <style>{`
-        .tx-form { display: flex; flex-direction: column; gap: 12px; }
-        .tx-type-tabs { display: flex; gap: 6px; }
-        .tx-type-tab { flex: 1; padding: 8px; border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text-muted); border-radius: 10px; font: inherit; font-weight: 600; cursor: pointer; }
-        .tx-type-tab.active { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
-        .tx-field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; }
-        .tx-error { color: var(--color-danger); font-style: normal; font-size: 12px; }
-        .tx-check { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; }
-        .tx-split { display: flex; flex-direction: column; gap: 8px; padding: 10px; border: 1px dashed var(--color-border); border-radius: 10px; }
-        .tx-split-title { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--color-text-muted); }
-        .tx-split-row { display: flex; gap: 8px; align-items: center; }
-        .tx-split-row .settings-select { flex: 1; }
-        .tx-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; }
-      `}</style>
     </Modal>
   )
 }
