@@ -4,7 +4,7 @@
 >
 > **How to use this file:** work top to bottom. One task = one branch (or one commit group) = one pull request. Tick the box only after every "Done when" line is true and CI is green. Never skip ahead, because later steps depend on earlier ones.
 
-**NEXT TASK: 6.7 — Assets page (categories, CRUD, valuation history, allocation bar).
+**NEXT TASK: 6.8 — Liabilities page (all kinds, due status, repaid %, analytics, debt-free projection).
 
 Legend: `[x]` done, `[ ]` to do, `[~]` partly done. IDs like `3.4` are used in branch names and commit messages (`feat(3.4): add transactions api`).
 
@@ -293,7 +293,7 @@ Apply the **Page DoD (2.2)** to every task below. Replace each page's seed data 
 - [x] **6.4 Transactions:** full add, edit, delete, split and categorize; income, expense and transfer; filters (search, date, category, account, type, status) stored in the URL; pagination; bulk delete; transfers update both account balances; Undo toast after delete.
 - [x] **6.5 Recurring:** add, edit, pause, delete; "Mark paid" creates a real transaction and advances the next due date; calendar and timeline from real dates.
 - [x] **6.6 Budgets:** per category and month, copy last month, over-budget highlighting with ▲ text, budget vs actual chart, trend chart, month selector.
-- [ ] **6.7 Assets:** categories, add, edit, delete, valuation history (update value creates a valuation entry), allocation bar.
+- [x] **6.7 Assets:** categories, add, edit, delete, valuation history (update value creates a valuation entry), allocation bar.
 - [ ] **6.8 Liabilities:** all liability kinds, due-date status, repaid percent, analytics charts (balance over time from snapshots, interest, principal vs interest), debt-free projection with extra-payment slider.
 - [ ] **6.9 Investments:** manual holdings and manual price updates with an "updated on" label, allocation donut, performance chart from snapshots, sortable and filterable holdings table.
 - [ ] **6.10 Goals:** create, edit, delete, contribute (updates progress with animation), details view (ring, timeline, contribution history, actual vs projected chart).
