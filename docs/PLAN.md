@@ -4,7 +4,7 @@
 >
 > **How to use this file:** work top to bottom. One task = one branch (or one commit group) = one pull request. Tick the box only after every "Done when" line is true and CI is green. Never skip ahead, because later steps depend on earlier ones.
 
-**NEXT TASK:** `6.1` (update this line after every merged task)
+**NEXT TASK:** `6.2` (update this line after every merged task)
 
 Legend: `[x]` done, `[ ]` to do, `[~]` partly done. IDs like `3.4` are used in branch names and commit messages (`feat(3.4): add transactions api`).
 
@@ -287,7 +287,7 @@ Pure functions in `src/domain/`, no React, no storage. Write tests first. Target
 
 Apply the **Page DoD (2.2)** to every task below. Replace each page's seed data with data-layer hooks and domain functions, break monolith pages into `components/<feature>/` pieces, delete page-level `<style>` blocks, and use the `ui/` primitives. The HTML previews from the design chat are the visual reference.
 
-- [ ] **6.1 Settings** (`/settings`, `components/settings/`): Profile, Appearance (theme, density, accent), Security (local profile only; password UI disabled with a note), Notifications preferences, Accounts link, Categories (add, edit, archive, colour and icon), Budget preferences, Currency and number format (live example), Data and Privacy (hide balances), Export data, Import data, Reset, Delete account (typed confirmation, local reset only).
+- [x] **6.1 Settings** (`/settings`, `components/settings/`): Profile, Appearance (theme, density, accent), Security (local profile only; password UI disabled with a note), Notifications preferences, Accounts link, Categories (add, edit, archive, colour and icon), Budget preferences, Currency and number format (live example), Data and Privacy (hide balances), Export data, Import data, Reset, Delete account (typed confirmation, local reset only).
 - [ ] **6.2 Onboarding** (`/onboarding`): six steps (welcome, goals, monthly income, add accounts, dashboard preferences, done) with a progress indicator and "Start with sample data" option. Sets `onboardingDone`.
 - [ ] **6.3 Accounts** (`/accounts`): list grouped by type, balances derived from transactions, add, edit, archive, view drawer with recent activity. Remove "Sync" and "Disconnect" from Phase 1 (or label them "Coming soon").
 - [ ] **6.4 Transactions:** full add, edit, delete, split and categorize; income, expense and transfer; filters (search, date, category, account, type, status) stored in the URL; pagination; bulk delete; transfers update both account balances; Undo toast after delete.

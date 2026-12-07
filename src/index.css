@@ -1,5 +1,6 @@
 @import './styles/theme.css';
 @import './styles/base.css';
+@import './styles/settings.css';
 
 @tailwind base;
 @tailwind components;

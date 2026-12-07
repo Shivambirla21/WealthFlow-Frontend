@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import PageContainer from '../components/layout/PageContainer.jsx'
 import PageHeader from '../components/layout/PageHeader.jsx'
 import SettingsNavigation from '../components/settings/SettingsNavigation.jsx'
 import SettingsProfile from '../components/settings/SettingsProfile.jsx'
@@ -14,28 +15,27 @@ import SettingsExport from '../components/settings/SettingsExport.jsx'
 import SettingsDelete from '../components/settings/SettingsDelete.jsx'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle.js'
 
+const SECTIONS = {
+  profile: SettingsProfile,
+  appearance: SettingsAppearance,
+  security: SettingsSecurity,
+  notifications: SettingsNotifications,
+  accounts: SettingsAccounts,
+  categories: SettingsCategories,
+  budget: SettingsBudget,
+  currency: SettingsCurrency,
+  privacy: SettingsPrivacy,
+  export: SettingsExport,
+  delete: SettingsDelete,
+}
+
 export default function SettingsPage() {
   useDocumentTitle('Settings')
   const [activeSection, setActiveSection] = useState('profile')
-
-  const sectionComponents = {
-    profile: SettingsProfile,
-    appearance: SettingsAppearance,
-    security: SettingsSecurity,
-    notifications: SettingsNotifications,
-    accounts: SettingsAccounts,
-    categories: SettingsCategories,
-    budget: SettingsBudget,
-    currency: SettingsCurrency,
-    privacy: SettingsPrivacy,
-    export: SettingsExport,
-    delete: SettingsDelete,
-  }
-
-  const ActiveComponent = sectionComponents[activeSection]
+  const ActiveComponent = SECTIONS[activeSection]
 
   return (
-    <div className="settings-page">
+    <PageContainer>
       <PageHeader
         title="Settings"
         subtitle="Manage your account, preferences and data"
@@ -48,39 +48,6 @@ export default function SettingsPage() {
           <ActiveComponent />
         </div>
       </div>
-      <style>{`
-        .settings-page {
-          flex: 1;
-          min-width: 0;
-          padding: 28px 40px 56px;
-          display: flex;
-          flex-direction: column;
-          gap: 20px;
-        }
-
-        .settings-page h1 {
-          font-size: 28px;
-          letter-spacing: -0.5px;
-          margin: 0;
-        }
-
-        .subtitle {
-          color: var(--text-muted);
-          font-size: 13px;
-        }
-
-        .settings-layout {
-          display: grid;
-          grid-template-columns: 230px 1fr;
-          gap: 28px;
-          align-items: start;
-        }
-
-        .settings-content {
-          display: flex;
-          flex-direction: column;
-        }
-      `}</style>
-    </div>
+    </PageContainer>
   )
 }
