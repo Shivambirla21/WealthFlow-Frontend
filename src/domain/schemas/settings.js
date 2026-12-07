@@ -24,6 +24,7 @@ export const settingsSchema = z.object({
       budgetAlertThreshold: z.number().int().min(50).max(100).optional(),
       budgetRollover: z.boolean().optional(),
       budgetAutoFillRecurring: z.boolean().optional(),
+      monthlyIncome: nonNegativePaiseSchema.optional(),
       notifications: z
         .object({
           quietHours: z.boolean().optional(),
