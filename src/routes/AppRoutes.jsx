@@ -123,7 +123,7 @@ export default function AppRoutes() {
               path="/recurring"
               element={lazyPage(() => import('../pages/RecurringPage.jsx'))}
             />
-            <Route path="/accounts" element={<SectionPage title="Accounts" />} />
+            <Route path="/accounts" element={lazyPage(() => import('../pages/AccountsPage.jsx'))} />
             <Route path="/reports" element={lazyPage(() => import('../pages/ReportsPage.jsx'))} />
             <Route path="/insights" element={lazyPage(() => import('../pages/InsightsPage.jsx'))} />
             <Route path="/help" element={<SectionPage title="Help" />} />
