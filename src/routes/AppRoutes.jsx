@@ -8,8 +8,6 @@ import { useSettings } from '../hooks/useSettings.js'
 import LandingPage from '../pages/LandingPage.jsx'
 import LoginPage from '../pages/LoginPage.jsx'
 import NotFoundPage from '../pages/NotFoundPage.jsx'
-import SectionPage from '../pages/SectionPage.jsx'
-
 /*
  * AppRoutes — all routes (plan 5.5). Every page is React.lazy with a
  * PageSkeleton Suspense fallback and a per-route RouteErrorBoundary.
@@ -130,7 +128,7 @@ export default function AppRoutes() {
               path="/notifications"
               element={lazyPage(() => import('../pages/NotificationsPage.jsx'))}
             />
-            <Route path="/help" element={<SectionPage title="Help" />} />
+            <Route path="/help" element={lazyPage(() => import('../pages/HelpPage.jsx'))} />
             <Route path="/settings" element={lazyPage(() => import('../pages/SettingsPage.jsx'))} />
           </Route>
         </Route>

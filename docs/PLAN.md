@@ -4,7 +4,7 @@
 >
 > **How to use this file:** work top to bottom. One task = one branch (or one commit group) = one pull request. Tick the box only after every "Done when" line is true and CI is green. Never skip ahead, because later steps depend on earlier ones.
 
-**NEXT TASK: 6.18 — Help page (FAQ, shortcuts, privacy, export link); delete SectionPage.
+**NEXT TASK: 6.19 — Landing + Login (local-profile mode, validation, show/hide password, forgot-password note).
 
 Legend: `[x]` done, `[ ]` to do, `[~]` partly done. IDs like `3.4` are used in branch names and commit messages (`feat(3.4): add transactions api`).
 
@@ -304,7 +304,7 @@ Apply the **Page DoD (2.2)** to every task below. Replace each page's seed data 
 - [x] **6.15 Reports:** generate from data for the selected period, report preview as a printable page (print stylesheet, `window.print()`), real CSV export for transactions, income, expense and cash-flow reports. Show "PDF via browser print" instead of a fake download.
 - [x] **6.16 Speedometer and Wealth Chart:** compute from entered data and snapshots only; remove random market noise; timeframes 1D, 1W, 1M, 1Y (drop 1m and 5m); estimate badges; pause when the tab is hidden; respect `prefers-reduced-motion`; show a clear empty state until there is at least 7 days of snapshots (or sample data).
 - [x] **6.17 Notifications** (`/notifications`): derived feed grouped by day, filters, mark read, dismiss with Undo, severity icons, bell integration.
-- [ ] **6.18 Help** (`/help`): FAQ, keyboard shortcuts, privacy explanation, link to export. Delete `SectionPage.jsx`.
+- [x] **6.18 Help** (`/help`): FAQ, keyboard shortcuts, privacy explanation, link to export. Delete `SectionPage.jsx`.
 - [ ] **6.19 Landing and Login:** local-profile mode (`AUTH_MODE=mock`) with validation, show or hide password, "forgot password" explaining it is not available yet; Google button hidden unless `AUTH_MODE=api`.
 - [ ] **6.20 Cleanup sweep.**
   - Remove legacy CSS aliases (`--s --t --t2 --b --p --pl --g --r --a --teal --bg --surface --text ...`) once nothing uses them.
