@@ -4,7 +4,7 @@
 >
 > **How to use this file:** work top to bottom. One task = one branch (or one commit group) = one pull request. Tick the box only after every "Done when" line is true and CI is green. Never skip ahead, because later steps depend on earlier ones.
 
-**NEXT TASK: 6.12 — Net Worth page (hero, range chart from snapshots, breakdown, tooltip).
+**NEXT TASK: 6.13 — Dashboard (real widgets, customize drawer, first-run empty state).
 
 Legend: `[x]` done, `[ ]` to do, `[~]` partly done. IDs like `3.4` are used in branch names and commit messages (`feat(3.4): add transactions api`).
 
@@ -298,7 +298,7 @@ Apply the **Page DoD (2.2)** to every task below. Replace each page's seed data 
 - [x] **6.9 Investments:** manual holdings and manual price updates with an "updated on" label, allocation donut, performance chart from snapshots, sortable and filterable holdings table.
 - [x] **6.10 Goals:** create, edit, delete, contribute (updates progress with animation), details view (ring, timeline, contribution history, actual vs projected chart).
 - [x] **6.11 Cash Flow:** metrics, income vs expenses chart (monthly, quarterly, yearly), trend, by category, month comparison; all from transactions.
-- [ ] **6.12 Net Worth:** hero, chart with 1M, 6M, 1Y, 5Y, All from snapshots, assets and liabilities breakdown, tooltip with assets, liabilities and net worth.
+- [x] **6.12 Net Worth:** hero, chart with 1M, 6M, 1Y, 5Y, All from snapshots, assets and liabilities breakdown, tooltip with assets, liabilities and net worth.
 - [ ] **6.13 Dashboard:** compose the real widgets (stat cards, net worth, cash flow, spending, budget health, recent transactions, upcoming payments, insights, goals), period selector, "Customize dashboard" drawer (show, hide, reorder; saved in settings), first-run empty state that points to onboarding.
 - [ ] **6.14 Insights:** health score ring plus six dimensions, top priorities, sections with filters, "why it matters" toggle, dismiss with Undo, CTA links to the right page.
 - [ ] **6.15 Reports:** generate from data for the selected period, report preview as a printable page (print stylesheet, `window.print()`), real CSV export for transactions, income, expense and cash-flow reports. Show "PDF via browser print" instead of a fake download.
