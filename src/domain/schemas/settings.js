@@ -25,6 +25,8 @@ export const settingsSchema = z.object({
       budgetRollover: z.boolean().optional(),
       budgetAutoFillRecurring: z.boolean().optional(),
       monthlyIncome: nonNegativePaiseSchema.optional(),
+      dashboardWidgets: z.array(z.string()).optional(),
+      dashboardHidden: z.array(z.string()).optional(),
       notifications: z
         .object({
           quietHours: z.boolean().optional(),
